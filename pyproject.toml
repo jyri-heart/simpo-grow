@@ -1,0 +1,31 @@
+[project]
+name = "simpo-grow"
+version = "0.1.0"
+description = "Automaattinen ruoantuotantojärjestelmä: kasvatus, robotit, tilaukset ja lompakko"
+requires-python = ">=3.12"
+dependencies = ["simpo-core", "simpo-controller", "simpo-sim"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["core", "services/controller", "sim"]
+
+[tool.uv.sources]
+simpo-core = { workspace = true }
+simpo-controller = { workspace = true }
+simpo-sim = { workspace = true }
+
+[tool.pytest.ini_options]
+testpaths = ["core/tests", "services/controller/tests", "sim/tests"]
+addopts = "--import-mode=importlib"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
