@@ -1,4 +1,4 @@
-# Isot binäärit (CAD-viennit, renderöinnit) Git LFS:ään
+# Large binaries (CAD exports, renders) go to Git LFS
 hardware/**/*.step filter=lfs diff=lfs merge=lfs -text
 hardware/**/*.stp filter=lfs diff=lfs merge=lfs -text
 hardware/**/*.stl filter=lfs diff=lfs merge=lfs -text

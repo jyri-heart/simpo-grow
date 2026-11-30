@@ -1,7 +1,7 @@
 [project]
 name = "simpo-grow"
 version = "0.1.0"
-description = "Automaattinen ruoantuotantojärjestelmä: kasvatus, robotit, tilaukset ja lompakko"
+description = "Automated food production system: growing, robots, orders and wallet"
 requires-python = ">=3.12"
 dependencies = ["simpo-core", "simpo-controller", "simpo-sim"]
 

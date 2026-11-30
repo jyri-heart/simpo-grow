@@ -1,4 +1,4 @@
-# Laitteisto
+# Hardware
 
-3D-mallit koodina (CadQuery), piirikaaviot ja osaluettelot. Binääriviennit (`.step`, `.stl`, `.3mf`, `.glb`)
-tallennetaan Git LFS:ään, ks. `.gitattributes`. Suunnitteilla.
+3D models as code (CadQuery), schematics and bills of materials. Binary exports (`.step`, `.stl`, `.3mf`, `.glb`)
+are stored in Git LFS, see `.gitattributes`. Planned.

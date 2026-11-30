@@ -1,3 +1,3 @@
-# Robotiikka
+# Robotics
 
-ROS 2 -paketit (Python): hoito- ja sadonkorjuurobotit sekä kuljetusrobotit. Suunnitteilla.
+ROS 2 packages (Python): plant care and harvesting robots, and delivery robots. Planned.
