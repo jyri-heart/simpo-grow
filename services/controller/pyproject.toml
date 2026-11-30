@@ -1,0 +1,13 @@
+[project]
+name = "simpo-controller"
+version = "0.1.0"
+description = "Kasvatusyksikön ohjauslogiikka"
+requires-python = ">=3.12"
+dependencies = ["simpo-core"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv.sources]
+simpo-core = { workspace = true }

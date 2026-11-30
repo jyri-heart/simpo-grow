@@ -1,0 +1,17 @@
+[project]
+name = "simpo-sim"
+version = "0.1.0"
+description = "Simuloitu kasvatusyksikkö"
+requires-python = ">=3.12"
+dependencies = ["simpo-core", "simpo-controller"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv.sources]
+simpo-core = { workspace = true }
+simpo-controller = { workspace = true }
+
+[project.scripts]
+simpo-sim = "simpo_sim.__main__:main"
