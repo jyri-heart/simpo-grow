@@ -7,7 +7,14 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # The repository uses SHA-256 object names, which actions/checkout@v4 cannot fetch.
+      - name: Check out
+        env:
+          REPO_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+        run: |
+          git init -q --object-format=sha256 .
+          git fetch -q --depth 1 "$REPO_URL" "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
       - uses: astral-sh/setup-uv@v5
       - run: uv sync --locked
       - run: uv run ruff check .

@@ -1,7 +1,7 @@
 [project]
 name = "simpo-core"
 version = "0.1.0"
-description = "Jaetut tietomallit ja MQTT-aiheet"
+description = "Shared data models and MQTT topics"
 requires-python = ">=3.12"
 dependencies = []
 

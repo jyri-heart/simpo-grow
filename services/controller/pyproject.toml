@@ -1,7 +1,7 @@
 [project]
 name = "simpo-controller"
 version = "0.1.0"
-description = "Kasvatusyksikön ohjauslogiikka"
+description = "Grow unit control logic"
 requires-python = ">=3.12"
 dependencies = ["simpo-core"]
 

@@ -1,3 +1,3 @@
-# Sovellukset
+# Apps
 
-Asukkaan lompakko- ja tilaussovellus sekä operaattorin hallintanäkymä. Web-sovelluksia (TypeScript). Suunnitteilla.
+The resident's wallet and ordering app and the operator dashboard. Web apps (TypeScript). Planned.

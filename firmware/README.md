@@ -1,4 +1,4 @@
-# Laiteohjelmistot
+# Firmware
 
-ESP32-mikrokontrollerien MicroPython-koodi: anturien luku, toimilaitteiden ohjaus ja MQTT-yhteys.
-Viestien kentät vastaavat `core/src/simpo_core/models.py`:n malleja. Suunnitteilla.
+MicroPython code for the ESP32 microcontrollers: reading sensors, driving actuators and the MQTT link.
+Message fields mirror the models in `core/src/simpo_core/models.py`. Planned.

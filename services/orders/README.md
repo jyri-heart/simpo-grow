@@ -1,3 +1,3 @@
-# Tilaukset
+# Orders
 
-Ruokalista, tilaukset, maksu tilikirjasta sekä valmistuksen ja toimituksen seuranta. Suunnitteilla.
+Menu, orders, payment from the ledger, and tracking of preparation and delivery. Planned.

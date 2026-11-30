@@ -1,3 +1,3 @@
 # Infra
 
-Docker-kokoonpanot (MQTT-välittäjä, tietokanta, palvelut) ja käyttöönotto. Suunnitteilla.
+Docker setups (MQTT broker, database, services) and deployment. Planned.

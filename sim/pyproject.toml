@@ -1,7 +1,7 @@
 [project]
 name = "simpo-sim"
 version = "0.1.0"
-description = "Simuloitu kasvatusyksikkö"
+description = "Simulated grow unit"
 requires-python = ">=3.12"
 dependencies = ["simpo-core", "simpo-controller"]
 
