@@ -1,0 +1,9 @@
+# MQTT broker for running the services as separate processes.
+# For everyday development `uv run simpo-dev` needs none of this.
+services:
+  mqtt:
+    image: eclipse-mosquitto:2
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro

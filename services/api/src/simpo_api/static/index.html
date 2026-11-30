@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simpo Grow · Operator dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <h1>Simpo Grow</h1>
+        <p class="sub">Operator dashboard</p>
+      </div>
+      <p id="connection" class="status" data-state="pending">
+        <span class="dot" aria-hidden="true"></span><span class="label">Connecting…</span>
+      </p>
+    </header>
+    <main id="units">
+      <p id="empty" class="empty">No grow units have reported yet. Waiting for telemetry…</p>
+    </main>
+
+    <template id="unit-template">
+      <section class="unit">
+        <header class="unit-head">
+          <div>
+            <h2 class="unit-name"></h2>
+            <p class="unit-meta"></p>
+          </div>
+          <p class="status" data-state="pending">
+            <span class="dot" aria-hidden="true"></span><span class="label"></span>
+          </p>
+        </header>
+        <dl class="tiles"></dl>
+        <ul class="actuators" aria-label="Actuators"></ul>
+        <div class="charts">
+          <figure class="chart" data-chart="temperature">
+            <figcaption>
+              <h3>Temperature</h3>
+              <ul class="legend"></ul>
+            </figcaption>
+            <div class="plot"><svg role="img"></svg><div class="tooltip" hidden></div></div>
+          </figure>
+          <figure class="chart" data-chart="water">
+            <figcaption><h3>Water level</h3></figcaption>
+            <div class="plot"><svg role="img"></svg><div class="tooltip" hidden></div></div>
+          </figure>
+        </div>
+        <details class="table-view">
+          <summary>Recent readings</summary>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Unit time (UTC)</th>
+                  <th scope="col">Air °C</th>
+                  <th scope="col">Outside °C</th>
+                  <th scope="col">Humidity %</th>
+                  <th scope="col">Water %</th>
+                  <th scope="col">Lights</th>
+                  <th scope="col">Pump</th>
+                  <th scope="col">Heat valve</th>
+                  <th scope="col">Fan</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+    </template>
+    <script src="app.js" type="module"></script>
+  </body>
+</html>

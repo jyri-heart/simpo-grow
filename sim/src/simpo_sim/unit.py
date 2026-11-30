@@ -24,6 +24,7 @@ class SimulatedGrowUnit:
     water_level_pct: float = 100.0
     ph: float = 6.0
     ec_ms_cm: float = 1.8
+    outside_temp_c: float | None = None
     command: Command | None = None
 
     def apply(self, command: Command) -> None:
@@ -32,6 +33,7 @@ class SimulatedGrowUnit:
     def step(self, minutes: float, outside_temp_c: float) -> None:
         """Advance the model by the given number of minutes."""
         cmd = self.command or Command(self.unit_id)
+        self.outside_temp_c = outside_temp_c
         delta = HEAT_LOSS_PER_MIN * (outside_temp_c - self.air_temp_c)
         if cmd.heat_valve_open:
             delta += HEAT_VALVE_C_PER_MIN
@@ -57,4 +59,5 @@ class SimulatedGrowUnit:
             pump_on=cmd.pump_on,
             heat_valve_open=cmd.heat_valve_open,
             fan_on=cmd.fan_on,
+            outside_temp_c=(None if self.outside_temp_c is None else round(self.outside_temp_c, 2)),
         )
