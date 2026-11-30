@@ -1,7 +1,7 @@
 # Simpo Grow
 
 <p align="center">
-  <img src="docs/images/hero.svg" alt="A glowing greenhouse in the snow, heated by a neighbouring data centre, with a robot delivering food to a nearby home" width="100%">
+  <img src="docs/images/hero.svg" alt="A data centre at dusk wrapped by glowing greenhouses that run on its waste heat, with a robot delivering food to nearby homes" width="100%">
 </p>
 
 **Free, fresh, local food. Grown by robots, warmed by data centres, open to everyone.**
