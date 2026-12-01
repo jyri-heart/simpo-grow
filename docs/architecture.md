@@ -122,7 +122,8 @@ read as UTC. Per-site time zones are not handled yet.
    and prices are placeholders.
 4. **First physical prototype.** Started: a parts list, plumbing and wiring proposal for one
    shelf, and firmware whose logic is tested. Nothing has been built or run on hardware yet.
-   Still open: 3D models, and correcting the design against real parts.
+   The shelf also has drawings and a 3D model. Still open: printable parts, and correcting
+   the design against real hardware.
 5. **Robots, waste recycling, waste heat integration and food preparation.**
 
 ## Open questions

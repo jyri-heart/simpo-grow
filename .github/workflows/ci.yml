@@ -11,6 +11,7 @@ jobs:
       - name: Check out
         env:
           REPO_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+          GIT_LFS_SKIP_SMUDGE: "1"  # the 3D model files are not needed for the tests
         run: |
           git init -q --object-format=sha256 .
           git fetch -q --depth 1 "$REPO_URL" "$GITHUB_REF"

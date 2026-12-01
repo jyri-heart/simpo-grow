@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prototype shelf · 3D viewer</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #f4f2ee; overflow: hidden; }
+      p { position: fixed; left: 16px; bottom: 12px; margin: 0; color: #5b6474; font: 13px Helvetica, Arial, sans-serif; }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <p id="hint">Drag to rotate, scroll to zoom, right-drag to pan.</p>
+    <script type="module">
+      // Interactive view of models/prototype-shelf.glb. Serve this directory over HTTP to use it:
+      //   python3 -m http.server --directory hardware/prototype-shelf
+      // Query parameters az and el (degrees) set the starting camera angle.
+      import * as THREE from "three";
+      import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+      import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+      const query = new URLSearchParams(location.search);
+      const azimuth = THREE.MathUtils.degToRad(Number(query.get("az") ?? 35));
+      const elevation = THREE.MathUtils.degToRad(Number(query.get("el") ?? 18));
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      document.body.append(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0xf4f2ee);
+      const camera = new THREE.PerspectiveCamera(28, 1, 0.01, 100);
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.addEventListener("change", draw);
+
+      function draw() {
+        renderer.render(scene, camera);
+      }
+      function resize() {
+        renderer.setPixelRatio(devicePixelRatio);
+        renderer.setSize(innerWidth, innerHeight);
+        camera.aspect = innerWidth / innerHeight;
+        camera.updateProjectionMatrix();
+        draw();
+      }
+      addEventListener("resize", resize);
+
+      new GLTFLoader().load(
+        "models/prototype-shelf.glb",
+        (gltf) => {
+          const model = gltf.scene;
+          model.traverse((node) => {
+            if (!node.isMesh) return;
+            node.castShadow = node.receiveShadow = true;
+            const colour = node.material.color;
+            node.material = new THREE.MeshStandardMaterial({ color: colour, roughness: 0.65, metalness: 0.05 });
+            if (node.parent?.name?.includes("lights") || node.name.includes("lights")) {
+              node.material.emissive = new THREE.Color(0xffc24a);
+              node.material.emissiveIntensity = 0.9;
+            }
+          });
+          scene.add(model);
+
+          const bounds = new THREE.Box3().setFromObject(model);
+          const centre = bounds.getCenter(new THREE.Vector3());
+          const size = bounds.getSize(new THREE.Vector3()).length() / 2;
+
+          const floor = new THREE.Mesh(new THREE.CircleGeometry(size * 4, 64), new THREE.ShadowMaterial({ opacity: 0.2 }));
+          floor.rotation.x = -Math.PI / 2;
+          floor.position.set(centre.x, bounds.min.y, centre.z);
+          floor.receiveShadow = true;
+          scene.add(floor, new THREE.HemisphereLight(0xffffff, 0xb8b2a6, 1.1));
+
+          const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+          sun.position.set(centre.x + size, bounds.max.y + size * 1.4, centre.z + size * 1.2);
+          sun.target.position.copy(centre);
+          sun.castShadow = true;
+          sun.shadow.mapSize.set(4096, 4096);
+          sun.shadow.bias = -0.0004;
+          Object.assign(sun.shadow.camera, { left: -size * 1.5, right: size * 1.5, top: size * 1.5, bottom: -size * 1.5, near: 0.01, far: size * 8 });
+          const fill = new THREE.DirectionalLight(0xdfe8ff, 0.6);
+          fill.position.set(centre.x - size, centre.y + size * 0.3, centre.z + size * 0.5);
+          scene.add(sun, sun.target, fill);
+
+          const distance = size * 4.4;
+          camera.position.set(
+            centre.x + distance * Math.sin(azimuth) * Math.cos(elevation),
+            centre.y + distance * Math.sin(elevation),
+            centre.z + distance * Math.cos(azimuth) * Math.cos(elevation),
+          );
+          camera.near = size / 100;
+          camera.far = size * 40;
+          controls.target.copy(centre);
+          controls.update();
+          resize();
+          document.title = "ready";
+        },
+        undefined,
+        () => {
+          document.getElementById("hint").textContent =
+            "Could not load models/prototype-shelf.glb. Build it with model.py and serve this directory over HTTP.";
+        },
+      );
+    </script>
+  </body>
+</html>

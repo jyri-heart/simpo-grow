@@ -15,6 +15,7 @@ dependencies = [
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.8", "httpx2"]
+cad = ["cadquery>=2.5"]  # only for hardware/**/model.py; not installed by default
 
 [tool.uv]
 package = false
@@ -49,4 +50,4 @@ select = ["E", "F", "I", "UP", "B"]
 "hardware/prototype-shelf/draw.py" = ["E501"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["logic", "hardware"]
+known-first-party = ["logic", "hardware", "dimensions"]
