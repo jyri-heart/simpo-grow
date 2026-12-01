@@ -49,3 +49,12 @@ RACK_HALL_H = HALL_H + 1.0  # clear height plus roof structure
 SERVICE_H = 6.0
 EAVE_H = 5.3  # glasshouse gutter height; GLASSHOUSE_H is the ridge
 ROOF_SPAN = 4.0  # width of one glasshouse roof gable
+
+# ---- glasshouse bay: pipe rails and trolley robots
+PIPE_D = 0.051  # heating pipe that doubles as a rail
+PIPE_GAUGE = 0.55  # distance between the two pipes of a path, centre to centre
+PIPE_H = 0.12  # height of the pipe centre above the floor
+BAY_ROWS = 5
+BAY_LEN = 12.0  # length of crop row shown in the detailed model
+PATH_W = 3.0  # concrete path across the row ends
+PLANT_SPACING = 0.5

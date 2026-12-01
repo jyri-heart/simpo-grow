@@ -139,6 +139,22 @@ It fits this project unusually well: the pipes that carry the data centre's warm
 through the crop are the same pipes the robots drive on. To change rows, a trolley rolls off
 the pipes onto a concrete path at the end and drives to the next row on its own wheels.
 
+![3D model of a glasshouse bay with crop rows, pipe rails and two trolley robots](../hardware/site-concept/images/model-glasshouse-bay.png)
+
+A bay of five rows as a 3D model. Each path between rows has one loop of pipe: warm water
+flows out along the supply pipe (red), turns at the far end and comes back along the return
+pipe (orange). Both connect to headers sunk into the edge of the concrete path, so a trolley
+can drive across them.
+
+<p>
+  <img src="../hardware/site-concept/images/model-glasshouse-row.png" alt="A trolley robot on the pipe rails with its lift raised, reaching into the crop" width="44%">
+  <img src="../hardware/site-concept/images/model-glasshouse-path.png" alt="A trolley robot crossing the concrete path beside the pipe headers" width="54%">
+</p>
+
+Left, a trolley at work: flanged wheels on the two pipes, a scissor lift raising the platform,
+and on it an arm, a camera mast and a crate for the harvest. Right, a trolley with its lift
+lowered, crossing the concrete to the next row.
+
 ### 3. Outside: delivery robots on the ground
 
 Delivery robots load at the dispatch dock and travel on paths and pavements. They never enter
@@ -205,7 +221,8 @@ assumptions as the drawings. Shapes are simplified, and nothing is engineered.
 | Model | Shows | Files in `hardware/site-concept/models/` |
 |---|---|---|
 | Rack module | Racks, trays, lamps, pipes, reservoirs, the crane, and a work cell with two robot arms | `rack-module.glb`, `rack-module.step` |
-| Site | Buildings as simple volumes, with the racks and crop rows visible through the walls | `site.glb`, `site.step` |
+| Glasshouse bay | Five crop rows with gutters, plants and lamps; pipe rails with supply and return headers; two trolley robots | `glasshouse-bay.glb`, `glasshouse-bay.step` |
+| Site | Buildings as simple volumes, with the racks, crop rows and pipe rails visible through the walls | `site.glb`, `site.step` |
 
 To look around them in a browser:
 
@@ -213,9 +230,14 @@ To look around them in a browser:
 python3 -m http.server --directory hardware
 ```
 
-Then open <http://localhost:8000/viewer.html?model=site-concept/models/site.glb> or
-<http://localhost:8000/viewer.html?model=site-concept/models/rack-module.glb>. The model files
-are stored with Git LFS, and the viewer needs an internet connection for three.js.
+Then open one of:
+
+- <http://localhost:8000/viewer.html?model=site-concept/models/site.glb>
+- <http://localhost:8000/viewer.html?model=site-concept/models/rack-module.glb>
+- <http://localhost:8000/viewer.html?model=site-concept/models/glasshouse-bay.glb>
+
+The model files are stored with Git LFS, and the viewer needs an internet connection for
+three.js.
 
 To rebuild them after changing the assumptions:
 
