@@ -78,14 +78,13 @@ the food home. The main language is Python. Architecture and roadmap:
 |---|---|---|
 | `core/` | Shared data models and MQTT topics (`simpo_core`) | First version |
 | `services/controller/` | Grow unit control logic (`simpo_controller`) | First version |
-| `services/api/` | Telemetry storage, HTTP API and operator dashboard (`simpo_api`) | First version |
+| `services/api/` | HTTP API, operator dashboard and resident app (`simpo_api`) | First version |
 | `sim/` | Simulated grow unit (`simpo_sim`) | First version |
 | `dev/` | Whole system in one process for local development (`simpo_dev`) | First version |
-| `services/ledger/` | Virtual currency ledger and wallets | Planned |
-| `services/orders/` | Food orders and deliveries | Planned |
+| `services/ledger/` | Virtual currency ledger and wallets (`simpo_ledger`) | First version |
+| `services/orders/` | Residents, menu and food orders (`simpo_orders`) | First version |
 | `firmware/` | Microcontroller code (MicroPython, ESP32) | Planned |
 | `robotics/` | ROS 2 packages for the robots | Planned |
-| `apps/` | Resident app | Planned |
 | `hardware/` | 3D models (CadQuery), schematics, bills of materials | Planned |
 | `infra/` | MQTT broker for development; deployment is planned | Started |
 
@@ -106,9 +105,14 @@ uv run ruff format .  # format
 uv run simpo-dev
 ```
 
-Then open <http://127.0.0.1:8000>. This starts an MQTT broker, the controller, the API and a
-simulated grow unit in one process. The unit lives through a winter day every five minutes
-while the controller keeps it warm, and the dashboard follows along live.
+This starts an MQTT broker, the controller, the API and a simulated grow unit in one process,
+and prints two links:
+
+- **Operator dashboard** at <http://127.0.0.1:8000>. The unit lives through a winter day every
+  five minutes while the controller keeps it warm, and the dashboard follows along live.
+- **Resident app** at `/app/`, signed in as a demo resident. Watch the wallet fill up, order a
+  meal, and follow it to the door. A stand-in for the kitchen and robots moves each order to
+  the next stage every few seconds.
 
 To run the pieces separately against a real broker:
 
@@ -121,6 +125,24 @@ uv run simpo-sim run --speed 5
 
 `uv run simpo-sim day` prints one simulated day without any network. Services read the broker
 address from `SIMPO_MQTT_HOST` and `SIMPO_MQTT_PORT`.
+
+Run this way, the API starts with no residents and an empty menu. Set `SIMPO_ADMIN_TOKEN` to
+enable the admin API, then register a resident and stock the menu:
+
+```sh
+export SIMPO_ADMIN_TOKEN=choose-a-long-random-value
+uv run simpo-api
+
+curl -X POST localhost:8000/api/admin/residents \
+  -H "Authorization: Bearer $SIMPO_ADMIN_TOKEN" -H "Content-Type: application/json" \
+  -d '{"name": "Aino", "address": "Kasvihuonekatu 1"}'
+curl -X PUT localhost:8000/api/admin/menu/tomato-soup \
+  -H "Authorization: Bearer $SIMPO_ADMIN_TOKEN" -H "Content-Type: application/json" \
+  -d '{"name": "Tomato soup", "description": "With basil", "price": 30, "available": 10}'
+```
+
+The first call returns the resident's access token once. They sign in at
+`/app/#token=<token>` or by typing the token into the app.
 
 All code, comments and documentation are written in English.
 

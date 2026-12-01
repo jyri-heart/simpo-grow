@@ -6,6 +6,8 @@ requires-python = ">=3.12"
 dependencies = [
     "simpo-core",
     "simpo-controller",
+    "simpo-ledger",
+    "simpo-orders",
     "aiomqtt>=2.3",
     "fastapi>=0.115",
     "uvicorn>=0.30",
@@ -21,3 +23,5 @@ build-backend = "hatchling.build"
 [tool.uv.sources]
 simpo-core = { workspace = true }
 simpo-controller = { workspace = true }
+simpo-ledger = { workspace = true }
+simpo-orders = { workspace = true }

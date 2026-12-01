@@ -14,6 +14,8 @@ members = [
     "simpo-core",
     "simpo-dev",
     "simpo-grow",
+    "simpo-ledger",
+    "simpo-orders",
     "simpo-sim",
 ]
 
@@ -710,6 +712,8 @@ dependencies = [
     { name = "fastapi" },
     { name = "simpo-controller" },
     { name = "simpo-core" },
+    { name = "simpo-ledger" },
+    { name = "simpo-orders" },
     { name = "uvicorn" },
 ]
 
@@ -719,6 +723,8 @@ requires-dist = [
     { name = "fastapi", specifier = ">=0.115" },
     { name = "simpo-controller", editable = "services/controller" },
     { name = "simpo-core", editable = "core" },
+    { name = "simpo-ledger", editable = "services/ledger" },
+    { name = "simpo-orders", editable = "services/orders" },
     { name = "uvicorn", specifier = ">=0.30" },
 ]
 
@@ -751,6 +757,8 @@ dependencies = [
     { name = "simpo-api" },
     { name = "simpo-controller" },
     { name = "simpo-core" },
+    { name = "simpo-ledger" },
+    { name = "simpo-orders" },
     { name = "simpo-sim" },
 ]
 
@@ -760,6 +768,8 @@ requires-dist = [
     { name = "simpo-api", editable = "services/api" },
     { name = "simpo-controller", editable = "services/controller" },
     { name = "simpo-core", editable = "core" },
+    { name = "simpo-ledger", editable = "services/ledger" },
+    { name = "simpo-orders", editable = "services/orders" },
     { name = "simpo-sim", editable = "sim" },
 ]
 
@@ -772,6 +782,8 @@ dependencies = [
     { name = "simpo-controller" },
     { name = "simpo-core" },
     { name = "simpo-dev" },
+    { name = "simpo-ledger" },
+    { name = "simpo-orders" },
     { name = "simpo-sim" },
 ]
 
@@ -788,6 +800,8 @@ requires-dist = [
     { name = "simpo-controller", editable = "services/controller" },
     { name = "simpo-core", editable = "core" },
     { name = "simpo-dev", editable = "dev" },
+    { name = "simpo-ledger", editable = "services/ledger" },
+    { name = "simpo-orders", editable = "services/orders" },
     { name = "simpo-sim", editable = "sim" },
 ]
 
@@ -797,6 +811,22 @@ dev = [
     { name = "pytest", specifier = ">=8" },
     { name = "ruff", specifier = ">=0.8" },
 ]
+
+[[package]]
+name = "simpo-ledger"
+version = "0.1.0"
+source = { editable = "services/ledger" }
+
+[[package]]
+name = "simpo-orders"
+version = "0.1.0"
+source = { editable = "services/orders" }
+dependencies = [
+    { name = "simpo-ledger" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "simpo-ledger", editable = "services/ledger" }]
 
 [[package]]
 name = "simpo-sim"

@@ -51,14 +51,18 @@ flowchart LR
 - **Simulator** (`sim`). A virtual grow unit for developing and testing control logic without
   hardware. It speaks the same MQTT messages as a real unit, optionally faster than real time.
 - **Ledger** (`services/ledger`). Residents' virtual currency as double-entry bookkeeping in a
-  database. No blockchain.
-- **Orders** (`services/orders`). Menu based on stock, ordering, payment from the ledger,
-  preparation and delivery.
+  database, in whole credits. No blockchain. Every resident's wallet earns an allowance
+  continuously (100 credits per day for now), issued from a single issuance account so the
+  total in circulation is always known.
+- **Orders** (`services/orders`). Residents, the menu with its stock, and orders. Placing an
+  order reserves stock and charges the wallet atomically; cancelling before the kitchen starts
+  refunds and restocks. Orders move through placed, preparing, out for delivery and delivered.
 - **Robots** (`robotics`). ROS 2 (Python). Plant care and harvesting robots inside the site,
   delivery robots for home delivery.
 - **Operator dashboard.** A web page served by the API: live readings, actuator states and
   24-hour charts for every unit. Plain JavaScript with no build step.
-- **Resident app** (`apps`). Wallet and ordering, built as a web app (TypeScript). Planned.
+- **Resident app.** A phone-first web page served by the API at `/app/`: wallet balance,
+  today's menu, ordering and order tracking. Plain JavaScript with no build step.
 - **Hardware** (`hardware`). 3D models are written as code with CadQuery.
 
 ## Messages
@@ -76,13 +80,27 @@ they do not know, so units and services can be upgraded independently.
 The controller schedules lights and irrigation from the timestamp in each telemetry message,
 read as UTC. Per-site time zones are not handled yet.
 
+## Access control
+
+- **Residents** sign in to the wallet and ordering endpoints with a bearer token issued when
+  they are registered. Only a hash of the token is stored.
+- **Admin endpoints** (registering residents, stocking the menu, advancing orders) require the
+  token in `SIMPO_ADMIN_TOKEN` and are disabled when it is not set.
+- **Telemetry endpoints and the operator dashboard are not protected yet**, and neither is the
+  MQTT broker. The API must not be exposed to the internet in this state, and it needs to be
+  served over HTTPS before real tokens are used.
+
 ## Roadmap
 
 1. **Repository skeleton and architecture.** Done.
 2. **Simulated grow unit.** Done: the simulator, controller, telemetry storage and operator
    dashboard run end to end over MQTT. Still open: grow recipes are a single built-in default,
    the dashboard is read-only, and the broker has no authentication.
-3. **Wallet and ordering.** Ledger, earning balance, ordering from the app.
+3. **Wallet and ordering.** Done: ledger with automatic allowance, menu, ordering,
+   cancellation and order tracking in the resident app. Still open: orders are advanced by
+   hand or by the demo stand-in until the kitchen and robots exist, stock is entered by hand
+   rather than from harvests, lost access tokens cannot be reissued, and the allowance rate
+   and prices are placeholders.
 4. **First physical prototype.** One grow shelf on an ESP32.
 5. **Robots, waste recycling, waste heat integration and food preparation.**
 

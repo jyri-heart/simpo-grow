@@ -3,7 +3,15 @@ name = "simpo-grow"
 version = "0.1.0"
 description = "Automated food production system: growing, robots, orders and wallet"
 requires-python = ">=3.12"
-dependencies = ["simpo-core", "simpo-controller", "simpo-sim", "simpo-api", "simpo-dev"]
+dependencies = [
+    "simpo-core",
+    "simpo-controller",
+    "simpo-ledger",
+    "simpo-orders",
+    "simpo-sim",
+    "simpo-api",
+    "simpo-dev",
+]
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.8", "httpx2"]
@@ -12,17 +20,19 @@ dev = ["pytest>=8", "ruff>=0.8", "httpx2"]
 package = false
 
 [tool.uv.workspace]
-members = ["core", "services/controller", "services/api", "sim", "dev"]
+members = ["core", "services/*", "sim", "dev"]
 
 [tool.uv.sources]
 simpo-core = { workspace = true }
 simpo-controller = { workspace = true }
 simpo-sim = { workspace = true }
 simpo-api = { workspace = true }
+simpo-ledger = { workspace = true }
+simpo-orders = { workspace = true }
 simpo-dev = { workspace = true }
 
 [tool.pytest.ini_options]
-testpaths = ["core/tests", "services/controller/tests", "services/api/tests", "sim/tests", "dev/tests"]
+testpaths = ["core/tests", "services", "sim/tests", "dev/tests"]
 addopts = "--import-mode=importlib"
 
 [tool.ruff]

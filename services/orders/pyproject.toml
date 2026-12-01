@@ -1,0 +1,13 @@
+[project]
+name = "simpo-orders"
+version = "0.1.0"
+description = "Residents, menu and food orders"
+requires-python = ">=3.12"
+dependencies = ["simpo-ledger"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv.sources]
+simpo-ledger = { workspace = true }

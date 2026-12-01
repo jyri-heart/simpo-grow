@@ -1,0 +1,10 @@
+[project]
+name = "simpo-ledger"
+version = "0.1.0"
+description = "Virtual currency ledger and wallets"
+requires-python = ">=3.12"
+dependencies = []
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
