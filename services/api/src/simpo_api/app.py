@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import asyncio
 import math
+import time
+from collections.abc import Callable
 from contextlib import asynccontextmanager
 from dataclasses import asdict, fields
 from pathlib import Path
@@ -13,8 +15,10 @@ from fastapi.responses import StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from simpo_controller import GrowRecipe
 from simpo_core import Telemetry
+from simpo_orders import Shop
 
 from simpo_api.live import Hub, event, ingest
+from simpo_api.shop import shop_router
 from simpo_api.store import TelemetryStore
 
 STATIC_DIR = Path(__file__).parent / "static"
@@ -22,8 +26,18 @@ MAX_HISTORY_POINTS = 600
 KEEP_ALIVE_S = 15
 
 
-def create_app(store: TelemetryStore, mqtt: tuple[str, int] | None = None) -> FastAPI:
-    """Build the app. With `mqtt` set, telemetry is ingested from that broker while it runs."""
+def create_app(
+    store: TelemetryStore,
+    mqtt: tuple[str, int] | None = None,
+    shop: Shop | None = None,
+    admin_token: str | None = None,
+    clock: Callable[[], float] = time.time,
+) -> FastAPI:
+    """Build the app.
+
+    With `mqtt` set, telemetry is ingested from that broker while the app runs. With `shop`
+    set, the wallet and ordering endpoints and the resident app are served as well.
+    """
     hub = Hub()
 
     @asynccontextmanager
@@ -84,6 +98,9 @@ def create_app(store: TelemetryStore, mqtt: tuple[str, int] | None = None) -> Fa
         return StreamingResponse(
             events(), media_type="text/event-stream", headers={"Cache-Control": "no-cache"}
         )
+
+    if shop is not None:
+        app.include_router(shop_router(shop, admin_token, clock))
 
     app.mount("/", StaticFiles(directory=STATIC_DIR, html=True), name="dashboard")
     return app

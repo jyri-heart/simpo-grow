@@ -3,7 +3,15 @@ name = "simpo-dev"
 version = "0.1.0"
 description = "Runs the whole system locally in one process"
 requires-python = ">=3.12"
-dependencies = ["simpo-core", "simpo-controller", "simpo-sim", "simpo-api", "amqtt>=0.11"]
+dependencies = [
+    "simpo-core",
+    "simpo-controller",
+    "simpo-ledger",
+    "simpo-orders",
+    "simpo-sim",
+    "simpo-api",
+    "amqtt>=0.11",
+]
 
 [project.scripts]
 simpo-dev = "simpo_dev.__main__:main"
@@ -17,3 +25,5 @@ simpo-core = { workspace = true }
 simpo-controller = { workspace = true }
 simpo-sim = { workspace = true }
 simpo-api = { workspace = true }
+simpo-ledger = { workspace = true }
+simpo-orders = { workspace = true }

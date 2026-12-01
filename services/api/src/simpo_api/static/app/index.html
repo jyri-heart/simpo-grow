@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b101b" />
+    <title>Simpo Grow</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="sign-in" hidden>
+      <h1>Simpo Grow</h1>
+      <p class="lead">Free local food, delivered to your door.</p>
+      <form id="sign-in-form">
+        <label for="code">Access code</label>
+        <input id="code" name="code" autocomplete="off" autocapitalize="off" spellcheck="false" required />
+        <p id="sign-in-error" class="error" role="alert" hidden></p>
+        <button type="submit" class="primary">Sign in</button>
+      </form>
+      <p class="hint">You received your access code when you were registered as a resident.</p>
+    </main>
+
+    <main id="app" hidden>
+      <header class="top">
+        <h1>Simpo Grow</h1>
+        <button id="sign-out" type="button" class="link">Sign out</button>
+      </header>
+
+      <section class="wallet" aria-labelledby="wallet-title">
+        <p id="wallet-title" class="eyebrow"></p>
+        <p class="balance"><span id="balance">–</span> <small>credits</small></p>
+        <p id="allowance" class="muted"></p>
+      </section>
+
+      <section aria-labelledby="orders-title" id="orders-section" hidden>
+        <h2 id="orders-title">Your orders</h2>
+        <ul id="orders" class="cards"></ul>
+      </section>
+
+      <section aria-labelledby="menu-title">
+        <h2 id="menu-title">Today's menu</h2>
+        <ul id="menu" class="cards"></ul>
+      </section>
+    </main>
+
+    <aside id="cart" hidden>
+      <p id="cart-message" class="error" role="alert" hidden></p>
+      <div class="cart-row">
+        <p id="cart-summary"></p>
+        <button id="place-order" type="button" class="primary">Order</button>
+      </div>
+    </aside>
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
