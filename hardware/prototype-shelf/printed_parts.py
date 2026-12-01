@@ -37,6 +37,9 @@ EC_PROBE_D = 12.0
 TEMP_PROBE_D = 6.0  # DS18B20 probe sleeve
 LEVEL_SENSOR_D = 25.0  # body of the level sensor where it passes through the mount
 CHANNEL_OUTER_W = CHANNEL_W * CM
+LED_BAR_W = 25.0  # LED bar cross-section: width
+LED_BAR_H = 12.0  # LED bar cross-section: height
+DECK_WIRE_D = 6.0  # the deck wire the LED bars hang from
 SCREW_D = 4.3  # clearance hole for M4 screws
 
 # ---- Printing allowances
@@ -181,6 +184,104 @@ def level_sensor_mount():
     return mount
 
 
+HANGER_T = 12.0  # length of a hanger along the LED bar
+HANGER_WALL = 2.4
+HANGER_STEM = 8.0
+HANGER_LIP = 2.5  # how far each lip reaches under the bar
+
+
+def hanger_drop():
+    """Distance from the centre of the deck wire down to the top of the LED bar."""
+    return DECK_WIRE_D / 2 + SNAP + HANGER_WALL - 1 + HANGER_STEM + HANGER_WALL + FIT
+
+
+def led_bar_hanger():
+    """A hook that snaps over a deck wire and carries an LED bar underneath, lamps down.
+
+    Slide two onto each bar from its ends, then press the hooks onto a deck wire that runs
+    the same way as the bar. The outline is drawn in the XY plane with +Y pointing up as
+    used, and the origin on the centre of the wire. Print it flat, exactly as exported.
+    """
+    cavity_w = LED_BAR_W + 2 * FIT
+    cavity_h = LED_BAR_H + 2 * FIT
+    wire_r = DECK_WIRE_D / 2 + SNAP
+    ring_r = wire_r + HANGER_WALL
+    cradle_top = -(ring_r - 1 + HANGER_STEM)  # top of the cradle's roof
+    cavity_top = cradle_top - HANGER_WALL
+
+    def slab(width, top, bottom, x=0.0):
+        return (
+            cq.Workplane("XY")
+            .center(x, (top + bottom) / 2)
+            .rect(width, top - bottom)
+            .extrude(HANGER_T)
+        )
+
+    hook = (
+        cq.Workplane("XY")
+        .circle(ring_r)
+        .circle(wire_r)
+        .extrude(HANGER_T)
+        .cut(slab(ring_r + 1, DECK_WIRE_D * 0.4, -DECK_WIRE_D * 0.4, x=(ring_r + 1) / 2))
+    )
+    stem = slab(5, -(ring_r - 1), cradle_top)
+    cradle = (
+        slab(cavity_w + 2 * HANGER_WALL, cradle_top, cavity_top - cavity_h - HANGER_WALL)
+        .cut(slab(cavity_w, cavity_top, cavity_top - cavity_h))
+        .cut(slab(cavity_w - 2 * HANGER_LIP, cavity_top - cavity_h, cavity_top - cavity_h - 10))
+    )
+    return hook.union(stem).union(cradle).cut(cq.Workplane("XY").circle(wire_r).extrude(HANGER_T))
+
+
+TRAY_L, TRAY_W, TRAY_T = 200.0, 140.0, 2.6
+TRAY_PITCH = 15.0  # spacing of the mounting holes
+TRAY_FOOT_H = 8.0
+M3_HOLE = 3.2
+
+
+def electronics_tray():
+    """A mounting plate with a grid of M3 holes, so any board can be fixed where it fits.
+
+    Boards go on with M3 screws and the printed standoffs, or with cable ties through the
+    holes. Four feet lift the plate so nuts and cables fit underneath; screw through the
+    feet to fix the plate in the enclosure. It is exported feet up, the way it is printed.
+    Turn it over to use it.
+    """
+    plate = (
+        cq.Workplane("XY")
+        .box(TRAY_L, TRAY_W, TRAY_T, centered=(True, True, False))
+        .edges("|Z")
+        .fillet(6)
+    )
+    feet = [(sx * (TRAY_L / 2 - 10), sy * (TRAY_W / 2 - 10)) for sx in (-1, 1) for sy in (-1, 1)]
+    columns = int((TRAY_L - 20) / TRAY_PITCH) + 1
+    rows = int((TRAY_W - 20) / TRAY_PITCH) + 1
+    grid = [
+        (x, y)
+        for i in range(columns)
+        for j in range(rows)
+        for x, y in [((i - (columns - 1) / 2) * TRAY_PITCH, (j - (rows - 1) / 2) * TRAY_PITCH)]
+        if all(math.hypot(x - fx, y - fy) > 9 for fx, fy in feet)
+    ]
+    plate = plate.faces(">Z").workplane().pushPoints(grid).hole(M3_HOLE)
+    for fx, fy in feet:
+        foot = (
+            cq.Workplane("XY")
+            .circle(6)
+            .circle(SCREW_D / 2)
+            .extrude(TRAY_FOOT_H)
+            .translate((fx, fy, TRAY_T))
+        )
+        hole = cq.Workplane("XY").circle(SCREW_D / 2).extrude(TRAY_T).translate((fx, fy, 0))
+        plate = plate.union(foot).cut(hole)
+    return plate
+
+
+def standoff():
+    """A spacer that lifts a circuit board off the tray. Print one per board mounting hole."""
+    return cq.Workplane("XY").circle(3.6).circle(M3_HOLE / 2).extrude(6)
+
+
 def on_end(saddle):
     """Turn a saddle to stand on its end face, the way it should be printed."""
     return saddle.rotate((0, 0, 0), (0, 1, 0), -90)
@@ -205,6 +306,9 @@ def parts():
         "post-clip-hose": (post_clip(HOSE_OD), 4, "Clips the riser hose to a shelf post"),
         "post-clip-pipe": (post_clip(RETURN_PIPE_OD), 3, "Clips the return pipe to a shelf post"),
         "post-clip-tab": (post_clip(tab=True), 1, "Carries the air sensor on a shelf post"),
+        "led-bar-hanger": (led_bar_hanger(), 8, "Hangs an LED bar from a deck wire"),
+        "electronics-tray": (electronics_tray(), 1, "Mounting plate for the circuit boards"),
+        "standoff": (standoff(), 12, "Lifts a circuit board off the tray"),
     }
 
 
@@ -223,7 +327,7 @@ def main():
         print(f"{name:<22}{quantity:>4}  {dims:<20}{solid.Volume() / 1000:>6.0f} cm3")
         placed = shape.translate((cursor - size.xmin, 0, -size.zmin))
         layout.add(placed, name=name, color=cq.Color(0.91, 0.45, 0.10))
-        cursor += size.xlen + 25
+        cursor += size.xlen + 20
     layout.export(str(OUT / "all-parts.glb"), tolerance=0.05, angularTolerance=0.2)
 
 
