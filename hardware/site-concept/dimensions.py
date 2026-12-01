@@ -42,3 +42,10 @@ ROW_PITCH = 1.6
 WIRE_H = 4.5
 GUTTER_H = 1.0
 GLASSHOUSE_H = 6.5
+
+# ---- building heights for the 3D model
+DATA_CENTRE_H = 12.0
+RACK_HALL_H = HALL_H + 1.0  # clear height plus roof structure
+SERVICE_H = 6.0
+EAVE_H = 5.3  # glasshouse gutter height; GLASSHOUSE_H is the ridge
+ROOF_SPAN = 4.0  # width of one glasshouse roof gable

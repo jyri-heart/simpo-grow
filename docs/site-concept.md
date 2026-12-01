@@ -35,6 +35,12 @@ is a module at this scale, and how do robots reach plants on many levels.
 The example measures about 100 by 95 metres. A real site would follow the data centre's
 shape, the plot and the sun.
 
+![3D model of the example site seen from the south](../hardware/site-concept/images/model-site.png)
+
+The same layout as a 3D model, seen from the south: the glasshouse in front, the data centre
+behind it with a rack hall on either side, and the service building along the road. Orange
+pipes show the heat loop.
+
 ## From prototype to site
 
 The prototype's principles carry over. What changes is that plants stop being fixed in place.
@@ -54,6 +60,8 @@ The prototype's principles carry over. What changes is that plants stop being fi
 ## Rack module
 
 ![Cross-section and side view of a rack module with a stacker crane](../hardware/site-concept/images/rack-module.svg)
+
+![3D model of a rack module with its crane and work cell](../hardware/site-concept/images/model-rack-module.png)
 
 A rack module is two racks facing one narrow aisle, with a crane in the aisle and a work cell
 at one end. It is the unit a site is built from: each has its own crane, irrigation, lamps
@@ -95,6 +103,11 @@ both sides of its aisle. This is the same machine automated warehouses use.
 The crane carries trays to the **work cell** at the end of the aisle. There, robots at ground
 level do the handling: planting seedlings, checking plants with cameras, harvesting, and
 sending empty trays to be washed.
+
+![View down the crane aisle of the rack module](../hardware/site-concept/images/model-rack-aisle.png)
+
+Looking down the aisle: the crane's mast on its floor rail, with the carriage holding a tray
+it has just taken from the rack on the right.
 
 Why move the trays instead of sending robots up to the plants:
 
@@ -182,6 +195,33 @@ flowchart LR
 - **Cranes and conveyors are industrial machines** with their own controllers. The plan is to
   command them through a gateway rather than to write their motion control here.
 - **Work-cell robots and glasshouse trolleys** are where the planned ROS 2 work goes.
+
+## 3D models
+
+Both models are written as code in
+[`hardware/site-concept/model.py`](../hardware/site-concept/model.py) from the same planning
+assumptions as the drawings. Shapes are simplified, and nothing is engineered.
+
+| Model | Shows | Files in `hardware/site-concept/models/` |
+|---|---|---|
+| Rack module | Racks, trays, lamps, pipes, reservoirs, the crane, and a work cell with two robot arms | `rack-module.glb`, `rack-module.step` |
+| Site | Buildings as simple volumes, with the racks and crop rows visible through the walls | `site.glb`, `site.step` |
+
+To look around them in a browser:
+
+```sh
+python3 -m http.server --directory hardware
+```
+
+Then open <http://localhost:8000/viewer.html?model=site-concept/models/site.glb> or
+<http://localhost:8000/viewer.html?model=site-concept/models/rack-module.glb>. The model files
+are stored with Git LFS, and the viewer needs an internet connection for three.js.
+
+To rebuild them after changing the assumptions:
+
+```sh
+uv run --group cad python hardware/site-concept/model.py
+```
 
 ## Steps from here
 
