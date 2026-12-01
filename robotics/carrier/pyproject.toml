@@ -1,0 +1,13 @@
+[project]
+name = "simpo-carrier"
+version = "0.1.0"
+description = "Drive logic and simulator for the Carrier robot base"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+simpo-carrier-sim = "simpo_carrier.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

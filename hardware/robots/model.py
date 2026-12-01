@@ -127,19 +127,25 @@ def drive_base():
     p.add("frame", cbox(0, 0, BASE_TOP, d.BASE_L, d.BASE_W, DECK_T))  # deck plate
 
     drive_x = -0.14
+    caster_x = 0.2
+    p.add(
+        "frame", box(caster_x - PROFILE / 2, -half_w, low, PROFILE, d.BASE_W, PROFILE)
+    )  # caster rail
     for side in (-1, 1):
         y = side * (half_w + WHEEL_W / 2 + 0.008)
         tyre, hub = wheel(drive_x, y, d.WHEEL_D)
         p.add("drive", tyre)
         p.add("frame", hub)
-        mount_y = side * (half_w - 0.02) - 0.02
-        p.add(
-            "printed", box(drive_x - 0.05, mount_y, low + PROFILE, 0.1, 0.04, 0.09)
-        )  # motor mount
+        # The axle clamp hangs under the lower side rail and grips the motor's axle stub.
+        rail_y = side * (half_w - PROFILE / 2)
+        p.add("printed", cbox(drive_x, rail_y, low - 0.04, 0.07, 0.034, 0.04))
         caster_y = side * 0.14
-        tyre, hub = wheel(0.2, caster_y, d.CASTER_D, 0.025)
+        tyre, hub = wheel(caster_x, caster_y, d.CASTER_D, 0.025)
         p.add("drive", tyre)
-        p.add("printed", cbox(0.2, caster_y, d.CASTER_D - 0.01, 0.05, 0.05, 0.05))  # caster fork
+        p.add(
+            "printed",
+            cbox(caster_x, caster_y, d.CASTER_D - 0.012, 0.06, 0.05, low - d.CASTER_D + 0.012),
+        )
     p.add("drive", box(half_l, -half_w + 0.02, low + 0.03, 0.015, d.BASE_W - 0.04, 0.06))  # bumper
 
     p.add("power", cbox(-0.02, 0, low + 0.004, 0.22, 0.16, 0.11))

@@ -53,6 +53,9 @@ def test_balance_grows_with_time(api):
     assert me["balance"] == 250
     assert me["name"] == "Alice"
     assert me["allowance_per_day"] == 100
+    assert me["balance_cap"] == 300
+    api.clock.now = 40 * DAY
+    assert api.get("/api/me", headers=api.alice).json()["balance"] == 300
     assert "token" not in str(me)
 
 
@@ -122,3 +125,34 @@ def test_admin_api_is_disabled_without_a_configured_token():
     client = TestClient(create_app(TelemetryStore(), shop=shop))
     response = client.get("/api/admin/orders", headers=ADMIN)
     assert response.status_code == 403
+
+
+def test_admin_sees_metrics_and_can_change_the_allowance(api):
+    order(api, soup=2)
+    assert order(api, key="key-0002", soup=9).status_code == 409  # more than there is
+    written = api.post("/api/admin/menu/soup/write-off", json={"quantity": 2}, headers=ADMIN)
+    assert written.json()["available"] == 1
+    assert (
+        api.post("/api/admin/menu/soup/write-off", json={"quantity": 5}, headers=ADMIN).status_code
+        == 409
+    )
+    assert (
+        api.post("/api/admin/menu/nope/write-off", json={"quantity": 1}, headers=ADMIN).status_code
+        == 404
+    )
+
+    metrics = api.get("/api/admin/metrics", headers=ADMIN).json()
+    assert metrics["portions_served"] == 2
+    assert metrics["portions_wasted"] == 2
+    assert metrics["orders_refused_for_stock"] == 1
+    assert metrics["credits"] == {"issued": 100, "redeemed": 60, "circulating": 40}
+    assert metrics["suggested_allowance"] == 90  # an order was refused for lack of stock
+    assert api.get("/api/admin/metrics").status_code == 401
+
+    assert api.put("/api/admin/allowance", json={"per_day": 90}, headers=ADMIN).json() == {
+        "allowance_per_day": 90
+    }
+    me = api.get("/api/me", headers=api.alice).json()
+    assert (me["allowance_per_day"], me["balance_cap"], me["balance"]) == (90, 270, 40)
+    assert api.put("/api/admin/allowance", json={"per_day": 0}, headers=ADMIN).status_code == 422
+    assert api.put("/api/admin/allowance", json={"per_day": 90}).status_code == 401

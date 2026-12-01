@@ -1,4 +1,4 @@
-// Resident app: wallet balance, today's menu, ordering and order tracking.
+// Resident app: credit balance, today's menu, ordering and order tracking.
 
 const TOKEN_KEY = "simpo.token";
 const REFRESH_MS = 3000;
@@ -75,11 +75,16 @@ function signOut(message) {
 
 // ---- rendering
 
-function renderWallet() {
+function renderBalance() {
   const { me } = state;
-  $("wallet-title").textContent = `${me.name}'s wallet`;
+  $("balance-title").textContent = `${me.name}'s meal credits`;
   $("balance").textContent = me.balance.toLocaleString("en");
-  $("allowance").textContent = `+${me.allowance_per_day} credits every day, added automatically.`;
+  const full = me.balance_cap != null && me.balance >= me.balance_cap;
+  $("allowance").textContent = full
+    ? "Your credits are full. Order a meal and they will start topping up again."
+    : me.balance_cap != null
+      ? `+${me.allowance_per_day} credits every day, up to ${me.balance_cap}.`
+      : `+${me.allowance_per_day} credits every day, added automatically.`;
 }
 
 function cartTotals() {
@@ -246,7 +251,7 @@ async function refresh() {
   }
   $("sign-in").hidden = true;
   $("app").hidden = false;
-  renderWallet();
+  renderBalance();
   renderOrders();
   renderMenu();
 }

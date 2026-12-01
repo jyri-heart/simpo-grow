@@ -11,5 +11,7 @@ as code (CadQuery). Binary exports (`.step`, `.stl`, `.3mf`, `.glb`) are stored 
   [site concept](../docs/site-concept.md), generated from planning assumptions.
 - [`robots/`](robots/): drawing and 3D models of the robot family for the
   [robot concept](../docs/robots.md).
+- [`robots/carrier/`](robots/carrier/README.md): the Carrier drive base in detail. Parts list,
+  printable parts and wiring.
 - [`viewer.html`](viewer.html): a browser viewer for the 3D models. Serve this directory with
   `python3 -m http.server --directory hardware` and open `viewer.html`.

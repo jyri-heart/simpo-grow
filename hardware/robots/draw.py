@@ -84,8 +84,8 @@ def base(c):
     c.wheel(0.14, d.WHEEL_D)
     c.wheel(d.BASE_L - 0.07, d.CASTER_D, GREY)
     c.box(0, d.GROUND_CLEARANCE, d.BASE_L, d.BASE_H, DRIVE, 6)
-    c.box(0.22, d.GROUND_CLEARANCE + 0.04, 0.2, 0.13, POWER)
-    c.box(0.45, d.GROUND_CLEARANCE + 0.06, 0.11, 0.1, BRAIN)
+    c.box(0.22, d.GROUND_CLEARANCE + 0.03, 0.2, 0.11, POWER)
+    c.box(0.45, d.GROUND_CLEARANCE + 0.04, 0.11, 0.09, BRAIN)
     c.box(d.BASE_L - 0.05, d.DECK_H - 0.04, 0.07, 0.06, BRAIN, 2)  # lidar
     c.box(0.18, d.DECK_H, 0.24, 0.025, TOOL, 2)  # tool interface
 

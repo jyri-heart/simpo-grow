@@ -10,6 +10,7 @@ resolution-markers = [
 [manifest]
 members = [
     "simpo-api",
+    "simpo-carrier",
     "simpo-controller",
     "simpo-core",
     "simpo-dev",
@@ -2124,6 +2125,11 @@ requires-dist = [
 ]
 
 [[package]]
+name = "simpo-carrier"
+version = "0.1.0"
+source = { editable = "robotics/carrier" }
+
+[[package]]
 name = "simpo-controller"
 version = "0.1.0"
 source = { editable = "services/controller" }
@@ -2174,6 +2180,7 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "simpo-api" },
+    { name = "simpo-carrier" },
     { name = "simpo-controller" },
     { name = "simpo-core" },
     { name = "simpo-dev" },
@@ -2195,6 +2202,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "simpo-api", editable = "services/api" },
+    { name = "simpo-carrier", editable = "robotics/carrier" },
     { name = "simpo-controller", editable = "services/controller" },
     { name = "simpo-core", editable = "core" },
     { name = "simpo-dev", editable = "dev" },

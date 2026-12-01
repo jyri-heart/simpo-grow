@@ -11,6 +11,7 @@ dependencies = [
     "simpo-sim",
     "simpo-api",
     "simpo-dev",
+    "simpo-carrier",
 ]
 
 [dependency-groups]
@@ -21,7 +22,7 @@ cad = ["cadquery>=2.5"]  # only for hardware/**/model.py; not installed by defau
 package = false
 
 [tool.uv.workspace]
-members = ["core", "services/*", "sim", "dev"]
+members = ["core", "services/*", "sim", "dev", "robotics/carrier"]
 
 [tool.uv.sources]
 simpo-core = { workspace = true }
@@ -31,9 +32,10 @@ simpo-api = { workspace = true }
 simpo-ledger = { workspace = true }
 simpo-orders = { workspace = true }
 simpo-dev = { workspace = true }
+simpo-carrier = { workspace = true }
 
 [tool.pytest.ini_options]
-testpaths = ["core/tests", "services", "sim/tests", "dev/tests", "firmware/tests"]
+testpaths = ["core/tests", "services", "sim/tests", "dev/tests", "firmware/tests", "robotics/carrier/tests"]
 addopts = "--import-mode=importlib"
 
 [tool.ruff]
@@ -48,7 +50,7 @@ select = ["E", "F", "I", "UP", "B"]
 "firmware/grow_unit/*" = ["UP"]
 # SVG markup strings read better unbroken.
 "hardware/*/draw.py" = ["E501"]
-"hardware/robots/model.py" = ["E501"]  # long one-line part definitions read better unbroken
+"hardware/robots/**/*.py" = ["E501"]  # long one-line part definitions read better unbroken
 
 [tool.ruff.lint.isort]
 known-first-party = ["logic", "hardware", "dimensions"]

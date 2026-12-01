@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" role="img" aria-labelledby="t d">
+<title id="t">Carrier wiring</title><desc id="d">Block diagram of the Carrier's power, safety and data wiring.</desc>
+<rect width="1200" height="700" fill="#fbfaf7"/>
+<text x="40" y="44" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="24" font-weight="600" text-anchor="start" fill="#1f2733">Carrier wiring</text>
+<text x="40" y="68" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#5b6474">Motor power passes through a contactor that only the safety circuit can hold closed. Grounds are joined and not drawn.</text>
+<rect x="40" y="120" width="150" height="64" rx="8" fill="#f6e3e3" stroke="#1f2733" stroke-width="1.4"/>
+<text x="115.0" y="149.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1f2733">Battery</text>
+<text x="115.0" y="167.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474">36 V, with its own BMS</text>
+<rect x="240" y="120" width="110" height="64" rx="8" fill="#fff" stroke="#1f2733" stroke-width="1.4"/>
+<text x="295.0" y="149.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1f2733">Fuse</text>
+<text x="295.0" y="167.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474">main, at the battery</text>
+<rect x="400" y="120" width="150" height="64" rx="8" fill="#fff" stroke="#1f2733" stroke-width="1.4"/>
+<text x="475.0" y="149.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1f2733">Contactor</text>
+<text x="475.0" y="167.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474">rated for DC</text>
+<rect x="640" y="120" width="190" height="64" rx="8" fill="#fff" stroke="#1f2733" stroke-width="1.4"/>
+<text x="735.0" y="149.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1f2733">Motor controller</text>
+<text x="735.0" y="167.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474">hoverboard mainboard</text>
+<rect x="920" y="100" width="130" height="46" rx="8" fill="#fff" stroke="#1f2733" stroke-width="1.4"/>
+<text x="985.0" y="128.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1f2733">Left hub motor</text>
+<rect x="920" y="158" width="130" height="46" rx="8" fill="#fff" stroke="#1f2733" stroke-width="1.4"/>
+<text x="985.0" y="186.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1f2733">Right hub motor</text>
+<path d="M190 152L240 152" fill="none" stroke="#c92a2a" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M350 152L400 152" fill="none" stroke="#c92a2a" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="355" y="132" width="31.2" height="15" fill="#fbfaf7"/>
+<text x="358" y="143" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="600" text-anchor="start" fill="#c92a2a">36 V</text>
+<path d="M550 152L640 152" fill="none" stroke="#c92a2a" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="559" y="132" width="56.4" height="15" fill="#fbfaf7"/>
+<text x="562" y="143" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="600" text-anchor="start" fill="#c92a2a">switched</text>
+<path d="M830 140L880 140L880 123L920 123" fill="none" stroke="#c92a2a" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M830 164L880 164L880 181L920 181" fill="none" stroke="#c92a2a" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="240" y="260" width="150" height="60" rx="8" fill="#fff" stroke="#1f2733" stroke-width="1.4"/>
+<text x="315.0" y="287.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1f2733">Converter</text>
+<text x="315.0" y="305.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474">36 V to 5 V</text>
+<path d="M375 152L375 220L315 220L315 260" fill="none" stroke="#c92a2a" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="319" y="225" width="69.0" height="15" fill="#fbfaf7"/>
+<text x="322" y="236" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="600" text-anchor="start" fill="#c92a2a">unswitched</text>
+<rect x="480" y="250" width="170" height="80" rx="8" fill="#fff" stroke="#1f2733" stroke-width="1.4"/>
+<text x="565.0" y="287.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1f2733">Raspberry Pi</text>
+<text x="565.0" y="305.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474">navigation, ROS 2</text>
+<rect x="480" y="400" width="170" height="80" rx="8" fill="#fff" stroke="#1f2733" stroke-width="1.4"/>
+<text x="565.0" y="437.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1f2733">Safety controller</text>
+<text x="565.0" y="455.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474">ESP32</text>
+<path d="M390 290L480 290" fill="none" stroke="#9c36b5" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="417" y="270" width="24.9" height="15" fill="#fbfaf7"/>
+<text x="420" y="281" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="600" text-anchor="start" fill="#9c36b5">5 V</text>
+<path d="M440 290L440 440L480 440" fill="none" stroke="#9c36b5" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M650 275L735 275L735 184" fill="none" stroke="#2f7fd6" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="657" y="255" width="144.6" height="15" fill="#fbfaf7"/>
+<text x="660" y="266" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="600" text-anchor="start" fill="#2f7fd6">serial: speed commands</text>
+<path d="M565 330L565 400" fill="none" stroke="#2f7fd6" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="572" y="359" width="94.2" height="15" fill="#fbfaf7"/>
+<text x="575" y="370" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="600" text-anchor="start" fill="#2f7fd6">serial: status</text>
+<rect x="740" y="300" width="130" height="46" rx="8" fill="#fff" stroke="#1f2733" stroke-width="1.4"/>
+<text x="805.0" y="328.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1f2733">Lidar</text>
+<rect x="740" y="358" width="130" height="46" rx="8" fill="#fff" stroke="#1f2733" stroke-width="1.4"/>
+<text x="805.0" y="386.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1f2733">Camera</text>
+<path d="M650 305L700 305L700 323L740 323" fill="none" stroke="#2f7fd6" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="701" y="304" width="24.9" height="15" fill="#fbfaf7"/>
+<text x="704" y="315" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="600" text-anchor="start" fill="#2f7fd6">USB</text>
+<path d="M650 315L690 315L690 381L740 381" fill="none" stroke="#2f7fd6" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="60" y="400" width="150" height="60" rx="8" fill="#fff3e8" stroke="#1f2733" stroke-width="1.4"/>
+<text x="135.0" y="427.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1f2733">Emergency stop</text>
+<text x="135.0" y="445.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474">button, opens when pressed</text>
+<rect x="60" y="500" width="150" height="60" rx="8" fill="#fff3e8" stroke="#1f2733" stroke-width="1.4"/>
+<text x="135.0" y="527.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1f2733">Bumper switches</text>
+<text x="135.0" y="545.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474">front and rear</text>
+<rect x="480" y="540" width="170" height="60" rx="8" fill="#fff3e8" stroke="#1f2733" stroke-width="1.4"/>
+<text x="565.0" y="567.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1f2733">Contactor coil</text>
+<text x="565.0" y="585.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474">closed only when all agree</text>
+<path d="M210 430L300 430L300 570L480 570" fill="none" stroke="#e8590c" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="307" y="551" width="150.9" height="15" fill="#fbfaf7"/>
+<text x="310" y="562" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="600" text-anchor="start" fill="#e8590c">in series with the coil</text>
+<path d="M210 530L260 530L260 455L480 455" fill="none" stroke="#e8590c" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="297" y="435" width="75.3" height="15" fill="#fbfaf7"/>
+<text x="300" y="446" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="600" text-anchor="start" fill="#e8590c">to an input</text>
+<path d="M565 480L565 540" fill="none" stroke="#e8590c" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="572" y="504" width="43.8" height="15" fill="#fbfaf7"/>
+<text x="575" y="515" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="600" text-anchor="start" fill="#e8590c">enable</text>
+<path d="M650 570L700 570L700 210L475 210L475 184" fill="none" stroke="#e8590c" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<text x="712" y="500" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="600" text-anchor="start" fill="#e8590c">holds the</text>
+<text x="712" y="516" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="600" text-anchor="start" fill="#e8590c">contactor closed</text>
+<path d="M720 640h22" stroke="#c92a2a" stroke-width="3"/>
+<text x="747" y="644" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#1f2733">battery voltage</text>
+<path d="M838 640h22" stroke="#9c36b5" stroke-width="3"/>
+<text x="865" y="644" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#1f2733">5 V</text>
+<path d="M956 640h22" stroke="#2f7fd6" stroke-width="3"/>
+<text x="983" y="644" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#1f2733">data</text>
+<path d="M1074 640h22" stroke="#e8590c" stroke-width="3"/>
+<text x="1101" y="644" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#1f2733">safety circuit</text>
+<text x="40" y="644" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#e8590c">Pressing the emergency stop removes motor power by itself, without any software.</text>
+<text x="40" y="666" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#5b6474">A proposal. Not built or tested.</text>
+</svg>

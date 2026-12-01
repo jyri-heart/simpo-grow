@@ -1,4 +1,4 @@
-"""Wallet and ordering endpoints for residents, and the operator's admin endpoints.
+"""Meal credit and ordering endpoints for residents, and the operator's admin endpoints.
 
 Residents authenticate with the bearer token issued when they are registered. Admin
 endpoints require the service's admin token and are disabled when none is configured.
@@ -10,9 +10,9 @@ from collections.abc import Callable
 from dataclasses import asdict
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Header, HTTPException
+from fastapi import APIRouter, Depends, Header, HTTPException, Query
 from pydantic import BaseModel, Field
-from simpo_orders import DAILY_ALLOWANCE, MenuItem, OrderError, Resident, Shop
+from simpo_orders import MenuItem, OrderError, Resident, Shop, suggest_allowance
 
 Text = Annotated[str, Field(min_length=1, max_length=200)]
 
@@ -25,6 +25,14 @@ class OrderRequest(BaseModel):
 class ResidentRequest(BaseModel):
     name: Text
     address: Text
+
+
+class AllowanceRequest(BaseModel):
+    per_day: Annotated[int, Field(gt=0, le=10_000)]
+
+
+class WriteOffRequest(BaseModel):
+    quantity: Annotated[int, Field(gt=0)]
 
 
 class MenuItemRequest(BaseModel):
@@ -70,12 +78,13 @@ def shop_router(
         return {
             **asdict(who),
             "balance": shop.ledger.balance(who.account, clock()),
-            "allowance_per_day": DAILY_ALLOWANCE,
+            "balance_cap": shop.ledger.balance_cap(who.account),
+            "allowance_per_day": shop.ledger.allowance(who.account),
         }
 
     @router.get("/me/transactions")
     async def transactions(who: Signed) -> list[dict]:
-        """Recent wallet activity; amounts are positive for credits received."""
+        """Recent credit activity; amounts are positive for credits received."""
         return [
             {
                 "created_at": t.created_at,
@@ -130,5 +139,35 @@ def shop_router(
             raise HTTPException(404, "No such order.") from None
         except OrderError as error:
             raise HTTPException(409, str(error)) from error
+
+    @router.post("/admin/menu/{item_id}/write-off", dependencies=as_admin)
+    async def write_off(item_id: str, request: WriteOffRequest) -> dict:
+        """Remove unsold portions from stock and count them as waste."""
+        try:
+            return asdict(shop.write_off(item_id, request.quantity, clock()))
+        except KeyError:
+            raise HTTPException(404, "No such menu item.") from None
+        except OrderError as error:
+            raise HTTPException(409, str(error)) from error
+
+    @router.get("/admin/metrics", dependencies=as_admin)
+    async def metrics(days: Annotated[float, Query(gt=0, le=366)] = 7) -> dict:
+        """How supply, demand and credits matched over the last `days` days.
+
+        `suggested_allowance` is what the adjustment rule would try next. Nothing changes
+        until an operator applies it with PUT /api/admin/allowance.
+        """
+        now = clock()
+        result = shop.metrics(now - days * 86400, now)
+        result["suggested_allowance"] = suggest_allowance(
+            result["allowance_per_day"], result["waste_share"], result["shortage_share"]
+        )
+        return result
+
+    @router.put("/admin/allowance", dependencies=as_admin)
+    async def set_allowance(request: AllowanceRequest) -> dict:
+        """Set every resident's daily allowance from now on. Balances are kept."""
+        shop.set_allowance(request.per_day, clock())
+        return {"allowance_per_day": shop.allowance()}
 
     return router
