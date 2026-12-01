@@ -450,7 +450,7 @@ def space():
 STEPS = [
     ("Assemble the shelf", "Set four decks at 10, 70, 120 and 170 cm. Level it."),
     ("Place the reservoir", "Fit the pump, probes, level sensor and float switch."),
-    ("Mount the channels", "Shim the left end 2.5 cm higher than the right."),
+    ("Mount the channels", "Stand each on a high and a low printed saddle."),
     ("Run the feed", "Riser up the left side, one valved line into each channel."),
     ("Run the return", "Each channel drains on the right, down into the lid."),
     ("Add lights and control", "LED bars, fans, air sensor, electronics on top. Plant."),

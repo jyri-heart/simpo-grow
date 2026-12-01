@@ -5,7 +5,8 @@ as code (CadQuery). Binary exports (`.step`, `.stl`, `.3mf`, `.glb`) are stored 
 `.gitattributes`.
 
 - [`prototype-shelf/`](prototype-shelf/README.md): the first physical grow unit, one shelf
-  with two growing tiers. Parts list, drawings, build guide, wiring and a 3D model.
+  with two growing tiers. Parts list, drawings, build guide, wiring, a 3D model and printable
+  parts.
 - [`site-concept/`](site-concept/): drawings and 3D models for the full-size
   [site concept](../docs/site-concept.md), generated from planning assumptions.
 - [`viewer.html`](viewer.html): a browser viewer for the 3D models. Serve this directory with

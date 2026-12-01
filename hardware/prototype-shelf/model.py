@@ -14,12 +14,23 @@ import math
 from pathlib import Path
 
 import cadquery as cq
+from printed_parts import (
+    HANGER_T,
+    LED_BAR_H,
+    LED_BAR_W,
+    SADDLE_LEN,
+    channel_saddle,
+    hanger_drop,
+    led_bar_hanger,
+    seat_height,
+)
 
 from dimensions import (
     CHANNEL_DROP,
     CHANNEL_H,
     CHANNEL_LEN,
     CHANNEL_LIFT,
+    CHANNEL_OVERHANG,
     CHANNEL_W,
     DECKS,
     POST_TOP,
@@ -29,15 +40,17 @@ from dimensions import (
     SHELF_D,
     SHELF_W,
     SITES,
+    SUPPORT_X,
 )
 
 OUT = Path(__file__).parent / "models"
 MM = 10  # millimetres per centimetre
 
 POST_D = 2.5
+DECK_WIRES = 12  # wires running the length of each deck
+WIRE_T = 0.5  # thickness of a deck wire
 DECK_T = 2
 CHANNEL_WALL = 0.3
-CHANNEL_OVERHANG = 5  # channel length beyond each end of the shelf
 CHANNEL_ROWS = (8, SHELF_D - 8 - CHANNEL_W)  # front edge of each channel across the depth
 SITE_PITCH = (CHANNEL_LEN - 20) / (SITES - 1)
 NET_POT_D = 5
@@ -57,6 +70,7 @@ COLOURS = {
     "electronics": (0.84, 0.87, 0.91),
     "sensors": (0.85, 0.28, 0.06),
     "plants": (0.25, 0.57, 0.26),
+    "printed": (0.91, 0.45, 0.10),
 }
 
 
@@ -113,10 +127,9 @@ def frame():
         parts.append(box(0, SHELF_D - rim, top - DECK_T, SHELF_W, rim, DECK_T))
         parts.append(box(0, 0, top - DECK_T, rim, SHELF_D, DECK_T))
         parts.append(box(SHELF_W - rim, 0, top - DECK_T, rim, SHELF_D, DECK_T))
-        wires = 12
-        for i in range(1, wires):
-            y = i * SHELF_D / wires
-            parts.append(box(0, y - 0.25, top - 0.5, SHELF_W, 0.5, 0.5))
+        for i in range(1, DECK_WIRES):
+            y = i * SHELF_D / DECK_WIRES
+            parts.append(box(0, y - WIRE_T / 2, top - WIRE_T, SHELF_W, WIRE_T, WIRE_T))
         for i in range(1, 4):
             x = i * SHELF_W / 4
             parts.append(box(x - 0.4, 0, top - 1.2, 0.8, SHELF_D, 0.7))
@@ -167,13 +180,22 @@ def place_on_channel(shape, tier, row_y):
     )
 
 
-def shims():
+def saddles():
+    """The printed supports under each channel, from printed_parts.py."""
     parts = []
     for tier in ("tier1", "tier2"):
         for row_y in CHANNEL_ROWS:
-            for x in (8, 78):
-                height = channel_floor(tier, x + 2) - DECKS[tier] - 0.1
-                parts.append(box(x, row_y + 1, DECKS[tier], 4, CHANNEL_W - 2, height))
+            for support_x in SUPPORT_X:
+                saddle = channel_saddle(seat_height(support_x))
+                parts.append(
+                    saddle.translate(
+                        (
+                            support_x * MM - SADDLE_LEN / 2,
+                            (row_y + CHANNEL_W / 2) * MM,
+                            DECKS[tier] * MM,
+                        )
+                    )
+                )
     return union(parts)
 
 
@@ -249,11 +271,34 @@ def drain():
     return union(parts)
 
 
-def lights():
-    parts = []
+def light_positions():
+    """For each LED bar: the deck wire it hangs from (y) and the height of that wire's centre."""
+    wire_ys = [i * SHELF_D / DECK_WIRES for i in range(1, DECK_WIRES)]
     for under in ("tier2", "top"):
         for row_y in CHANNEL_ROWS:
-            parts.append(box(6, row_y + 3, DECKS[under] - DECK_T - 2.4, SHELF_W - 12, 4, 2.4))
+            centre = row_y + CHANNEL_W / 2
+            wire_y = min(wire_ys, key=lambda y: abs(y - centre))
+            yield wire_y, DECKS[under] - WIRE_T / 2
+
+
+def lights():
+    """LED bars hanging under the decks, each from the wire nearest to its channel."""
+    parts = []
+    bar_w, bar_h = LED_BAR_W / MM, LED_BAR_H / MM
+    for wire_y, wire_z in light_positions():
+        top = wire_z - hanger_drop() / MM
+        parts.append(box(6, wire_y - bar_w / 2, top - bar_h, SHELF_W - 12, bar_w, bar_h))
+    return union(parts)
+
+
+def hangers():
+    """The printed hangers that carry the LED bars, from printed_parts.py."""
+    parts = []
+    for wire_y, wire_z in light_positions():
+        for x in (15, SHELF_W - 15):
+            # The hanger is drawn flat for printing; stand it up with its length along the bar.
+            upright = led_bar_hanger().rotate((0, 0, 0), (1, 1, 1), 120)
+            parts.append(upright.translate((x * MM - HANGER_T / 2, wire_y * MM, wire_z * MM)))
     return union(parts)
 
 
@@ -295,13 +340,15 @@ def build():
     tub, lid, pump = reservoir()
     channels = union(
         [channel(tier, row_y) for tier in ("tier1", "tier2") for row_y in CHANNEL_ROWS]
-    ).union(shims())
+    )
     parts = {
         "frame": (frame(), "frame"),
         "reservoir": (tub, "reservoir"),
         "reservoir_lid": (lid, "lid"),
         "pump": (pump, "fans"),
         "channels": (channels, "channels"),
+        "printed_saddles": (saddles(), "printed"),
+        "printed_hangers": (hangers(), "printed"),
         "supply": (supply(), "supply"),
         "return": (drain(), "return"),
         "lights": (lights(), "lights"),
