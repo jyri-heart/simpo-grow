@@ -1,7 +1,11 @@
-"""Ordering food with wallet credits.
+"""Ordering food with meal credits.
 
-Placing an order reserves stock and charges the wallet in one database transaction, so a
+Placing an order reserves stock and redeems credits in one database transaction, so a
 resident is never charged for food that is not reserved, and stock is never reserved unpaid.
+
+Credits are a way of sharing out the food there is, not money: they cannot be bought, sold
+or passed on, a balance stops growing once it holds a few days' allowance, and spent credits
+are redeemed out of circulation.
 """
 
 from __future__ import annotations
@@ -12,10 +16,11 @@ import sqlite3
 import uuid
 from dataclasses import dataclass
 
-from simpo_ledger import SALES, InsufficientFunds, Ledger
+from simpo_ledger import REDEEMED, InsufficientFunds, Ledger
 from simpo_ledger.db import transaction
 
-DAILY_ALLOWANCE = 100  # credits every resident earns per day
+DAILY_ALLOWANCE = 100  # credits every resident earns per day, unless changed by set_allowance
+BALANCE_CAP_DAYS = 3  # a balance stops growing once it holds this many days of allowance
 MAX_QUANTITY = 20  # per menu item in one order
 
 PLACED, PREPARING, OUT_FOR_DELIVERY, DELIVERED, CANCELLED = (
@@ -58,12 +63,30 @@ CREATE TABLE IF NOT EXISTS order_lines (
     unit_price INTEGER NOT NULL,
     quantity INTEGER NOT NULL CHECK (quantity > 0),
     PRIMARY KEY (order_id, item_id)
-) WITHOUT ROWID
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS settings (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS supply_events (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    at REAL NOT NULL,
+    item_id TEXT NOT NULL,
+    kind TEXT NOT NULL CHECK (kind IN ('stockout', 'waste')),
+    quantity INTEGER NOT NULL CHECK (quantity > 0)
+)
 """
 
 
 class OrderError(Exception):
     """An order request that cannot be fulfilled; the message is safe to show the resident."""
+
+
+class OutOfStock(OrderError):
+    def __init__(self, item_id: str, name: str, available: int, wanted: int) -> None:
+        super().__init__(f"Only {available} of {name} left.")
+        self.item_id = item_id
+        self.short = wanted - available
 
 
 @dataclass(frozen=True)
@@ -115,11 +138,34 @@ class Shop:
         self.ledger = ledger
         for statement in _SCHEMA.split(";"):
             db.execute(statement)
+        ledger.cap_uncapped_accounts(BALANCE_CAP_DAYS)
+
+    # ---- allowance
+
+    def allowance(self) -> int:
+        """Credits a resident earns per day."""
+        row = self._db.execute("SELECT value FROM settings WHERE key = 'allowance'").fetchone()
+        return int(row["value"]) if row else DAILY_ALLOWANCE
+
+    def set_allowance(self, per_day: int, now: float) -> None:
+        """Change the daily allowance of every resident from `now` on. Balances are kept."""
+        if per_day <= 0:
+            raise ValueError("the allowance must be positive")
+        with transaction(self._db):
+            self._db.execute(
+                "INSERT INTO settings (key, value) VALUES ('allowance', ?)"
+                " ON CONFLICT (key) DO UPDATE SET value = excluded.value",
+                (str(per_day),),
+            )
+            for row in self._db.execute("SELECT id FROM residents").fetchall():
+                self.ledger.set_allowance(
+                    f"resident:{row['id']}", per_day, per_day * BALANCE_CAP_DAYS, now
+                )
 
     # ---- residents
 
     def register_resident(self, name: str, address: str, now: float) -> tuple[Resident, str]:
-        """Create a resident with a wallet that starts earning the allowance at `now`.
+        """Create a resident whose balance starts earning the allowance at `now`.
 
         Returns the resident and their access token. Only a hash of the token is stored, so
         this is the one chance to hand it over.
@@ -131,7 +177,10 @@ class Shop:
                 "INSERT INTO residents (id, name, address, token_hash) VALUES (?, ?, ?, ?)",
                 (resident.id, name, address, _hash(token)),
             )
-            self.ledger.open_account(resident.account, DAILY_ALLOWANCE, now)
+            per_day = self.allowance()
+            self.ledger.open_account(
+                resident.account, per_day, now, balance_cap=per_day * BALANCE_CAP_DAYS
+            )
         return resident, token
 
     def resident_by_token(self, token: str) -> Resident | None:
@@ -161,11 +210,22 @@ class Shop:
     def place_order(
         self, resident: Resident, quantities: dict[str, int], idempotency_key: str, now: float
     ) -> Order:
-        """Reserve stock and charge the wallet, or raise OrderError and change nothing.
+        """Reserve stock and redeem credits, or raise OrderError and change nothing.
 
         Repeating a request with the same idempotency key returns the original order instead
-        of charging again, so clients can safely retry after a lost response.
+        of charging again, so clients can safely retry after a lost response. An order refused
+        for lack of stock is noted, so that demand the kitchen could not meet can be measured.
         """
+        try:
+            return self._place_order(resident, quantities, idempotency_key, now)
+        except OutOfStock as shortage:
+            # Recorded after the failed order has been rolled back, so the note survives it.
+            self._record("stockout", shortage.item_id, shortage.short, now)
+            raise
+
+    def _place_order(
+        self, resident: Resident, quantities: dict[str, int], idempotency_key: str, now: float
+    ) -> Order:
         if not quantities:
             raise OrderError("The order is empty.")
         if any(not 1 <= quantity <= MAX_QUANTITY for quantity in quantities.values()):
@@ -187,7 +247,7 @@ class Shop:
                 if item is None:
                     raise OrderError("An item in the order is no longer on the menu.")
                 if item["available"] < quantity:
-                    raise OrderError(f"Only {item['available']} of {item['name']} left.")
+                    raise OutOfStock(item_id, item["name"], item["available"], quantity)
                 self._db.execute(
                     "UPDATE menu_items SET available = available - ? WHERE id = ?",
                     (quantity, item_id),
@@ -206,7 +266,7 @@ class Shop:
                 [(order_id, *line.__dict__.values()) for line in lines],
             )
             try:
-                self.ledger.transfer(resident.account, SALES, total, "order", order_id, now)
+                self.ledger.transfer(resident.account, REDEEMED, total, "order", order_id, now)
             except InsufficientFunds as exc:
                 raise OrderError(
                     f"This order costs {total} credits and you have {exc.balance}."
@@ -225,7 +285,7 @@ class Shop:
                     "UPDATE menu_items SET available = available + ? WHERE id = ?",
                     (line.quantity, line.item_id),
                 )
-            self.ledger.transfer(SALES, resident.account, order.total, "refund", order_id, now)
+            self.ledger.transfer(REDEEMED, resident.account, order.total, "refund", order_id, now)
             return self._order(order_id)
 
     def advance_order(self, order_id: str, now: float) -> Order:
@@ -252,6 +312,72 @@ class Shop:
             tuple(_NEXT_STATUS),
         ).fetchall()
         return [self._order(row["id"]) for row in rows]
+
+    # ---- supply and demand
+
+    def write_off(self, item_id: str, quantity: int, now: float) -> MenuItem:
+        """Remove unsold portions from stock and count them as waste."""
+        if quantity <= 0:
+            raise OrderError("The quantity must be positive.")
+        with transaction(self._db):
+            item = self._db.execute("SELECT * FROM menu_items WHERE id = ?", (item_id,)).fetchone()
+            if item is None:
+                raise KeyError(f"no such menu item: {item_id}")
+            if item["available"] < quantity:
+                raise OrderError(f"Only {item['available']} of {item['name']} in stock.")
+            self._db.execute(
+                "UPDATE menu_items SET available = available - ? WHERE id = ?", (quantity, item_id)
+            )
+            self._record("waste", item_id, quantity, now)
+            row = self._db.execute("SELECT * FROM menu_items WHERE id = ?", (item_id,)).fetchone()
+            return MenuItem(**dict(row))
+
+    def metrics(self, since: float, now: float) -> dict:
+        """How well supply, demand and credits matched between `since` and `now`.
+
+        Waste means the allowance or the menu could be more generous; refused orders and
+        many full balances mean residents hold more credits than there is food to redeem.
+        """
+        served = self._db.execute(
+            "SELECT COALESCE(SUM(l.quantity), 0) FROM order_lines l JOIN orders o ON o.id ="
+            " l.order_id WHERE o.status != ? AND o.created_at >= ? AND o.created_at <= ?",
+            (CANCELLED, since, now),
+        ).fetchone()[0]
+        events = {
+            kind: self._db.execute(
+                "SELECT COUNT(*), COALESCE(SUM(quantity), 0) FROM supply_events"
+                " WHERE kind = ? AND at >= ? AND at <= ?",
+                (kind, since, now),
+            ).fetchone()
+            for kind in ("waste", "stockout")
+        }
+        wasted = events["waste"][1]
+        refused, short = events["stockout"]
+        accounts = [f"resident:{row['id']}" for row in self._db.execute("SELECT id FROM residents")]
+        full = sum(
+            1
+            for account in accounts
+            if (cap := self.ledger.balance_cap(account)) is not None
+            and self.ledger.balance(account, now) >= cap
+        )
+        return {
+            "portions_served": served,
+            "portions_wasted": wasted,
+            "waste_share": wasted / (served + wasted) if served + wasted else 0.0,
+            "orders_refused_for_stock": refused,
+            "portions_short": short,
+            "shortage_share": short / (served + short) if served + short else 0.0,
+            "residents": len(accounts),
+            "residents_with_full_balance": full,
+            "allowance_per_day": self.allowance(),
+            "credits": self.ledger.supply(),
+        }
+
+    def _record(self, kind: str, item_id: str, quantity: int, now: float) -> None:
+        self._db.execute(
+            "INSERT INTO supply_events (at, item_id, kind, quantity) VALUES (?, ?, ?, ?)",
+            (now, item_id, kind, quantity),
+        )
 
     def _owned(self, resident: Resident, order_id: str) -> Order:
         row = self._db.execute(

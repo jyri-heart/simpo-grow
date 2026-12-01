@@ -21,7 +21,7 @@ flowchart LR
     subgraph Services["Backend services (Python)"]
         CT[Controller]
         OR[Orders]
-        LE[Ledger and wallets]
+        LE[Meal credit ledger]
         DB[(PostgreSQL + TimescaleDB)]
         CT --- DB
         OR --- DB
@@ -52,20 +52,25 @@ flowchart LR
   TimescaleDB is the planned production store.
 - **Simulator** (`sim`). A virtual grow unit for developing and testing control logic without
   hardware. It speaks the same MQTT messages as a real unit, optionally faster than real time.
-- **Ledger** (`services/ledger`). Residents' virtual currency as double-entry bookkeeping in a
-  database, in whole credits. No blockchain. Every resident's wallet earns an allowance
-  continuously (100 credits per day for now), issued from a single issuance account so the
-  total in circulation is always known.
+- **Ledger** (`services/ledger`). Residents' meal credits as double-entry bookkeeping in a
+  database, in whole credits. No blockchain. Credits are a way of sharing out the food there
+  is, not money: they cannot be bought, sold or passed on. Every resident earns an allowance
+  continuously (100 credits per day for now) until their balance holds three days' worth,
+  when earning stops. Spent credits are redeemed out of circulation, so the credits in
+  circulation are exactly what residents hold.
 - **Orders** (`services/orders`). Residents, the menu with its stock, and orders. Placing an
-  order reserves stock and charges the wallet atomically; cancelling before the kitchen starts
+  order reserves stock and redeems credits atomically; cancelling before the kitchen starts
   refunds and restocks. Orders move through placed, preparing, out for delivery and delivered.
+  Orders refused for lack of stock and portions written off as waste are recorded. From
+  these the service reports how well supply and demand matched and suggests a new allowance:
+  lower when orders are refused, higher when food is wasted. An operator applies it.
 - **Robots** (`robotics`). ROS 2 (Python). A family of five robot types built from shared
   modules: Carrier, Tender, Lifter, rail trolley and delivery rover. See
   [the robot concept](robots.md). The Carrier base has a detailed design and drive software
   tested in simulation; nothing is built yet.
 - **Operator dashboard.** A web page served by the API: live readings, actuator states and
   24-hour charts for every unit. Plain JavaScript with no build step.
-- **Resident app.** A phone-first web page served by the API at `/app/`: wallet balance,
+- **Resident app.** A phone-first web page served by the API at `/app/`: credit balance,
   today's menu, ordering and order tracking. Plain JavaScript with no build step.
 - **Hardware** (`hardware`). 3D models are written as code with CadQuery.
 
@@ -123,11 +128,12 @@ glasshouse where robots ride the heating pipes. It is a concept, not an engineer
 2. **Simulated grow unit.** Done: the simulator, controller, telemetry storage and operator
    dashboard run end to end over MQTT. Still open: grow recipes are a single built-in default,
    the dashboard is read-only, and the broker has no authentication.
-3. **Wallet and ordering.** Done: ledger with automatic allowance, menu, ordering,
-   cancellation and order tracking in the resident app. Still open: orders are advanced by
-   hand or by the demo stand-in until the kitchen and robots exist, stock is entered by hand
-   rather than from harvests, lost access tokens cannot be reissued, and the allowance rate
-   and prices are placeholders.
+3. **Meal credits and ordering.** Done: ledger with an automatic, capped allowance, menu,
+   ordering, cancellation and order tracking in the resident app, and metrics that suggest
+   how to adjust the allowance. Still open: orders are advanced by hand or by the demo
+   stand-in until the kitchen and robots exist, stock is entered by hand rather than from
+   harvests, residents cannot order ahead, lost access tokens cannot be reissued, and the
+   allowance, cap and prices are placeholders.
 4. **First physical prototype.** Started: a parts list, plumbing and wiring proposal for one
    shelf, and firmware whose logic is tested. Nothing has been built or run on hardware yet.
    The shelf also has drawings, a 3D model and printable parts. Still open: test-fitting
@@ -139,6 +145,8 @@ glasshouse where robots ride the heating pipes. It is a concept, not an engineer
 - Which crops and which meals are produced in the first phase?
 - Where do staple foods come from, given that hydroponics does not suit grains?
 - How is plant and food waste turned into nutrients that a hydroponic system can use?
-- On what basis do residents earn virtual currency, and which regulations apply?
+- Are credits counted per person or per household, do children get the same, and who counts
+  as a resident?
+- Which rules apply to meal credits and to free food as a benefit? This needs legal advice.
 - Food safety requirements for automated food preparation.
 - Permits for delivery robots on public paths.

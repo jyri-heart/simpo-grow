@@ -8,7 +8,7 @@
 
 Imagine a greenhouse that never sleeps. Robots sow, tend and harvest. Sensors watch every leaf.
 The kitchen turns the harvest into meals, and a robot brings dinner to your door. You pay
-nothing, because the system quietly fills your wallet for you.
+nothing, because the system quietly tops up your meal credits for you.
 
 That is Simpo Grow, and we are building it in the open.
 
@@ -27,9 +27,13 @@ That is Simpo Grow, and we are building it in the open.
 
 ### 🍽️ Free food for local people
 
-Every resident near a Simpo Grow site has a wallet on their phone. Virtual currency accumulates
-in it automatically, all the time. There is nothing to buy and nothing to earn. When you are
+Every resident near a Simpo Grow site has meal credits on their phone. They top up
+automatically, all the time. There is nothing to buy and nothing to earn. When you are
 hungry, open the app, order a meal, and a robot delivers it to your home.
+
+Credits are a fair way to share out the food there is, not money. They cannot be bought,
+sold or passed on, and a balance stops growing once it holds a few days' worth, so nobody
+can hoard them.
 
 ### 🤝 Everybody wins
 
@@ -45,7 +49,7 @@ the build instructions are all published in this repository as they are develope
 build a greenhouse of their own, from a single shelf at home to a full site beside a data centre.
 
 > **Project status:** we are just getting started. The control software, a simulator, the
-> wallet and ordering app, and a first parts list and firmware for a prototype shelf exist
+> meal credit and ordering app, and a first parts list and firmware for a prototype shelf exist
 > today. Nothing has been built in hardware yet; robot software and build guides are on the
 > way. See the
 > [roadmap](docs/architecture.md#roadmap). This is the perfect moment to get involved and shape
@@ -70,7 +74,7 @@ shared design step by step, we can change the world and feed the hungry.
 ## How it works
 
 Plants are grown in automated grow units, harvested and prepared into meals by robots, and the
-waste is recycled into nutrients. Residents order with their wallet and delivery robots bring
+waste is recycled into nutrients. Residents order with their meal credits and delivery robots bring
 the food home. The main language is Python. Architecture and roadmap:
 [docs/architecture.md](docs/architecture.md). How a full-size site beside a data centre could
 look: [docs/site-concept.md](docs/site-concept.md).
@@ -84,7 +88,7 @@ look: [docs/site-concept.md](docs/site-concept.md).
 | `services/api/` | HTTP API, operator dashboard and resident app (`simpo_api`) | First version |
 | `sim/` | Simulated grow unit (`simpo_sim`) | First version |
 | `dev/` | Whole system in one process for local development (`simpo_dev`) | First version |
-| `services/ledger/` | Virtual currency ledger and wallets (`simpo_ledger`) | First version |
+| `services/ledger/` | Meal credit ledger (`simpo_ledger`) | First version |
 | `services/orders/` | Residents, menu and food orders (`simpo_orders`) | First version |
 | `firmware/` | Grow unit firmware (MicroPython, ESP32) | First version, untested on hardware |
 | `robotics/` | Robot software: drive logic and simulator for the Carrier base | Started, simulation only |
@@ -113,7 +117,7 @@ and prints two links:
 
 - **Operator dashboard** at <http://127.0.0.1:8000>. The unit lives through a winter day every
   five minutes while the controller keeps it warm, and the dashboard follows along live.
-- **Resident app** at `/app/`, signed in as a demo resident. Watch the wallet fill up, order a
+- **Resident app** at `/app/`, signed in as a demo resident. Watch the credits top up, order a
   meal, and follow it to the door. A stand-in for the kitchen and robots moves each order to
   the next stage every few seconds.
 

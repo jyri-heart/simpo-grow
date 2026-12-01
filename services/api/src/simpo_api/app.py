@@ -36,7 +36,7 @@ def create_app(
     """Build the app.
 
     With `mqtt` set, telemetry is ingested from that broker while the app runs. With `shop`
-    set, the wallet and ordering endpoints and the resident app are served as well.
+    set, the meal credit and ordering endpoints and the resident app are served as well.
     """
     hub = Hub()
 
