@@ -59,8 +59,9 @@ flowchart LR
 - **Orders** (`services/orders`). Residents, the menu with its stock, and orders. Placing an
   order reserves stock and charges the wallet atomically; cancelling before the kitchen starts
   refunds and restocks. Orders move through placed, preparing, out for delivery and delivered.
-- **Robots** (`robotics`). ROS 2 (Python). Plant care and harvesting robots inside the site,
-  delivery robots for home delivery.
+- **Robots** (`robotics`). ROS 2 (Python). A family of five robot types built from shared
+  modules: Carrier, Tender, Lifter, rail trolley and delivery rover. See
+  [the robot concept](robots.md). Nothing is built yet.
 - **Operator dashboard.** A web page served by the API: live readings, actuator states and
   24-hour charts for every unit. Plain JavaScript with no build step.
 - **Resident app.** A phone-first web page served by the API at `/app/`: wallet balance,
