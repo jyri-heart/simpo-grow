@@ -6,5 +6,7 @@ as code (CadQuery). Binary exports (`.step`, `.stl`, `.3mf`, `.glb`) are stored 
 
 - [`prototype-shelf/`](prototype-shelf/README.md): the first physical grow unit, one shelf
   with two growing tiers. Parts list, drawings, build guide, wiring and a 3D model.
-- [`site-concept/`](site-concept/): drawings for the full-size
+- [`site-concept/`](site-concept/): drawings and 3D models for the full-size
   [site concept](../docs/site-concept.md), generated from planning assumptions.
+- [`viewer.html`](viewer.html): a browser viewer for the 3D models. Serve this directory with
+  `python3 -m http.server --directory hardware` and open `viewer.html`.

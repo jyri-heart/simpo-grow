@@ -50,7 +50,7 @@ run `git lfs pull` afterwards, to get the real files instead of small pointer fi
 To look around the coloured model in a browser:
 
 ```sh
-python3 -m http.server --directory hardware/prototype-shelf
+python3 -m http.server --directory hardware
 ```
 
 Then open <http://localhost:8000/viewer.html>. The viewer loads three.js from a CDN, so it
