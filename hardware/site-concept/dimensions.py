@@ -1,0 +1,44 @@
+"""Concept dimensions of a full-size site next to a data centre, in metres.
+
+These are planning assumptions, not engineered values. They are shared by the drawings
+(draw.py) and quoted in docs/site-concept.md; `python draw.py` prints the derived figures.
+"""
+
+# ---- grow tray: the unit that moves through the site
+TRAY_L, TRAY_D = 2.4, 1.2  # length along the aisle, depth into the rack
+TRAY_SITES = 72  # 6 channels of 12 plant sites
+
+# ---- rack module: two racks facing one crane aisle
+LEVELS = 12
+LEVEL_PITCH = 0.5  # same tier spacing as the prototype shelf
+FIRST_LEVEL = 0.8  # height of the lowest tray above the floor
+POSITIONS = 12  # trays along the aisle, per level and side
+POSITION_PITCH = 2.5
+RACK_D = 1.3
+AISLE_W = 1.5
+WORK_CELL_L = 4.0  # transfer station and work cell at the end of the aisle
+HALL_H = 7.5
+
+MODULE_W = 2 * RACK_D + AISLE_W
+RACK_L = POSITIONS * POSITION_PITCH
+MODULE_L = RACK_L + WORK_CELL_L
+MODULE_TRAYS = 2 * LEVELS * POSITIONS
+MODULE_SITES = MODULE_TRAYS * TRAY_SITES
+MODULE_FLOOR = MODULE_W * MODULE_L
+MODULE_CANOPY = MODULE_TRAYS * TRAY_L * TRAY_D
+
+# ---- example site plan (x to the east, y to the south)
+DATA_CENTRE = (90, 50, 60, 40)  # x, y, width, depth
+RACK_HALL_WEST = (70, 50, 20, 40)
+RACK_HALL_EAST = (150, 50, 20, 40)
+GLASSHOUSE = (70, 90, 100, 35)
+NURSERY = (70, 30, 30, 20)
+KITCHEN = (100, 30, 40, 20)
+RECOVERY = (140, 30, 30, 20)
+MODULES_PER_HALL = 4
+
+# ---- glasshouse bay with high-wire crops
+ROW_PITCH = 1.6
+WIRE_H = 4.5
+GUTTER_H = 1.0
+GLASSHOUSE_H = 6.5

@@ -72,7 +72,8 @@ shared design step by step, we can change the world and feed the hungry.
 Plants are grown in automated grow units, harvested and prepared into meals by robots, and the
 waste is recycled into nutrients. Residents order with their wallet and delivery robots bring
 the food home. The main language is Python. Architecture and roadmap:
-[docs/architecture.md](docs/architecture.md).
+[docs/architecture.md](docs/architecture.md). How a full-size site beside a data centre could
+look: [docs/site-concept.md](docs/site-concept.md).
 
 ## Layout
 
