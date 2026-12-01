@@ -44,6 +44,8 @@ yet.
 | [`models/prototype-shelf.glb`](models/prototype-shelf.glb) | Coloured, for web and 3D viewers such as Blender |
 | [`models/prototype-shelf.step`](models/prototype-shelf.step) | For CAD programs such as FreeCAD or Fusion. Parts stay separate and named |
 
+The printed saddles are shown in orange.
+
 The model files are stored with [Git LFS](https://git-lfs.com). Install it before cloning, or
 run `git lfs pull` afterwards, to get the real files instead of small pointer files.
 
@@ -60,6 +62,55 @@ To rebuild the model after changing `dimensions.py` or `model.py`:
 
 ```sh
 uv run --group cad python hardware/prototype-shelf/model.py
+```
+
+## Printed parts
+
+![The seven printed parts laid out as they are printed](images/printed-parts.png)
+
+Seven small parts are 3D printed. They are written as code in
+[`printed_parts.py`](printed_parts.py), and ready-to-slice files are in [`printed/`](printed/)
+as STL and STEP.
+
+> **Measure your own parts before printing.** The sizes these parts fit (post, hose, pipe,
+> probes, level sensor) are typical values, not measurements of any particular product. They
+> are listed under "Fits" at the top of `printed_parts.py`. Check each with callipers, change
+> the number and rebuild. No part here has been printed or test-fitted yet.
+
+| Part | Print | What it does | Fits |
+|---|---|---|---|
+| `channel-saddle-high` | 4 | Cradles the feed end of a channel on the deck | Channel 100 mm wide |
+| `channel-saddle-low` | 4 | Cradles the drain end, 17.5 mm lower, which sets the slope | Channel 100 mm wide |
+| `probe-holder` | 1 | Holds the pH, EC and temperature probes upright in the lid | Probes 12, 12 and 6 mm |
+| `level-sensor-mount` | 1 | Holds the level sensor looking down through the lid | Sensor body 25 mm |
+| `post-clip-hose` | 4 | Clips the riser hose to a shelf post | Post 25.4 mm, hose 16 mm |
+| `post-clip-pipe` | 3 | Clips the return pipe to a shelf post | Post 25.4 mm, pipe 32 mm |
+| `post-clip-tab` | 1 | Carries the air sensor on a shelf post | Post 25.4 mm |
+
+<img src="images/printed-saddle-in-place.png" alt="A printed saddle under a channel on the wire deck" width="60%">
+
+The saddles replace hand-cut shims. Each has a full-width base, so it stands on a wire deck
+whichever way the wires run, and its seat is tilted to the channel's slope. A cable tie
+through the window holds it to a deck wire.
+
+**Printing.**
+
+- **Material:** PETG. The parts sit in a warm, humid place under lamps, where PLA slowly
+  sags. PETG also tolerates splashes of nutrient solution.
+- **Settings:** 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % infill. No supports and no
+  brim are needed: every file is already turned the way it should lie on the bed.
+- **Amount:** about 320 cm³ of filament for the full set, roughly 400 g of PETG, and around
+  30 hours of printing. These come from slicing with PrusaSlicer's default printer profile
+  and will differ on your printer. The largest part is 107 × 68 mm on the bed.
+- **Also needed:** six M4 screws with nuts for the two lid parts, and cable ties.
+
+The files were checked by slicing each one with PrusaSlicer: all are single closed solids and
+have no overhangs steeper than 45 degrees. That shows they can be printed, not that they fit.
+
+To rebuild after changing a size:
+
+```sh
+uv run --group cad python hardware/prototype-shelf/printed_parts.py
 ```
 
 ## Space and modularity
@@ -96,8 +147,9 @@ electronics and the software before water and plants are involved.
 2. **Place the reservoir** on the bottom deck. Put the pump inside. Drill the lid for the
    riser hose, the return pipe, the three probes and the level sensor, and fit the float
    switch through the side wall about 6 cm above the bottom.
-3. **Mount the channels**, two per tier. Shim the left end so it sits 2.5 cm higher than the
-   right end. Drill six 5 cm holes for the net pots in each channel, 16 cm apart.
+3. **Mount the channels**, two per tier. Stand each on two printed saddles: a high one 10 cm
+   from the left end of the shelf and a low one 80 cm from it, which gives the slope. Tie the
+   saddles to the deck. Drill six 5 cm holes for the net pots in each channel, 16 cm apart.
 4. **Run the feed.** Take the riser hose from the pump up the left side of the shelf. At each
    tier, branch a feed line with a small valve into the high end of each channel.
 5. **Run the return.** Fit a drain outlet to the low end of each channel and connect them to
@@ -177,6 +229,8 @@ EZO); they cost several times more and are the first upgrade worth making.
 | Rockwool cubes or clay pebbles | | Seedling support |
 | Two-part hydroponic nutrient, pH-down solution | | |
 | Drip tray under the shelf | 1 | |
+| Printed parts, PETG, about 400 g | 1 set | See [Printed parts](#printed-parts) |
+| M4 screws with nuts, cable ties | 6, a handful | For the lid parts and the saddles |
 
 As a rough order of magnitude, expect a few hundred euros for everything, less with parts you
 already own. This is an estimate, not a quote.
@@ -225,6 +279,7 @@ uv run python hardware/prototype-shelf/draw.py
 ## Not designed yet
 
 - Nutrient and pH dosing pumps.
-- Printable parts: channel brackets, sensor mounts and a holder for the probes.
+- More printed parts: hangers for the LED bars, fan mounts and a tray for the electronics.
+  These depend on the exact products chosen.
 - A printed circuit board; the prototype is wired by hand.
 - The connection to a real waste-heat loop.

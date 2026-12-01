@@ -41,7 +41,7 @@
 <circle cx="838" cy="130" r="15" fill="#d9480f"/>
 <text x="838.0" y="135.5" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#fff">3</text>
 <text x="864.0" y="136.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="17" font-weight="600" text-anchor="start" fill="#1f2733">Mount the channels</text>
-<text x="830.0" y="500.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#5b6474">Shim the left end 2.5 cm higher than the right.</text>
+<text x="830.0" y="500.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#5b6474">Stand each on a high and a low printed saddle.</text>
 <path d="M869.4 472.0H1086.4" stroke="#1f2733" stroke-width="1.6"/>
 <rect x="905.0" y="180.4" width="4.9" height="291.6" rx="0" fill="#eef0f3" stroke="#b9bfc8" stroke-width="1.4" />
 <rect x="1045.9" y="180.4" width="4.9" height="291.6" rx="0" fill="#eef0f3" stroke="#b9bfc8" stroke-width="1.4" />

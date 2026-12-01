@@ -14,12 +14,14 @@ import math
 from pathlib import Path
 
 import cadquery as cq
+from printed_parts import SADDLE_LEN, channel_saddle, seat_height
 
 from dimensions import (
     CHANNEL_DROP,
     CHANNEL_H,
     CHANNEL_LEN,
     CHANNEL_LIFT,
+    CHANNEL_OVERHANG,
     CHANNEL_W,
     DECKS,
     POST_TOP,
@@ -29,6 +31,7 @@ from dimensions import (
     SHELF_D,
     SHELF_W,
     SITES,
+    SUPPORT_X,
 )
 
 OUT = Path(__file__).parent / "models"
@@ -37,7 +40,6 @@ MM = 10  # millimetres per centimetre
 POST_D = 2.5
 DECK_T = 2
 CHANNEL_WALL = 0.3
-CHANNEL_OVERHANG = 5  # channel length beyond each end of the shelf
 CHANNEL_ROWS = (8, SHELF_D - 8 - CHANNEL_W)  # front edge of each channel across the depth
 SITE_PITCH = (CHANNEL_LEN - 20) / (SITES - 1)
 NET_POT_D = 5
@@ -57,6 +59,7 @@ COLOURS = {
     "electronics": (0.84, 0.87, 0.91),
     "sensors": (0.85, 0.28, 0.06),
     "plants": (0.25, 0.57, 0.26),
+    "printed": (0.91, 0.45, 0.10),
 }
 
 
@@ -167,13 +170,22 @@ def place_on_channel(shape, tier, row_y):
     )
 
 
-def shims():
+def saddles():
+    """The printed supports under each channel, from printed_parts.py."""
     parts = []
     for tier in ("tier1", "tier2"):
         for row_y in CHANNEL_ROWS:
-            for x in (8, 78):
-                height = channel_floor(tier, x + 2) - DECKS[tier] - 0.1
-                parts.append(box(x, row_y + 1, DECKS[tier], 4, CHANNEL_W - 2, height))
+            for support_x in SUPPORT_X:
+                saddle = channel_saddle(seat_height(support_x))
+                parts.append(
+                    saddle.translate(
+                        (
+                            support_x * MM - SADDLE_LEN / 2,
+                            (row_y + CHANNEL_W / 2) * MM,
+                            DECKS[tier] * MM,
+                        )
+                    )
+                )
     return union(parts)
 
 
@@ -295,13 +307,14 @@ def build():
     tub, lid, pump = reservoir()
     channels = union(
         [channel(tier, row_y) for tier in ("tier1", "tier2") for row_y in CHANNEL_ROWS]
-    ).union(shims())
+    )
     parts = {
         "frame": (frame(), "frame"),
         "reservoir": (tub, "reservoir"),
         "reservoir_lid": (lid, "lid"),
         "pump": (pump, "fans"),
         "channels": (channels, "channels"),
+        "printed_saddles": (saddles(), "printed"),
         "supply": (supply(), "supply"),
         "return": (drain(), "return"),
         "lights": (lights(), "lights"),

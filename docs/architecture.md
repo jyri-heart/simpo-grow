@@ -128,8 +128,8 @@ glasshouse where robots ride the heating pipes. It is a concept, not an engineer
    and prices are placeholders.
 4. **First physical prototype.** Started: a parts list, plumbing and wiring proposal for one
    shelf, and firmware whose logic is tested. Nothing has been built or run on hardware yet.
-   The shelf also has drawings and a 3D model. Still open: printable parts, and correcting
-   the design against real hardware.
+   The shelf also has drawings, a 3D model and printable parts. Still open: test-fitting
+   the printed parts, and correcting the design against real hardware.
 5. **Robots, waste recycling, waste heat integration and food preparation.**
 
 ## Open questions
