@@ -8,20 +8,7 @@ run by an ESP32 with the firmware in [`firmware/`](../../firmware/README.md).
 
 ## How it works
 
-```mermaid
-flowchart TB
-    R["Reservoir at the bottom<br/>pump, pH, EC, water temperature, level"]
-    M["Riser with a feed line to every channel"]
-    T2["Upper tier: 2 NFT channels, LED bars"]
-    T1["Lower tier: 2 NFT channels, LED bars"]
-    D["Common return pipe"]
-    R -- pump --> M
-    M --> T2
-    M --> T1
-    T2 -- gravity --> D
-    T1 -- gravity --> D
-    D -- gravity --> R
-```
+![Front and side views of the prototype shelf with numbered parts](images/overview.svg)
 
 - **Growing method: NFT** (nutrient film technique). Plants sit in net pots in gently sloped
   channels and a thin film of nutrient solution runs past their roots. It suits leafy greens
@@ -38,6 +25,54 @@ flowchart TB
   reading needs for compensation. Every plant gets the same solution, so one measuring point
   is enough. The prototype only measures; automatic dosing of nutrients and pH adjuster is a
   later step.
+
+## Space and modularity
+
+![Floor plan of two rows of modules sharing an aisle](images/space.svg)
+
+The shelf is one **module**: it has its own reservoir, pump and controller and needs nothing
+from its neighbours. A site grows by adding modules, and a leak, a pump failure or a plant
+disease stays inside the module where it started.
+
+| | |
+|---|---|
+| Floor space | 110 × 50 cm (0.55 m²). The shelf is 90 × 45 cm; the rest is the channel overhang and pipes |
+| Height | About 185 cm built; allow 200 cm to reach the electronics on top |
+| With aisle | About 1.0 m² per module when two rows share an 80 cm aisle |
+| Capacity | 24 plants: 2 tiers × 2 channels × 6 sites |
+| Weight | Roughly 80 kg with a full reservoir. An estimate, not weighed |
+| Needs | One RCD-protected power outlet, Wi-Fi, a level floor that tolerates water |
+
+The shelf has room for a third tier at the same 50 cm spacing if the electronics move to the
+side, which would raise capacity to 36 plants on the same floor area. The prototype stays at
+two tiers to keep the first build simple.
+
+## Build guide
+
+![Six build steps, each adding parts to the shelf](images/steps.svg)
+
+Start on the bench before building anything: connect the ESP32 and the sensors you have, put
+the probes in a glass of water, and check that readings reach the dashboard. That proves the
+electronics and the software before water and plants are involved.
+
+1. **Assemble the shelf.** Set the four decks at 10, 70, 120 and 170 cm from the floor. Level
+   the shelf; the channel slope depends on it.
+2. **Place the reservoir** on the bottom deck. Put the pump inside. Drill the lid for the
+   riser hose, the return pipe, the three probes and the level sensor, and fit the float
+   switch through the side wall about 6 cm above the bottom.
+3. **Mount the channels**, two per tier. Shim the left end so it sits 2.5 cm higher than the
+   right end. Drill six 5 cm holes for the net pots in each channel, 16 cm apart.
+4. **Run the feed.** Take the riser hose from the pump up the left side of the shelf. At each
+   tier, branch a feed line with a small valve into the high end of each channel.
+5. **Run the return.** Fit a drain outlet to the low end of each channel and connect them to
+   the return pipe on the right, sloping all the way down into the reservoir lid.
+   **Then test with plain water:** fill the reservoir, run the pump for an hour, adjust the
+   valves until every channel has a thin, even film, and look for leaks. Switch the pump off
+   and check that everything drains back without overflowing the reservoir.
+6. **Add lights and control.** Hang two LED bars under the deck above each tier, mount the
+   fans and the air sensor, and put the electronics enclosure and power supply on the top
+   deck. Wire it as shown below, install the firmware, calibrate the probes, then mix the
+   nutrient solution and plant.
 
 ## Communication
 
@@ -112,6 +147,8 @@ already own. This is an estimate, not a quote.
 
 ## Wiring
 
+![Block wiring diagram of sensors, ESP32, switch module and power](images/wiring.svg)
+
 | ESP32 pin | Connects to |
 |---|---|
 | GPIO 25 | MOSFET channel 1: LED bars (24 V) |
@@ -139,6 +176,15 @@ the firmware's `config.json`.
   a connector.
 - **The pump has two independent protections against running dry**: the float switch, which
   the firmware checks before every pump decision, and the level reading the controller sees.
+
+## Drawings
+
+The drawings are generated from the dimensions at the top of [`draw.py`](draw.py). After
+changing the design, regenerate them:
+
+```sh
+uv run python hardware/prototype-shelf/draw.py
+```
 
 ## Not designed yet
 

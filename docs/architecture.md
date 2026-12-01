@@ -87,6 +87,9 @@ read as UTC. Per-site time zones are not handled yet.
 - **Devices talk MQTT over Wi-Fi** in the prototype, and over wired Ethernet at full-size
   sites. Zigbee devices can be bridged into the same broker with a gateway but are not the
   backbone: grow units are mains powered, so Zigbee's low-power advantage does not apply.
+- **A grow unit is a self-contained module** with its own reservoir, pump and controller.
+  Sites scale by adding modules, and faults stay local. The prototype module takes about
+  0.55 m² of floor, or 1 m² including its share of an aisle, and holds 24 plants.
 - **Water is pumped up and returns by gravity.** Each tier is fed separately and drains to a
   common return, so a stopped pump empties the tiers safely into the reservoir.
 - **pH, EC and water temperature are measured in the reservoir.**

@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" role="img" aria-labelledby="t d">
+<title id="t">Wiring diagram</title><desc id="d">Block wiring diagram: sensors on the left, the ESP32 in the middle, switched loads on the right and power along the bottom.</desc>
+<defs><marker id="flow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#2f7fd6"/></marker><marker id="dim" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9" fill="none" stroke="#1f2733" stroke-width="1.2"/></marker></defs>
+<rect width="1200" height="780" fill="#fbfaf7"/>
+<text x="40.0" y="44.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="24" font-weight="600" text-anchor="start" fill="#1f2733">Wiring</text>
+<text x="40.0" y="68.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#5b6474">Pin numbers match firmware/grow_unit/config.example.json. All grounds are joined; they are not drawn.</text>
+<rect x="500" y="130" width="200" height="400" rx="10" fill="#dfe5ee" stroke="#1f2733" stroke-width="1.6"/>
+<text x="600.0" y="160.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#1f2733">ESP32</text>
+<text x="512.0" y="221.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#1f2733">GPIO 21  SDA</text>
+<text x="512.0" y="237.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#1f2733">GPIO 22  SCL</text>
+<text x="512.0" y="314.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#1f2733">GPIO 4</text>
+<text x="512.0" y="384.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#1f2733">GPIO 16  RX</text>
+<text x="512.0" y="454.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#1f2733">GPIO 27</text>
+<text x="688.0" y="214.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="end" fill="#1f2733">GPIO 25</text>
+<text x="688.0" y="294.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="end" fill="#1f2733">GPIO 26</text>
+<text x="688.0" y="374.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="end" fill="#1f2733">GPIO 32</text>
+<text x="688.0" y="454.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="end" fill="#1f2733">GPIO 33</text>
+<rect x="60" y="110" width="150" height="46" rx="8" fill="#fff" stroke="#1f2733" stroke-width="1.4"/>
+<text x="135.0" y="130.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1f2733">SHT31</text>
+<text x="135.0" y="148.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474">air temp, humidity</text>
+<rect x="250" y="185" width="130" height="60" rx="8" fill="#fff" stroke="#1f2733" stroke-width="1.4"/>
+<text x="315.0" y="212.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1f2733">ADS1115</text>
+<text x="315.0" y="230.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474">16-bit ADC</text>
+<rect x="60" y="180" width="150" height="40" rx="8" fill="#fff" stroke="#1f2733" stroke-width="1.4"/>
+<text x="135.0" y="205.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1f2733">pH board</text>
+<rect x="60" y="232" width="150" height="40" rx="8" fill="#fff" stroke="#1f2733" stroke-width="1.4"/>
+<text x="135.0" y="257.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1f2733">EC board</text>
+<rect x="60" y="290" width="150" height="46" rx="8" fill="#fff" stroke="#1f2733" stroke-width="1.4"/>
+<text x="135.0" y="310.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1f2733">DS18B20</text>
+<text x="135.0" y="328.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474">water temperature</text>
+<rect x="60" y="358" width="150" height="46" rx="8" fill="#fff" stroke="#1f2733" stroke-width="1.4"/>
+<text x="135.0" y="378.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1f2733">A02YYUW</text>
+<text x="135.0" y="396.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474">reservoir level</text>
+<rect x="60" y="428" width="150" height="46" rx="8" fill="#fff" stroke="#1f2733" stroke-width="1.4"/>
+<text x="135.0" y="448.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1f2733">Float switch</text>
+<text x="135.0" y="466.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474">low water</text>
+<rect x="222" y="240" width="20" height="24" rx="3" fill="#f0b429" stroke="#1f2733"/>
+<text x="232.0" y="284.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#5b6474">isolator</text>
+<path d="M210 133L440 133L440 225" fill="none" stroke="#2b8a3e" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M380 215L440 215" fill="none" stroke="#2b8a3e" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M440 225L500 225" fill="none" stroke="#2b8a3e" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="447" y="205" width="25.200000000000003" height="15" fill="#fbfaf7"/>
+<text x="450.0" y="216.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="600" text-anchor="start" fill="#2b8a3e">I2C</text>
+<path d="M210 200L250 200" fill="none" stroke="#2f7fd6" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="211" y="182" width="18.8" height="15" fill="#fbfaf7"/>
+<text x="214.0" y="193.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="600" text-anchor="start" fill="#2f7fd6">A0</text>
+<path d="M210 252L222 252" fill="none" stroke="#2f7fd6" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M242 252L262 252L262 245" fill="none" stroke="#2f7fd6" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="265" y="251" width="18.8" height="15" fill="#fbfaf7"/>
+<text x="268.0" y="262.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="600" text-anchor="start" fill="#2f7fd6">A1</text>
+<path d="M210 313L500 313" fill="none" stroke="#2f7fd6" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="247" y="294" width="191.60000000000002" height="15" fill="#fbfaf7"/>
+<text x="250.0" y="305.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="600" text-anchor="start" fill="#2f7fd6">data, 4.7 kΩ pull-up to 3.3 V</text>
+<path d="M210 381L500 381" fill="none" stroke="#2f7fd6" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="247" y="362" width="89.2" height="15" fill="#fbfaf7"/>
+<text x="250.0" y="373.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="600" text-anchor="start" fill="#2f7fd6">UART TX to RX</text>
+<path d="M210 451L500 451" fill="none" stroke="#2f7fd6" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="247" y="432" width="172.4" height="15" fill="#fbfaf7"/>
+<text x="250.0" y="443.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="600" text-anchor="start" fill="#2f7fd6">closed to ground while wet</text>
+<rect x="790" y="130" width="130" height="350" rx="8" fill="#fff" stroke="#1f2733" stroke-width="1.4"/>
+<text x="855.0" y="310.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1f2733"></text>
+<text x="855.0" y="156.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1f2733">MOSFET switch</text>
+<text x="855.0" y="173.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474">4 channels</text>
+<path d="M700 210L790 210" fill="none" stroke="#2f7fd6" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="1000" y="187" width="150" height="46" rx="8" fill="#fff" stroke="#1f2733" stroke-width="1.4"/>
+<text x="1075.0" y="207.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1f2733">LED bars</text>
+<text x="1075.0" y="225.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474">24 V</text>
+<path d="M920 210L1000 210" fill="none" stroke="#c92a2a" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="855.0" y="214.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#1f2733">ch 1</text>
+<path d="M700 290L790 290" fill="none" stroke="#2f7fd6" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="1000" y="267" width="150" height="46" rx="8" fill="#fff" stroke="#1f2733" stroke-width="1.4"/>
+<text x="1075.0" y="287.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1f2733">Pump</text>
+<text x="1075.0" y="305.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474">12 V</text>
+<path d="M920 290L1000 290" fill="none" stroke="#e8590c" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="855.0" y="294.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#1f2733">ch 2</text>
+<path d="M700 370L790 370" fill="none" stroke="#2f7fd6" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="1000" y="347" width="150" height="46" rx="8" fill="#fff" stroke="#1f2733" stroke-width="1.4"/>
+<text x="1075.0" y="367.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1f2733">Fans</text>
+<text x="1075.0" y="385.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474">12 V</text>
+<path d="M920 370L1000 370" fill="none" stroke="#e8590c" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="855.0" y="374.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#1f2733">ch 3</text>
+<path d="M700 450L790 450" fill="none" stroke="#2f7fd6" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="1000" y="427" width="150" height="46" rx="8" fill="#fff" stroke="#1f2733" stroke-width="1.4"/>
+<text x="1075.0" y="447.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1f2733">Heat output</text>
+<text x="1075.0" y="465.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474">optional</text>
+<path d="M920 450L1000 450" fill="none" stroke="#c92a2a" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="855.0" y="454.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#1f2733">ch 4</text>
+<rect x="60" y="620" width="170" height="60" rx="8" fill="#f6e3e3" stroke="#1f2733" stroke-width="1.4"/>
+<text x="145.0" y="647.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1f2733">Power supply</text>
+<text x="145.0" y="665.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474">mains to 24 V DC</text>
+<rect x="330" y="620" width="150" height="60" rx="8" fill="#fff" stroke="#1f2733" stroke-width="1.4"/>
+<text x="405.0" y="647.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1f2733">Converter</text>
+<text x="405.0" y="665.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474">24 V to 5 V</text>
+<rect x="580" y="620" width="150" height="60" rx="8" fill="#fff" stroke="#1f2733" stroke-width="1.4"/>
+<text x="655.0" y="647.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1f2733">Converter</text>
+<text x="655.0" y="665.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474">24 V to 12 V</text>
+<path d="M230 650L330 650" fill="none" stroke="#c92a2a" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="235" y="629" width="31.6" height="15" fill="#fbfaf7"/>
+<text x="238.0" y="640.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="600" text-anchor="start" fill="#c92a2a">24 V</text>
+<path d="M280 650L280 715L960 715L960 520L905 520L905 480" fill="none" stroke="#c92a2a" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M540 715L540 650L580 650" fill="none" stroke="#c92a2a" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="640.0" y="707.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="600" text-anchor="start" fill="#c92a2a">24 V to the switch: lights, heat</text>
+<path d="M480 650L505 650L505 560L600 560L600 530" fill="none" stroke="#9c36b5" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="509" y="599" width="25.200000000000003" height="15" fill="#fbfaf7"/>
+<text x="512.0" y="610.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="600" text-anchor="start" fill="#9c36b5">5 V</text>
+<path d="M730 650L830 650L830 480" fill="none" stroke="#e8590c" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="700.0" y="560.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="600" text-anchor="start" fill="#e8590c">12 V: pump, fans</text>
+<text x="60.0" y="752.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#5b6474">Fuse each rail next to the supply. Sensors run from the ESP32's 3.3 V pin.</text>
+<path d="M800 118h22" stroke="#2f7fd6" stroke-width="3"/>
+<text x="827.0" y="122.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#1f2733">signal</text>
+<path d="M876 118h22" stroke="#2b8a3e" stroke-width="3"/>
+<text x="903.0" y="122.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#1f2733">I2C bus</text>
+<path d="M952 118h22" stroke="#c92a2a" stroke-width="3"/>
+<text x="979.0" y="122.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#1f2733">24 V</text>
+<path d="M1028 118h22" stroke="#e8590c" stroke-width="3"/>
+<text x="1055.0" y="122.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#1f2733">12 V</text>
+<path d="M1104 118h22" stroke="#9c36b5" stroke-width="3"/>
+<text x="1131.0" y="122.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#1f2733">5 V</text>
+</svg>
