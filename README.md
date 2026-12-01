@@ -44,8 +44,10 @@ Simpo Grow is fully open source. The software, the 3D models of every part, the 
 the build instructions are all published in this repository as they are developed, so anyone can
 build a greenhouse of their own, from a single shelf at home to a full site beside a data centre.
 
-> **Project status:** we are just getting started. The control software and a simulator exist
-> today; hardware designs, robot software and build guides are on the way. See the
+> **Project status:** we are just getting started. The control software, a simulator, the
+> wallet and ordering app, and a first parts list and firmware for a prototype shelf exist
+> today. Nothing has been built in hardware yet; robot software and build guides are on the
+> way. See the
 > [roadmap](docs/architecture.md#roadmap). This is the perfect moment to get involved and shape
 > the project.
 
@@ -83,9 +85,9 @@ the food home. The main language is Python. Architecture and roadmap:
 | `dev/` | Whole system in one process for local development (`simpo_dev`) | First version |
 | `services/ledger/` | Virtual currency ledger and wallets (`simpo_ledger`) | First version |
 | `services/orders/` | Residents, menu and food orders (`simpo_orders`) | First version |
-| `firmware/` | Microcontroller code (MicroPython, ESP32) | Planned |
+| `firmware/` | Grow unit firmware (MicroPython, ESP32) | First version, untested on hardware |
 | `robotics/` | ROS 2 packages for the robots | Planned |
-| `hardware/` | 3D models (CadQuery), schematics, bills of materials | Planned |
+| `hardware/` | Prototype shelf parts list and wiring; 3D models are planned | Started |
 | `infra/` | MQTT broker for development; deployment is planned | Started |
 
 ## Development

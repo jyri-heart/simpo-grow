@@ -1,4 +1,10 @@
 # Hardware
 
-3D models as code (CadQuery), schematics and bills of materials. Binary exports (`.step`, `.stl`, `.3mf`, `.glb`)
-are stored in Git LFS, see `.gitattributes`. Planned.
+Designs for the physical parts of Simpo Grow: bills of materials, wiring and, later, 3D models
+as code (CadQuery). Binary exports (`.step`, `.stl`, `.3mf`, `.glb`) are stored in Git LFS, see
+`.gitattributes`.
+
+- [`prototype-shelf/`](prototype-shelf/README.md): the first physical grow unit, one shelf
+  with two growing tiers. Parts list, plumbing and wiring.
+
+3D models are planned.

@@ -1,0 +1,26 @@
+{
+  "site": "home",
+  "unit_id": "shelf-1",
+  "wifi": {"ssid": "your-network", "password": "your-password"},
+  "mqtt": {"host": "192.168.1.10", "port": 1883},
+  "report_interval_s": 60,
+  "pins": {
+    "light_on": 25,
+    "pump_on": 26,
+    "fan_on": 32,
+    "heat_valve_open": 33,
+    "float_switch": 27,
+    "i2c_sda": 21,
+    "i2c_scl": 22,
+    "onewire": 4,
+    "level_uart_rx": 16
+  },
+  "failsafe": {"stale_after_s": 300, "pump_period_s": 1800, "pump_on_s": 300},
+  "calibration": {
+    "level_empty_mm": 300,
+    "level_full_mm": 50,
+    "ph7_volts": 1.5,
+    "ph4_volts": 2.032,
+    "ec_ms_cm_per_volt": 6.098
+  }
+}

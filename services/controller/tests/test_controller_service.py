@@ -22,6 +22,13 @@ def test_malformed_payloads_are_ignored():
     assert handle_telemetry("simpo/oulu-1/unit-1/telemetry", b'{"unit_id": "u"}', RECIPE) is None
 
 
+def test_wrongly_typed_readings_do_not_crash_the_controller():
+    reading = Telemetry("unit-1", NOON_UTC, 20.0, 60.0, 80.0, 6.0, 1.8).to_json()
+    for field, bad in (("air_temp_c", "null"), ("timestamp", '"soon"'), ("timestamp", "1e30")):
+        broken = reading.replace(f'"{field}": ', f'"{field}": {bad}, "was": ')
+        assert handle_telemetry("simpo/oulu-1/unit-1/telemetry", broken, RECIPE) is None
+
+
 def test_other_topics_are_ignored():
     telemetry = Telemetry("unit-1", NOON_UTC, 20.0, 60.0, 80.0, 6.0, 1.8)
     assert handle_telemetry("simpo/oulu-1/unit-1/command", telemetry.to_json(), RECIPE) is None
