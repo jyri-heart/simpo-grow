@@ -6,6 +6,7 @@ Writes two models to the `models/` directory next to this file, each as GLB (col
 web and 3D viewers) and STEP (for CAD programs):
 
 - `rack-module`: one rack module in detail, with its crane and work cell
+- `glasshouse-bay`: a few glasshouse rows in detail, with pipe rails and trolley robots
 - `site`: the whole example site as simple building volumes
 
 Dimensions come from dimensions.py, in metres; the models are in millimetres. Everything is
@@ -40,6 +41,10 @@ COLOURS = {
     "ground": (0.88, 0.88, 0.85, 1),
     "road": (0.70, 0.70, 0.68, 1),
     "white": (0.97, 0.97, 0.97, 1),
+    "heat_return": (0.95, 0.60, 0.30, 1),
+    "concrete": (0.72, 0.72, 0.70, 1),
+    "fruit": (0.85, 0.20, 0.14, 1),
+    "leaf": (0.20, 0.50, 0.22, 1),
 }
 
 
@@ -201,6 +206,202 @@ def rack_module():
     )
 
 
+# ---- glasshouse bay (X across the rows, Y along them, Z up)
+
+ROW_X0 = 0.8  # position of the first crop row across the bay
+BAY_W = 2 * d.ROOF_SPAN
+RAIL_TOP = d.PIPE_H + d.PIPE_D / 2
+
+
+def turned(solids, yaw, x, y, z=0.0):
+    """Solids drawn around the origin, rotated about the vertical axis and moved into place."""
+    shape = cq.Workplane("XY").add(cq.Compound.makeCompound(solids))
+    placed = shape.rotate((0, 0, 0), (0, 0, 1), yaw).translate((x * MM, y * MM, z * MM))
+    return list(placed.val().Solids())
+
+
+def trolley(lift):
+    """A robot trolley standing on the origin, with its platform raised by `lift` metres.
+
+    It travels along Y and reaches towards +X. Returns its parts as {colour: solids}.
+    """
+    half = d.PIPE_GAUGE / 2
+    deck = 0.28 + lift  # underside of the working platform
+    body = [box(-0.31, -0.55, 0.07, 0.62, 1.1, 0.2), box(-0.2, -0.5, 0.27, 0.4, 0.3, 0.12)]
+    for wheel_y in (-0.4, 0.4):
+        for side in (-1, 1):
+            x = side * half
+            body.append(rod((x - 0.035, wheel_y, 0.07), (x + 0.035, wheel_y, 0.07), 0.14))
+            # The flange on the inside of each wheel keeps the trolley on the pipes.
+            body.append(
+                rod((x - side * 0.045, wheel_y, 0.07), (x - side * 0.035, wheel_y, 0.07), 0.2)
+            )
+
+    lift_parts = []
+    stages = max(1, round(lift / 0.8))
+    for stage in range(stages):
+        low = 0.27 + stage * (deck - 0.27) / stages
+        high = 0.27 + (stage + 1) * (deck - 0.27) / stages
+        for x in (-0.24, 0.24):
+            lift_parts.append(rod((x, -0.45, low), (x, 0.45, high), 0.04))
+            lift_parts.append(rod((x, 0.45, low), (x, -0.45, high), 0.04))
+    lift_parts.append(box(-0.3, -0.5, deck, 0.6, 1.0, 0.06))
+
+    top = deck + 0.06
+    shoulder = (0.1, 0.28, top + 0.35)
+    elbow = (0.3, 0.28, top + 0.85)
+    wrist = (0.68, 0.28, top + 0.6)
+    arm = [
+        rod((0.1, 0.28, top), shoulder, 0.16),
+        ball(shoulder, 0.17),
+        rod(shoulder, elbow, 0.09),
+        ball(elbow, 0.13),
+        rod(elbow, wrist, 0.07),
+        ball(wrist, 0.1),
+        rod(wrist, (wrist[0] + 0.14, wrist[1], wrist[2]), 0.04),
+        rod((-0.2, 0.38, top), (-0.2, 0.38, top + 0.7), 0.04),  # camera mast
+        box(-0.26, 0.32, top + 0.7, 0.12, 0.12, 0.08),
+    ]
+    crate = [box(-0.26, -0.44, top, 0.42, 0.5, 0.22)]
+    fruit = [
+        ball((-0.2 + 0.1 * i, -0.36 + 0.11 * j, top + 0.24), 0.09)
+        for i in range(4)
+        for j in range(4)
+    ]
+    return {"robot": body, "crane": lift_parts, "white": arm, "service": crate, "fruit": fruit}
+
+
+def glasshouse_bay():
+    rows = [ROW_X0 + i * d.ROW_PITCH for i in range(d.BAY_ROWS)]
+    paths = [(a + b) / 2 for a, b in zip(rows, rows[1:], strict=False)]
+    row_start, row_end = 0.6, 0.6 + d.BAY_LEN
+    end = row_end + 0.6
+
+    floor = [box(-0.8, 0, -0.1, BAY_W + 1.6, end, 0.1)]
+    concrete = [box(-0.8, -d.PATH_W, -0.1, BAY_W + 1.6, d.PATH_W, 0.1)]
+
+    # Structure: columns, valley gutters, ridges and a glass roof of two gables.
+    frame, glass = [], []
+    for column_x in (0, d.ROOF_SPAN, BAY_W):
+        for column_y in (-d.PATH_W, end / 2, end):
+            frame.append(box(column_x - 0.06, column_y - 0.06, 0, 0.12, 0.12, d.EAVE_H))
+        frame.append(box(column_x - 0.1, -d.PATH_W, d.EAVE_H - 0.15, 0.2, end + d.PATH_W, 0.15))
+    for i in range(2):
+        x0 = i * d.ROOF_SPAN
+        ridge_x = x0 + d.ROOF_SPAN / 2
+        frame.append(
+            box(ridge_x - 0.05, -d.PATH_W, d.GLASSHOUSE_H - 0.05, 0.1, end + d.PATH_W, 0.1)
+        )
+        gable = (
+            cq.Workplane("XZ")
+            .polyline(
+                [
+                    (x0 * MM, d.EAVE_H * MM),
+                    (ridge_x * MM, d.GLASSHOUSE_H * MM),
+                    ((x0 + d.ROOF_SPAN) * MM, d.EAVE_H * MM),
+                    ((x0 + d.ROOF_SPAN) * MM, (d.EAVE_H - 0.05) * MM),
+                    (ridge_x * MM, (d.GLASSHOUSE_H - 0.05) * MM),
+                    (x0 * MM, (d.EAVE_H - 0.05) * MM),
+                ]
+            )
+            .close()
+            .extrude(-(end + d.PATH_W) * MM)
+            .translate((0, -d.PATH_W * MM, 0))
+        )
+        glass.append(gable.val())
+    glass.append(box(0, end - 0.05, 0, BAY_W, 0.05, d.EAVE_H))  # back wall
+
+    # Crop: hanging gutters, a wire, and plants with leaves and fruit.
+    gutters, stems, leaves, fruit, lights = [], [], [], [], []
+    for row_x in rows:
+        gutters.append(box(row_x - 0.14, row_start, d.GUTTER_H - 0.1, 0.28, d.BAY_LEN, 0.1))
+        gutters.append(rod((row_x, row_start, d.WIRE_H), (row_x, row_end, d.WIRE_H), 0.02))
+        for hanger_y in (row_start + 0.2, (row_start + row_end) / 2, row_end - 0.2):
+            gutters.append(
+                rod((row_x, hanger_y, d.GUTTER_H), (row_x, hanger_y, d.EAVE_H - 0.15), 0.015)
+            )
+        lamp_y = row_start + 1.0
+        while lamp_y < row_end:
+            lights.append(box(row_x - 0.2, lamp_y - 0.5, d.WIRE_H + 0.45, 0.4, 1.0, 0.08))
+            lamp_y += 3.0
+        for n in range(int(d.BAY_LEN / d.PLANT_SPACING)):
+            plant_y = row_start + (n + 0.5) * d.PLANT_SPACING
+            stems.append(rod((row_x, plant_y, d.GUTTER_H), (row_x, plant_y, d.WIRE_H), 0.03))
+            for k in range(11):
+                z = d.GUTTER_H + 0.35 + k * 0.3
+                side = 1 if (k + n) % 2 else -1
+                leaves.append(
+                    rod(
+                        (row_x + side * 0.2, plant_y, z),
+                        (row_x + side * 0.2, plant_y, z + 0.03),
+                        0.36,
+                    )
+                )
+                if k % 3 == 1:  # a truss of fruit, drawn as one shape to keep the mesh small
+                    fruit.append(ball((row_x - side * 0.08, plant_y, z - 0.1), 0.13))
+
+    # Pipe rails: in each path a supply pipe and a return pipe, joined at the far end, fed
+    # from headers sunk into the edge of the concrete path so trolleys can drive across.
+    supply, back, supports = [], [], []
+    for path_x in paths:
+        left, right = path_x - d.PIPE_GAUGE / 2, path_x + d.PIPE_GAUGE / 2
+        supply.append(rod((left, row_start, d.PIPE_H), (left, row_end, d.PIPE_H), d.PIPE_D))
+        back.append(rod((right, row_start, d.PIPE_H), (right, row_end, d.PIPE_H), d.PIPE_D))
+        back.append(rod((left, row_end, d.PIPE_H), (right, row_end, d.PIPE_H), d.PIPE_D))
+        back += [ball((x, row_end, d.PIPE_H), d.PIPE_D) for x in (left, right)]
+        supply.append(rod((left, row_start, d.PIPE_H), (left, 0.3, -0.02), d.PIPE_D))
+        back.append(rod((right, row_start, d.PIPE_H), (right, 0.1, -0.02), d.PIPE_D))
+        support_y = row_start + 0.4
+        while support_y < row_end:
+            supports.append(
+                box(
+                    left - 0.08,
+                    support_y - 0.02,
+                    0,
+                    d.PIPE_GAUGE + 0.16,
+                    0.04,
+                    d.PIPE_H - d.PIPE_D / 2,
+                )
+            )
+            support_y += 1.6
+    supply.append(rod((-1.4, 0.3, -0.02), (BAY_W + 0.4, 0.3, -0.02), 0.11))
+    back.append(rod((-1.4, 0.1, -0.02), (BAY_W + 0.4, 0.1, -0.02), 0.11))
+
+    # Two trolleys: one working a row on the pipes, one crossing the concrete to the next row.
+    robots = {"robot": [], "crane": [], "white": [], "service": [], "fruit": fruit}
+    working = turned_parts(trolley(lift=1.9), 0, paths[1], row_start + 5.0, RAIL_TOP)
+    crossing = turned_parts(trolley(lift=0.0), 90, paths[2] + 0.4, -1.5, 0.0)
+    for placed in (working, crossing):
+        for colour, solids in placed.items():
+            robots[colour] += solids
+
+    return assemble(
+        "glasshouse_bay",
+        {
+            "floor": (floor, "floor"),
+            "concrete_path": (concrete, "concrete"),
+            "frame": (frame + supports, "steel"),
+            "gutters": (gutters, "white"),
+            "stems": (stems, "crop"),
+            "leaves": (leaves, "leaf"),
+            "fruit": (robots["fruit"], "fruit"),
+            "lights": (lights, "lights"),
+            "pipe_rail_supply": (supply, "heat"),
+            "pipe_rail_return": (back, "heat_return"),
+            "trolley_chassis": (robots["robot"], "robot"),
+            "trolley_lift": (robots["crane"], "crane"),
+            "trolley_arm": (robots["white"], "white"),
+            "trolley_crate": (robots["service"], "service"),
+            "person": (person(BAY_W - 1.0, -1.6), "person"),
+            "glass": (glass, "glass"),
+        },
+    )
+
+
+def turned_parts(parts, yaw, x, y, z):
+    return {colour: turned(solids, yaw, x, y, z) for colour, solids in parts.items()}
+
+
 # ---- whole site (plan x runs east, plan y runs south; the model's Y axis points north)
 
 
@@ -298,6 +499,20 @@ def site():
         y = -(gy + 2 + row * d.ROW_PITCH) - 0.5
         crop.append(box(gx + 3, y, d.GUTTER_H, gw - 6, 0.5, d.WIRE_H - d.GUTTER_H))
 
+    rails, trolleys = [], []
+    for row in range(rows - 1):
+        path_y = -(gy + 2 + (row + 0.5) * d.ROW_PITCH) - 0.25
+        for offset in (-d.PIPE_GAUGE / 2, d.PIPE_GAUGE / 2):
+            rails.append(
+                rod(
+                    (gx + 3, path_y + offset, d.PIPE_H),
+                    (gx + gw - 3, path_y + offset, d.PIPE_H),
+                    0.12,
+                )
+            )
+        if row % 5 == 2:
+            trolleys.append(box(gx + 20 + row * 3, path_y - 0.3, 0.2, 1.1, 0.6, 2.4))
+
     # Heat loop: a header along the data centre's south wall with drops into the glasshouse,
     # and a smaller branch to each rack hall.
     heat = [rod((dx + 4, -(dy + dh) + 0.5, 9), (dx + dw - 4, -(dy + dh) + 0.5, 9), 0.8)]
@@ -322,7 +537,8 @@ def site():
             "crop": (crop, "crop"),
             "cranes": (crane, "crane"),
             "work_cells": (cells, "crane"),
-            "heat_loop": (heat, "heat"),
+            "heat_loop": (heat + rails, "heat"),
+            "trolleys": (trolleys, "robot"),
             "glasshouse_frame": (frame, "white"),
             "rack_halls": (hall, "hall"),
             "glasshouse": (glass, "glass"),
@@ -332,8 +548,14 @@ def site():
 
 def main():
     OUT.mkdir(exist_ok=True)
-    for name, assembly, tolerance in (("rack-module", rack_module(), 2), ("site", site(), 20)):
-        assembly.export(str(OUT / f"{name}.glb"), tolerance=tolerance, angularTolerance=0.3)
+    # name, assembly, and how finely curved surfaces are meshed (mm, radians)
+    models = (
+        ("rack-module", rack_module(), 2, 0.3),
+        ("glasshouse-bay", glasshouse_bay(), 6, 0.9),
+        ("site", site(), 20, 0.3),
+    )
+    for name, assembly, tolerance, angular in models:
+        assembly.export(str(OUT / f"{name}.glb"), tolerance=tolerance, angularTolerance=angular)
         assembly.export(str(OUT / f"{name}.step"))
         size = assembly.toCompound().BoundingBox()
         print(f"{name}: {size.xlen / MM:.1f} x {size.ylen / MM:.1f} x {size.zlen / MM:.1f} m")

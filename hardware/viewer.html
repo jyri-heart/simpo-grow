@@ -23,7 +23,8 @@
       // Interactive view of the GLB models in this directory. Serve it over HTTP to use it:
       //   python3 -m http.server --directory hardware
       // Query parameters: model (path to a .glb), az and el (starting camera angle in
-      // degrees) and zoom (larger is closer).
+      // degrees), zoom (larger is closer) and look (the point to aim at, as x,y,z in the
+      // model's own metres with z up; the centre of the model by default).
       import * as THREE from "three";
       import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
       import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -105,6 +106,11 @@
           fill.position.set(centre.x - size, centre.y + size * 0.3, centre.z + size * 0.5);
           scene.add(sun, sun.target, fill);
 
+          if (query.has("look")) {
+            // The models are in millimetres with z up; glTF has y up and z towards the viewer.
+            const [x, y, z] = query.get("look").split(",").map(Number);
+            centre.set(x * 1000, z * 1000, -y * 1000);
+          }
           const distance = (size * 4.4) / zoom;
           camera.position.set(
             centre.x + distance * Math.sin(azimuth) * Math.cos(elevation),
