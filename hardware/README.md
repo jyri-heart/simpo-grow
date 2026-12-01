@@ -5,6 +5,4 @@ as code (CadQuery). Binary exports (`.step`, `.stl`, `.3mf`, `.glb`) are stored 
 `.gitattributes`.
 
 - [`prototype-shelf/`](prototype-shelf/README.md): the first physical grow unit, one shelf
-  with two growing tiers. Parts list, plumbing and wiring.
-
-3D models are planned.
+  with two growing tiers. Parts list, drawings, build guide, wiring and a 3D model.
