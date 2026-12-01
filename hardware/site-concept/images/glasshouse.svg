@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-labelledby="t d">
+<title id="t">Glasshouse with pipe rails</title><desc id="d">Cross-section of glasshouse crop rows with heating pipes on the floor that double as rails for a robot trolley.</desc>
+<defs><marker id="heat" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#d9480f"/></marker><marker id="ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#1f2733"/></marker><marker id="water" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#2f7fd6"/></marker></defs>
+<rect width="1200" height="600" fill="#fbfaf7"/>
+<text x="40.0" y="44.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="24" font-weight="600" text-anchor="start" fill="#1f2733">Glasshouse: the heating pipes are the rails</text>
+<text x="40.0" y="68.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#5b6474">Warm water from the data centre runs through pipes between the crop rows. Robot trolleys ride on the same pipes.</text>
+<path d="M47.0 520.0L691.0 520.0" fill="none" stroke="#1f2733" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M82.0 149.0L390.0 65.0L684.0 149.0" fill="none" stroke="#8a94a3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M82.0 149.0L82.0 520.0" fill="none" stroke="#8a94a3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M96.0 205.0L670.0 205.0" fill="none" stroke="#1f2733" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="128.2" y="450.0" width="19.6" height="7.0" rx="0" fill="#fff" stroke="#1f2733" stroke-width="1" />
+<path d="M138.0 443.0L138.0 205.0" fill="none" stroke="#3f9142" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<ellipse cx="126.8" cy="425.5" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="149.2" cy="406.6" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<circle cx="131.0" cy="413.6" r="4.2" fill="#d9372a"/>
+<ellipse cx="126.8" cy="387.7" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="149.2" cy="368.8" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="126.8" cy="349.9" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="149.2" cy="331.0" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<circle cx="131.0" cy="338.0" r="4.2" fill="#d9372a"/>
+<ellipse cx="126.8" cy="312.1" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="149.2" cy="293.2" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="126.8" cy="274.3" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="149.2" cy="255.4" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<circle cx="131.0" cy="262.4" r="4.2" fill="#d9372a"/>
+<ellipse cx="126.8" cy="236.5" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="149.2" cy="217.6" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<rect x="124.0" y="170.0" width="28.0" height="4.9" rx="0" fill="#f0b429" stroke="none" stroke-width="0" />
+<circle cx="174.4" cy="513.0" r="3.1" fill="#d9480f"/>
+<circle cx="213.6" cy="513.0" r="3.1" fill="#d9480f"/>
+<rect x="240.2" y="450.0" width="19.6" height="7.0" rx="0" fill="#fff" stroke="#1f2733" stroke-width="1" />
+<path d="M250.0 443.0L250.0 205.0" fill="none" stroke="#3f9142" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<ellipse cx="238.8" cy="425.5" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="261.2" cy="406.6" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<circle cx="243.0" cy="413.6" r="4.2" fill="#d9372a"/>
+<ellipse cx="238.8" cy="387.7" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="261.2" cy="368.8" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="238.8" cy="349.9" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="261.2" cy="331.0" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<circle cx="243.0" cy="338.0" r="4.2" fill="#d9372a"/>
+<ellipse cx="238.8" cy="312.1" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="261.2" cy="293.2" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="238.8" cy="274.3" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="261.2" cy="255.4" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<circle cx="243.0" cy="262.4" r="4.2" fill="#d9372a"/>
+<ellipse cx="238.8" cy="236.5" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="261.2" cy="217.6" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<rect x="236.0" y="170.0" width="28.0" height="4.9" rx="0" fill="#f0b429" stroke="none" stroke-width="0" />
+<circle cx="286.4" cy="513.0" r="3.1" fill="#d9480f"/>
+<circle cx="325.6" cy="513.0" r="3.1" fill="#d9480f"/>
+<rect x="352.2" y="450.0" width="19.6" height="7.0" rx="0" fill="#fff" stroke="#1f2733" stroke-width="1" />
+<path d="M362.0 443.0L362.0 205.0" fill="none" stroke="#3f9142" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<ellipse cx="350.8" cy="425.5" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="373.2" cy="406.6" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<circle cx="355.0" cy="413.6" r="4.2" fill="#d9372a"/>
+<ellipse cx="350.8" cy="387.7" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="373.2" cy="368.8" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="350.8" cy="349.9" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="373.2" cy="331.0" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<circle cx="355.0" cy="338.0" r="4.2" fill="#d9372a"/>
+<ellipse cx="350.8" cy="312.1" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="373.2" cy="293.2" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="350.8" cy="274.3" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="373.2" cy="255.4" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<circle cx="355.0" cy="262.4" r="4.2" fill="#d9372a"/>
+<ellipse cx="350.8" cy="236.5" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="373.2" cy="217.6" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<rect x="348.0" y="170.0" width="28.0" height="4.9" rx="0" fill="#f0b429" stroke="none" stroke-width="0" />
+<circle cx="398.4" cy="513.0" r="3.1" fill="#d9480f"/>
+<circle cx="437.6" cy="513.0" r="3.1" fill="#d9480f"/>
+<rect x="464.2" y="450.0" width="19.6" height="7.0" rx="0" fill="#fff" stroke="#1f2733" stroke-width="1" />
+<path d="M474.0 443.0L474.0 205.0" fill="none" stroke="#3f9142" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<ellipse cx="462.8" cy="425.5" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="485.2" cy="406.6" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<circle cx="467.0" cy="413.6" r="4.2" fill="#d9372a"/>
+<ellipse cx="462.8" cy="387.7" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="485.2" cy="368.8" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="462.8" cy="349.9" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="485.2" cy="331.0" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<circle cx="467.0" cy="338.0" r="4.2" fill="#d9372a"/>
+<ellipse cx="462.8" cy="312.1" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="485.2" cy="293.2" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="462.8" cy="274.3" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="485.2" cy="255.4" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<circle cx="467.0" cy="262.4" r="4.2" fill="#d9372a"/>
+<ellipse cx="462.8" cy="236.5" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="485.2" cy="217.6" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<rect x="460.0" y="170.0" width="28.0" height="4.9" rx="0" fill="#f0b429" stroke="none" stroke-width="0" />
+<circle cx="510.4" cy="513.0" r="3.1" fill="#d9480f"/>
+<circle cx="549.6" cy="513.0" r="3.1" fill="#d9480f"/>
+<rect x="576.2" y="450.0" width="19.6" height="7.0" rx="0" fill="#fff" stroke="#1f2733" stroke-width="1" />
+<path d="M586.0 443.0L586.0 205.0" fill="none" stroke="#3f9142" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<ellipse cx="574.8" cy="425.5" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="597.2" cy="406.6" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<circle cx="579.0" cy="413.6" r="4.2" fill="#d9372a"/>
+<ellipse cx="574.8" cy="387.7" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="597.2" cy="368.8" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="574.8" cy="349.9" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="597.2" cy="331.0" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<circle cx="579.0" cy="338.0" r="4.2" fill="#d9372a"/>
+<ellipse cx="574.8" cy="312.1" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="597.2" cy="293.2" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="574.8" cy="274.3" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="597.2" cy="255.4" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<circle cx="579.0" cy="262.4" r="4.2" fill="#d9372a"/>
+<ellipse cx="574.8" cy="236.5" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<ellipse cx="597.2" cy="217.6" rx="11.9" ry="4.9" fill="#3f9142" opacity="0.85"/>
+<rect x="572.0" y="170.0" width="28.0" height="4.9" rx="0" fill="#f0b429" stroke="none" stroke-width="0" />
+<rect x="282.2" y="494.8" width="47.6" height="14.0" rx="3" fill="#2a3346" stroke="none" stroke-width="0" />
+<circle cx="286.4" cy="508.1" r="4.9" fill="#1f2733"/>
+<circle cx="325.6" cy="508.1" r="4.9" fill="#1f2733"/>
+<path d="M292.0 494.8L320.0 429.0L292.0 429.0L320.0 366.0" fill="none" stroke="#e8590c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="285.0" y="357.6" width="42.0" height="7.0" rx="2" fill="#2a3346" stroke="none" stroke-width="0" />
+<path d="M306.0 357.6L306.0 317.0L276.6 303.0" fill="none" stroke="#e8590c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="64.5" cy="403.1" r="9.1" fill="#5b6474"/>
+<path d="M64.5 415.0L64.5 464.0" fill="none" stroke="#5b6474" stroke-width="14.0" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M61.7 464.0L56.1 520.0" fill="none" stroke="#5b6474" stroke-width="7.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M67.3 464.0L72.9 520.0" fill="none" stroke="#5b6474" stroke-width="7.7" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="194.0" cy="491.0" r="10" fill="#1f2733"/>
+<text x="194.0" y="495.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<circle cx="350.0" cy="429.0" r="10" fill="#1f2733"/>
+<text x="350.0" y="433.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<circle cx="504.0" cy="296.0" r="10" fill="#1f2733"/>
+<text x="504.0" y="300.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<circle cx="504.0" cy="170.0" r="10" fill="#1f2733"/>
+<text x="504.0" y="174.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">4</text>
+<path d="M362.0 542.0L474.0 542.0" fill="none" stroke="#1f2733" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#ink)" marker-end="url(#ink)"/>
+<text x="418.0" y="558.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1f2733">rows 1.6 m apart</text>
+<path d="M677.0 520.0L677.0 205.0" fill="none" stroke="#1f2733" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#ink)" marker-end="url(#ink)"/>
+<text x="669.0" y="362.5" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1f2733" transform="rotate(-90 669.0 362.5)"></text>
+<text x="684.0" y="362.5" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="start" fill="#1f2733">wire at 4.5 m</text>
+<text x="770.0" y="130.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#1f2733">Parts</text>
+<circle cx="780.0" cy="156.0" r="10" fill="#1f2733"/>
+<text x="780.0" y="160.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<text x="800.0" y="160.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#1f2733">Pipe rail</text>
+<text x="800.0" y="177.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#5b6474">Two heating pipes per path, carrying the data centre's warm water</text>
+<circle cx="780.0" cy="200.0" r="10" fill="#1f2733"/>
+<text x="780.0" y="204.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<text x="800.0" y="204.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#1f2733">Robot trolley with a lift</text>
+<text x="800.0" y="221.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#5b6474">Rides the pipes and reaches the whole plant</text>
+<circle cx="780.0" cy="244.0" r="10" fill="#1f2733"/>
+<text x="780.0" y="248.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<text x="800.0" y="248.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#1f2733">High-wire crop</text>
+<text x="800.0" y="265.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#5b6474">Grows from a hanging gutter up to a wire</text>
+<circle cx="780.0" cy="288.0" r="10" fill="#1f2733"/>
+<text x="780.0" y="292.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">4</text>
+<text x="800.0" y="292.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#1f2733">Lamps</text>
+<text x="800.0" y="309.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#5b6474">For the dark season</text>
+<path d="M770 330H1160" stroke="#b9bfc8"/>
+<text x="770.0" y="362.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">Pipe rails are the standard way to heat and work a</text>
+<text x="770.0" y="382.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">modern glasshouse, so the heat loop and the robot</text>
+<text x="770.0" y="402.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">tracks cost one installation, not two.</text>
+<text x="770.0" y="422.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733"></text>
+<text x="770.0" y="442.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">A trolley changes row on a flat concrete path at the</text>
+<text x="770.0" y="462.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">end of the rows, where it drives on its own wheels.</text>
+</svg>

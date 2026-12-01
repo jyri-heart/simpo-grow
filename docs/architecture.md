@@ -99,6 +99,12 @@ read as UTC. Per-site time zones are not handled yet.
   plant waste. Staple calories such as grains and most root crops are not practical in stacked
   hydroponics, so a complete diet needs another source for them.
 
+## Full-size sites
+
+[Site concept](site-concept.md) sketches a site built against a data centre: stacked rack
+halls where a crane on rails brings trays to robots in ground-level work cells, and a
+glasshouse where robots ride the heating pipes. It is a concept, not an engineered design.
+
 ## Access control
 
 - **Residents** sign in to the wallet and ordering endpoints with a bearer token issued when
