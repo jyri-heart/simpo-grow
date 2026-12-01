@@ -1,0 +1,23 @@
+[project]
+name = "simpo-api"
+version = "0.1.0"
+description = "Stores telemetry and serves the operator dashboard"
+requires-python = ">=3.12"
+dependencies = [
+    "simpo-core",
+    "simpo-controller",
+    "aiomqtt>=2.3",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+]
+
+[project.scripts]
+simpo-api = "simpo_api.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv.sources]
+simpo-core = { workspace = true }
+simpo-controller = { workspace = true }

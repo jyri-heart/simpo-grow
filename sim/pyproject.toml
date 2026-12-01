@@ -3,7 +3,7 @@ name = "simpo-sim"
 version = "0.1.0"
 description = "Simulated grow unit"
 requires-python = ">=3.12"
-dependencies = ["simpo-core", "simpo-controller"]
+dependencies = ["simpo-core", "simpo-controller", "aiomqtt>=2.3"]
 
 [build-system]
 requires = ["hatchling"]

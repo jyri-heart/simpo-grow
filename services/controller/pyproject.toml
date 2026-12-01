@@ -3,7 +3,10 @@ name = "simpo-controller"
 version = "0.1.0"
 description = "Grow unit control logic"
 requires-python = ">=3.12"
-dependencies = ["simpo-core"]
+dependencies = ["simpo-core", "aiomqtt>=2.3"]
+
+[project.scripts]
+simpo-controller = "simpo_controller.__main__:main"
 
 [build-system]
 requires = ["hatchling"]

@@ -78,14 +78,16 @@ the food home. The main language is Python. Architecture and roadmap:
 |---|---|---|
 | `core/` | Shared data models and MQTT topics (`simpo_core`) | First version |
 | `services/controller/` | Grow unit control logic (`simpo_controller`) | First version |
+| `services/api/` | Telemetry storage, HTTP API and operator dashboard (`simpo_api`) | First version |
 | `sim/` | Simulated grow unit (`simpo_sim`) | First version |
+| `dev/` | Whole system in one process for local development (`simpo_dev`) | First version |
 | `services/ledger/` | Virtual currency ledger and wallets | Planned |
 | `services/orders/` | Food orders and deliveries | Planned |
 | `firmware/` | Microcontroller code (MicroPython, ESP32) | Planned |
 | `robotics/` | ROS 2 packages for the robots | Planned |
-| `apps/` | Resident app and operator dashboard | Planned |
+| `apps/` | Resident app | Planned |
 | `hardware/` | 3D models (CadQuery), schematics, bills of materials | Planned |
-| `infra/` | Docker, deployment | Planned |
+| `infra/` | MQTT broker for development; deployment is planned | Started |
 
 ## Development
 
@@ -96,8 +98,29 @@ uv sync               # install dependencies and workspace packages
 uv run pytest         # tests
 uv run ruff check .   # lint
 uv run ruff format .  # format
-uv run simpo-sim      # simulate one winter day
 ```
+
+### Try it
+
+```sh
+uv run simpo-dev
+```
+
+Then open <http://127.0.0.1:8000>. This starts an MQTT broker, the controller, the API and a
+simulated grow unit in one process. The unit lives through a winter day every five minutes
+while the controller keeps it warm, and the dashboard follows along live.
+
+To run the pieces separately against a real broker:
+
+```sh
+docker compose -f infra/docker-compose.yml up   # MQTT broker on localhost:1883
+uv run simpo-controller
+uv run simpo-api                                # dashboard on http://127.0.0.1:8000
+uv run simpo-sim run --speed 5
+```
+
+`uv run simpo-sim day` prints one simulated day without any network. Services read the broker
+address from `SIMPO_MQTT_HOST` and `SIMPO_MQTT_PORT`.
 
 All code, comments and documentation are written in English.
 

@@ -1,0 +1,19 @@
+[project]
+name = "simpo-dev"
+version = "0.1.0"
+description = "Runs the whole system locally in one process"
+requires-python = ">=3.12"
+dependencies = ["simpo-core", "simpo-controller", "simpo-sim", "simpo-api", "amqtt>=0.11"]
+
+[project.scripts]
+simpo-dev = "simpo_dev.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv.sources]
+simpo-core = { workspace = true }
+simpo-controller = { workspace = true }
+simpo-sim = { workspace = true }
+simpo-api = { workspace = true }
