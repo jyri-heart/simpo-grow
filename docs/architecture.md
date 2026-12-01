@@ -40,7 +40,9 @@ flowchart LR
 
 - **Grow unit.** An ESP32 microcontroller (MicroPython) reads the sensors and drives the lights,
   pumps, heat valve and fans. It publishes readings and receives commands over MQTT. If the
-  connection drops, the unit keeps running on its last safe settings.
+  controller goes silent, the unit keeps its plants watered on a built-in cycle, and it never
+  runs the pump on a low reservoir. Firmware is in `firmware/`; the first physical design is
+  in `hardware/prototype-shelf/`.
 - **Controller** (`services/controller`). Decides from the readings and the grow recipe what
   state each actuator should be in. The logic is pure Python with no I/O, so the same code runs
   against the simulator and real hardware.
@@ -80,6 +82,23 @@ they do not know, so units and services can be upgraded independently.
 The controller schedules lights and irrigation from the timestamp in each telemetry message,
 read as UTC. Per-site time zones are not handled yet.
 
+## Design decisions
+
+- **Devices talk MQTT over Wi-Fi** in the prototype, and over wired Ethernet at full-size
+  sites. Zigbee devices can be bridged into the same broker with a gateway but are not the
+  backbone: grow units are mains powered, so Zigbee's low-power advantage does not apply.
+- **A grow unit is a self-contained module** with its own reservoir, pump and controller.
+  Sites scale by adding modules, and faults stay local. The prototype module takes about
+  0.55 m² of floor, or 1 m² including its share of an aisle, and holds 24 plants.
+- **Water is pumped up and returns by gravity.** Each tier is fed separately and drains to a
+  common return, so a stopped pump empties the tiers safely into the reservoir.
+- **pH, EC and water temperature are measured in the reservoir.**
+- **Growing is hydroponic, but hydroponics does not cover every food.** Leafy greens, herbs,
+  strawberries, tomatoes, peppers and cucumbers grow well this way; fruiting crops need drip
+  irrigation in a substrate rather than NFT. Mushrooms grow on solid substrate and can use
+  plant waste. Staple calories such as grains and most root crops are not practical in stacked
+  hydroponics, so a complete diet needs another source for them.
+
 ## Access control
 
 - **Residents** sign in to the wallet and ordering endpoints with a bearer token issued when
@@ -101,13 +120,16 @@ read as UTC. Per-site time zones are not handled yet.
    hand or by the demo stand-in until the kitchen and robots exist, stock is entered by hand
    rather than from harvests, lost access tokens cannot be reissued, and the allowance rate
    and prices are placeholders.
-4. **First physical prototype.** One grow shelf on an ESP32.
+4. **First physical prototype.** Started: a parts list, plumbing and wiring proposal for one
+   shelf, and firmware whose logic is tested. Nothing has been built or run on hardware yet.
+   Still open: 3D models, and correcting the design against real parts.
 5. **Robots, waste recycling, waste heat integration and food preparation.**
 
 ## Open questions
 
 - Which crops and which meals are produced in the first phase?
-- Growing method: hydroponics (NFT, DWC), aeroponics or something else?
+- Where do staple foods come from, given that hydroponics does not suit grains?
+- How is plant and food waste turned into nutrients that a hydroponic system can use?
 - On what basis do residents earn virtual currency, and which regulations apply?
 - Food safety requirements for automated food preparation.
 - Permits for delivery robots on public paths.

@@ -32,7 +32,7 @@ simpo-orders = { workspace = true }
 simpo-dev = { workspace = true }
 
 [tool.pytest.ini_options]
-testpaths = ["core/tests", "services", "sim/tests", "dev/tests"]
+testpaths = ["core/tests", "services", "sim/tests", "dev/tests", "firmware/tests"]
 addopts = "--import-mode=importlib"
 
 [tool.ruff]
@@ -41,3 +41,12 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# MicroPython lacks some of the newer syntax that pyupgrade prefers.
+"firmware/grow_unit/*" = ["UP"]
+# SVG markup strings read better unbroken.
+"hardware/prototype-shelf/draw.py" = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["logic", "hardware"]

@@ -30,11 +30,12 @@ def handle_telemetry(
     site, unit_id, _ = parsed
     try:
         telemetry = Telemetry.from_json(payload)
-    except (ValueError, TypeError) as exc:
+        now = datetime.fromtimestamp(telemetry.timestamp, UTC)
+        command = decide(telemetry, recipe, now)
+    except (ValueError, TypeError, OverflowError, OSError) as exc:
+        # Wrong types inside otherwise valid JSON surface here, e.g. a null reading.
         log.warning("Ignoring malformed telemetry on %s: %s", topic, exc)
         return None
-    now = datetime.fromtimestamp(telemetry.timestamp, UTC)
-    command = decide(telemetry, recipe, now)
     return topics.command(site, unit_id), command.to_json()
 
 

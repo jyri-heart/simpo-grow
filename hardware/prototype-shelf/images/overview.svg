@@ -1,0 +1,222 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 830" width="1200" height="830" role="img" aria-labelledby="t d">
+<title id="t">Prototype shelf overview</title><desc id="d">Front and side views of the prototype shelf with numbered parts and main dimensions.</desc>
+<defs><marker id="flow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#2f7fd6"/></marker><marker id="dim" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9" fill="none" stroke="#1f2733" stroke-width="1.2"/></marker></defs>
+<rect width="1200" height="830" fill="#fbfaf7"/>
+<text x="40.0" y="44.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="24" font-weight="600" text-anchor="start" fill="#1f2733">Prototype shelf</text>
+<text x="40.0" y="68.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#5b6474">One self-contained module: 24 plants on two tiers over a nutrient reservoir</text>
+<text x="314.5" y="110.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#5b6474">FRONT</text>
+<path d="M106.8 730.0H522.2" stroke="#1f2733" stroke-width="1.6"/>
+<rect x="175.0" y="172.0" width="9.3" height="558.0" rx="0" fill="#e3e7ec" stroke="#8a94a3" stroke-width="1.4" />
+<rect x="444.7" y="172.0" width="9.3" height="558.0" rx="0" fill="#e3e7ec" stroke="#8a94a3" stroke-width="1.4" />
+<rect x="175.0" y="699.0" width="279.0" height="6.2" rx="0" fill="#e3e7ec" stroke="#8a94a3" stroke-width="1.4" />
+<rect x="175.0" y="513.0" width="279.0" height="6.2" rx="0" fill="#e3e7ec" stroke="#8a94a3" stroke-width="1.4" />
+<rect x="175.0" y="358.0" width="279.0" height="6.2" rx="0" fill="#e3e7ec" stroke="#8a94a3" stroke-width="1.4" />
+<rect x="175.0" y="203.0" width="279.0" height="6.2" rx="0" fill="#e3e7ec" stroke="#8a94a3" stroke-width="1.4" />
+<rect x="221.5" y="599.8" width="186.0" height="99.2" rx="3" fill="#fff" stroke="#1f2733" stroke-width="1.4" />
+<rect x="224.0" y="629.1" width="181.0" height="67.5" rx="0" fill="#d6e8fb" stroke="none" stroke-width="1.4" />
+<rect x="216.8" y="593.0" width="195.3" height="6.8" rx="0" fill="#dfe5ee" stroke="#1f2733" stroke-width="1.4" />
+<rect x="233.9" y="672.6" width="27.9" height="21.7" rx="2" fill="#7d8896" stroke="#1f2733" stroke-width="1.4" />
+<rect x="292.8" y="583.7" width="5.0" height="71.3" rx="0" fill="#c9ced6" stroke="#1f2733" stroke-width="1.4" />
+<rect x="308.3" y="583.7" width="5.0" height="71.3" rx="0" fill="#c9ced6" stroke="#1f2733" stroke-width="1.4" />
+<rect x="323.8" y="583.7" width="5.0" height="71.3" rx="0" fill="#c9ced6" stroke="#1f2733" stroke-width="1.4" />
+<rect x="345.5" y="586.8" width="18.6" height="15.5" rx="1" fill="#c9ced6" stroke="#1f2733" stroke-width="1.4" />
+<rect x="385.8" y="674.2" width="18.6" height="6.2" rx="0" fill="#d9480f" stroke="#1f2733" stroke-width="1.4" />
+<polygon points="159.5,494.4 469.5,502.1 469.5,486.6 159.5,478.9" fill="#ffffff" stroke="#1f2733" stroke-width="1.4" stroke-linejoin="round"/>
+<rect x="199.8" y="495.6" width="12.4" height="17.4" rx="0" fill="#dfe5ee" stroke="#1f2733" stroke-width="1" />
+<rect x="423.0" y="501.8" width="12.4" height="11.2" rx="0" fill="#dfe5ee" stroke="#1f2733" stroke-width="1" />
+<polygon points="159.5,339.4 469.5,347.1 469.5,331.6 159.5,323.9" fill="#ffffff" stroke="#1f2733" stroke-width="1.4" stroke-linejoin="round"/>
+<rect x="199.8" y="340.6" width="12.4" height="17.4" rx="0" fill="#dfe5ee" stroke="#1f2733" stroke-width="1" />
+<rect x="423.0" y="346.8" width="12.4" height="11.2" rx="0" fill="#dfe5ee" stroke="#1f2733" stroke-width="1" />
+<path d="M246.3 674.2L246.3 575.0L144.0 575.0L144.0 305.3" fill="none" stroke="#2f7fd6" stroke-width="4.03" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M246.3 626.6L246.3 622.6" fill="none" stroke="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#flow)"/>
+<path d="M197.2 575.0L193.1 575.0" fill="none" stroke="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#flow)"/>
+<path d="M144.0 445.5L144.0 434.8" fill="none" stroke="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#flow)"/>
+<path d="M144.0 463.4L171.9 463.4L171.9 475.8" fill="none" stroke="#2f7fd6" stroke-width="2.17" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="151.8" y="458.8" width="9.3" height="9.3" rx="0" fill="#d9480f" stroke="#1f2733" stroke-width="1" />
+<path d="M144.0 308.4L171.9 308.4L171.9 320.8" fill="none" stroke="#2f7fd6" stroke-width="2.17" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="151.8" y="303.8" width="9.3" height="9.3" rx="0" fill="#d9480f" stroke="#1f2733" stroke-width="1" />
+<path d="M481.9 344.1L481.9 568.8L385.8 584.3L385.8 599.2" fill="none" stroke="#2f7fd6" stroke-width="9.3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M481.9 451.9L481.9 460.9" fill="none" stroke="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#flow)"/>
+<path d="M435.8 576.2L431.9 576.9" fill="none" stroke="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#flow)"/>
+<path d="M463.3 495.9L481.9 499.0" fill="none" stroke="#2f7fd6" stroke-width="4.960000000000001" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M463.3 340.9L481.9 344.1" fill="none" stroke="#2f7fd6" stroke-width="4.960000000000001" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="193.6" y="366.1" width="241.8" height="7.4" rx="1" fill="#f0b429" stroke="#1f2733" stroke-width="1.4" />
+<polygon points="199.8,373.5 429.2,373.5 454.0,451.0 175.0,451.0" fill="#f0b429" opacity="0.12"/>
+<rect x="193.6" y="211.1" width="241.8" height="7.4" rx="1" fill="#f0b429" stroke="#1f2733" stroke-width="1.4" />
+<polygon points="199.8,218.5 429.2,218.5 454.0,296.0 175.0,296.0" fill="#f0b429" opacity="0.12"/>
+<rect x="413.7" y="404.5" width="27.9" height="27.9" rx="1.5" fill="#dfe5ee" stroke="#1f2733" stroke-width="1.4" />
+<circle cx="427.6" cy="418.4" r="10.2" fill="none" stroke="#1f2733"/>
+<rect x="413.7" y="249.5" width="27.9" height="27.9" rx="1.5" fill="#dfe5ee" stroke="#1f2733" stroke-width="1.4" />
+<circle cx="427.6" cy="263.4" r="10.2" fill="none" stroke="#1f2733"/>
+<rect x="199.8" y="162.7" width="93.0" height="40.3" rx="2" fill="#dfe5ee" stroke="#1f2733" stroke-width="1.4" />
+<rect x="330.0" y="175.1" width="93.0" height="27.9" rx="1" fill="#c9ced6" stroke="#1f2733" stroke-width="1.4" />
+<rect x="185.8" y="271.2" width="9.3" height="12.4" rx="0" fill="#d9480f" stroke="#1f2733" stroke-width="1" />
+<ellipse cx="190.5" cy="464.2" rx="13.0" ry="10.4" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="180.6" cy="470.4" rx="9.3" ry="7.4" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="200.4" cy="470.4" rx="9.3" ry="7.4" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="240.1" cy="465.4" rx="13.0" ry="10.4" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="230.2" cy="471.6" rx="9.3" ry="7.4" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="250.0" cy="471.6" rx="9.3" ry="7.4" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="289.7" cy="466.7" rx="13.0" ry="10.4" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="279.8" cy="472.9" rx="9.3" ry="7.4" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="299.6" cy="472.9" rx="9.3" ry="7.4" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="339.3" cy="467.9" rx="13.0" ry="10.4" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="329.4" cy="474.1" rx="9.3" ry="7.4" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="349.2" cy="474.1" rx="9.3" ry="7.4" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="388.9" cy="469.1" rx="13.0" ry="10.4" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="379.0" cy="475.3" rx="9.3" ry="7.4" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="398.8" cy="475.3" rx="9.3" ry="7.4" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="438.5" cy="470.4" rx="13.0" ry="10.4" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="428.6" cy="476.6" rx="9.3" ry="7.4" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="448.4" cy="476.6" rx="9.3" ry="7.4" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="190.5" cy="309.2" rx="13.0" ry="10.4" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="180.6" cy="315.4" rx="9.3" ry="7.4" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="200.4" cy="315.4" rx="9.3" ry="7.4" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="240.1" cy="310.4" rx="13.0" ry="10.4" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="230.2" cy="316.6" rx="9.3" ry="7.4" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="250.0" cy="316.6" rx="9.3" ry="7.4" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="289.7" cy="311.7" rx="13.0" ry="10.4" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="279.8" cy="317.9" rx="9.3" ry="7.4" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="299.6" cy="317.9" rx="9.3" ry="7.4" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="339.3" cy="312.9" rx="13.0" ry="10.4" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="329.4" cy="319.1" rx="9.3" ry="7.4" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="349.2" cy="319.1" rx="9.3" ry="7.4" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="388.9" cy="314.1" rx="13.0" ry="10.4" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="379.0" cy="320.3" rx="9.3" ry="7.4" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="398.8" cy="320.3" rx="9.3" ry="7.4" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="438.5" cy="315.4" rx="13.0" ry="10.4" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="428.6" cy="321.6" rx="9.3" ry="7.4" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="448.4" cy="321.6" rx="9.3" ry="7.4" fill="#3f9142" opacity="0.9"/>
+<path d="M175.0 757.9H454.0" stroke="#1f2733" stroke-width="1" marker-start="url(#dim)" marker-end="url(#dim)"/>
+<text x="314.5" y="773.9" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1f2733">shelf 90 cm</text>
+<path d="M137.8 785.8H488.1" stroke="#1f2733" stroke-width="1" marker-start="url(#dim)" marker-end="url(#dim)"/>
+<text x="313.0" y="801.8" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1f2733">with pipes 110 cm</text>
+<path d="M38.6 730.0V162.7" stroke="#1f2733" stroke-width="1" marker-start="url(#dim)" marker-end="url(#dim)"/>
+<text transform="translate(31.6 446.3) rotate(-90)" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1f2733">about 185 cm</text>
+<path d="M367.2 649.4L367.2 649.4" fill="none" stroke="#1f2733" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="367.2" cy="649.4" r="10" fill="#1f2733"/>
+<text x="367.2" y="653.6" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<path d="M246.3 683.5L193.6 643.2" fill="none" stroke="#1f2733" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="193.6" cy="643.2" r="10" fill="#1f2733"/>
+<text x="193.6" y="647.4" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<path d="M144.0 420.0L82.0 420.0" fill="none" stroke="#1f2733" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="82.0" cy="420.0" r="10" fill="#1f2733"/>
+<text x="82.0" y="424.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<path d="M156.4 308.4L82.0 289.8" fill="none" stroke="#1f2733" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="82.0" cy="289.8" r="10" fill="#1f2733"/>
+<text x="82.0" y="294.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">4</text>
+<path d="M314.5 335.5L314.5 258.8" fill="none" stroke="#1f2733" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="314.5" cy="258.8" r="10" fill="#1f2733"/>
+<text x="314.5" y="263.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">5</text>
+<path d="M481.9 435.5L534.6 435.5" fill="none" stroke="#1f2733" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="534.6" cy="435.5" r="10" fill="#1f2733"/>
+<text x="534.6" y="439.7" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">6</text>
+<path d="M361.0 370.4L361.0 420.0" fill="none" stroke="#1f2733" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="361.0" cy="420.0" r="10" fill="#1f2733"/>
+<text x="361.0" y="424.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">7</text>
+<path d="M441.6 420.0L534.6 395.2" fill="none" stroke="#1f2733" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="534.6" cy="395.2" r="10" fill="#1f2733"/>
+<text x="534.6" y="399.4" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">8</text>
+<path d="M237.0 181.3L237.0 125.5" fill="none" stroke="#1f2733" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="237.0" cy="125.5" r="10" fill="#1f2733"/>
+<text x="237.0" y="129.7" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">9</text>
+<path d="M385.8 187.5L385.8 125.5" fill="none" stroke="#1f2733" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="385.8" cy="125.5" r="10" fill="#1f2733"/>
+<text x="385.8" y="129.7" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">10</text>
+<path d="M308.3 581.2L261.8 537.8" fill="none" stroke="#1f2733" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="261.8" cy="537.8" r="10" fill="#1f2733"/>
+<text x="261.8" y="542.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">11</text>
+<path d="M354.8 593.6L385.8 537.8" fill="none" stroke="#1f2733" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="385.8" cy="537.8" r="10" fill="#1f2733"/>
+<text x="385.8" y="542.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">12</text>
+<path d="M395.1 677.3L534.6 661.8" fill="none" stroke="#1f2733" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="534.6" cy="661.8" r="10" fill="#1f2733"/>
+<text x="534.6" y="666.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">13</text>
+<path d="M190.5 277.4L82.0 234.0" fill="none" stroke="#1f2733" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="82.0" cy="234.0" r="10" fill="#1f2733"/>
+<text x="82.0" y="238.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">14</text>
+<text x="694.8" y="110.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#5b6474">SIDE</text>
+<path d="M594.0 730.0H795.5" stroke="#1f2733" stroke-width="1.6"/>
+<rect x="625.0" y="172.0" width="9.3" height="558.0" rx="0" fill="#e3e7ec" stroke="#8a94a3" stroke-width="1.4" />
+<rect x="755.2" y="172.0" width="9.3" height="558.0" rx="0" fill="#e3e7ec" stroke="#8a94a3" stroke-width="1.4" />
+<rect x="625.0" y="699.0" width="139.5" height="6.2" rx="0" fill="#e3e7ec" stroke="#8a94a3" stroke-width="1.4" />
+<rect x="625.0" y="513.0" width="139.5" height="6.2" rx="0" fill="#e3e7ec" stroke="#8a94a3" stroke-width="1.4" />
+<rect x="625.0" y="358.0" width="139.5" height="6.2" rx="0" fill="#e3e7ec" stroke="#8a94a3" stroke-width="1.4" />
+<rect x="625.0" y="203.0" width="139.5" height="6.2" rx="0" fill="#e3e7ec" stroke="#8a94a3" stroke-width="1.4" />
+<rect x="632.8" y="599.8" width="124.0" height="99.2" rx="3" fill="#fff" stroke="#1f2733" stroke-width="1.4" />
+<rect x="635.2" y="629.1" width="119.0" height="67.5" rx="0" fill="#d6e8fb" stroke="none" stroke-width="1.4" />
+<rect x="628.1" y="593.0" width="133.3" height="6.8" rx="0" fill="#dfe5ee" stroke="#1f2733" stroke-width="1.4" />
+<rect x="649.8" y="482.0" width="31.0" height="15.5" rx="1" fill="#fff" stroke="#1f2733" stroke-width="1.4" />
+<ellipse cx="665.3" cy="466.5" rx="14.0" ry="11.2" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="654.5" cy="472.7" rx="9.9" ry="7.9" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="676.1" cy="472.7" rx="9.9" ry="7.9" fill="#3f9142" opacity="0.9"/>
+<rect x="656.0" y="366.1" width="18.6" height="7.4" rx="1" fill="#f0b429" stroke="#1f2733" stroke-width="1.4" />
+<rect x="708.7" y="482.0" width="31.0" height="15.5" rx="1" fill="#fff" stroke="#1f2733" stroke-width="1.4" />
+<ellipse cx="724.2" cy="466.5" rx="14.0" ry="11.2" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="713.4" cy="472.7" rx="9.9" ry="7.9" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="735.0" cy="472.7" rx="9.9" ry="7.9" fill="#3f9142" opacity="0.9"/>
+<rect x="714.9" y="366.1" width="18.6" height="7.4" rx="1" fill="#f0b429" stroke="#1f2733" stroke-width="1.4" />
+<rect x="649.8" y="327.0" width="31.0" height="15.5" rx="1" fill="#fff" stroke="#1f2733" stroke-width="1.4" />
+<ellipse cx="665.3" cy="311.5" rx="14.0" ry="11.2" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="654.5" cy="317.7" rx="9.9" ry="7.9" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="676.1" cy="317.7" rx="9.9" ry="7.9" fill="#3f9142" opacity="0.9"/>
+<rect x="656.0" y="211.1" width="18.6" height="7.4" rx="1" fill="#f0b429" stroke="#1f2733" stroke-width="1.4" />
+<rect x="708.7" y="327.0" width="31.0" height="15.5" rx="1" fill="#fff" stroke="#1f2733" stroke-width="1.4" />
+<ellipse cx="724.2" cy="311.5" rx="14.0" ry="11.2" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="713.4" cy="317.7" rx="9.9" ry="7.9" fill="#3f9142" opacity="0.9"/>
+<ellipse cx="735.0" cy="317.7" rx="9.9" ry="7.9" fill="#3f9142" opacity="0.9"/>
+<rect x="714.9" y="211.1" width="18.6" height="7.4" rx="1" fill="#f0b429" stroke="#1f2733" stroke-width="1.4" />
+<rect x="643.6" y="162.7" width="68.2" height="40.3" rx="2" fill="#dfe5ee" stroke="#1f2733" stroke-width="1.4" />
+<path d="M625.0 757.9H764.5" stroke="#1f2733" stroke-width="1" marker-start="url(#dim)" marker-end="url(#dim)"/>
+<text x="694.8" y="773.9" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1f2733">45 cm</text>
+<path d="M600.2 513.0V358.0" stroke="#1f2733" stroke-width="1" marker-start="url(#dim)" marker-end="url(#dim)"/>
+<text transform="translate(593.2 435.5) rotate(-90)" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1f2733">50 cm per tier</text>
+<text x="830.0" y="150.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#1f2733">Parts</text>
+<circle cx="842" cy="178" r="10" fill="#1f2733"/>
+<text x="842.0" y="182.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<text x="862.0" y="182.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">Reservoir, 40 to 50 L, opaque, with lid</text>
+<circle cx="842" cy="208" r="10" fill="#1f2733"/>
+<text x="842.0" y="212.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<text x="862.0" y="212.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">Pump, 12 V</text>
+<circle cx="842" cy="238" r="10" fill="#1f2733"/>
+<text x="842.0" y="242.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<text x="862.0" y="242.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">Riser hose, 13 mm</text>
+<circle cx="842" cy="268" r="10" fill="#1f2733"/>
+<text x="842.0" y="272.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">4</text>
+<text x="862.0" y="272.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">Feed line and valve, one per channel</text>
+<circle cx="842" cy="298" r="10" fill="#1f2733"/>
+<text x="842.0" y="302.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">5</text>
+<text x="862.0" y="302.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">NFT channels, two per tier, sloping 2.5 cm</text>
+<circle cx="842" cy="328" r="10" fill="#1f2733"/>
+<text x="842.0" y="332.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">6</text>
+<text x="862.0" y="332.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">Return pipe, 32 to 40 mm</text>
+<circle cx="842" cy="358" r="10" fill="#1f2733"/>
+<text x="842.0" y="362.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">7</text>
+<text x="862.0" y="362.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">LED bars, 24 V, two per tier</text>
+<circle cx="842" cy="388" r="10" fill="#1f2733"/>
+<text x="842.0" y="392.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">8</text>
+<text x="862.0" y="392.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">Fans, 12 V</text>
+<circle cx="842" cy="418" r="10" fill="#1f2733"/>
+<text x="842.0" y="422.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">9</text>
+<text x="862.0" y="422.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">Electronics enclosure: ESP32, switches, converters</text>
+<circle cx="842" cy="448" r="10" fill="#1f2733"/>
+<text x="842.0" y="452.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">10</text>
+<text x="862.0" y="452.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">Power supply, 24 V</text>
+<circle cx="842" cy="478" r="10" fill="#1f2733"/>
+<text x="842.0" y="482.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">11</text>
+<text x="862.0" y="482.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">pH, EC and water temperature probes</text>
+<circle cx="842" cy="508" r="10" fill="#1f2733"/>
+<text x="842.0" y="512.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">12</text>
+<text x="862.0" y="512.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">Level sensor in the lid</text>
+<circle cx="842" cy="538" r="10" fill="#1f2733"/>
+<text x="842.0" y="542.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">13</text>
+<text x="862.0" y="542.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">Float switch: stops the pump if water is low</text>
+<circle cx="842" cy="568" r="10" fill="#1f2733"/>
+<text x="842.0" y="572.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">14</text>
+<text x="862.0" y="572.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">Air temperature and humidity sensor</text>
+<path d="M832 618H1160" stroke="#b9bfc8"/>
+<path d="M838 646H868" stroke="#2f7fd6" stroke-width="4" stroke-linecap="round" marker-end="url(#flow)"/>
+<text x="884.0" y="650.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">Water: pumped up on the left,</text>
+<text x="884.0" y="668.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">back down by gravity on the right</text>
+<text x="832.0" y="706.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#d9480f">A proposal. Not built or tested yet.</text>
+</svg>
