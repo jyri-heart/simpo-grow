@@ -1,0 +1,355 @@
+"""Build the 3D models of the robot family.
+
+    uv run --group cad python hardware/robots/model.py
+
+Writes one GLB and one STEP file per robot to `models/`, and `models/family.glb` with all
+five standing in a row beside a person.
+
+Dimensions come from dimensions.py, in metres; the models are in millimetres. Each robot
+faces +X and stands on the floor at z = 0. This is a rough concept in three dimensions:
+shapes are simplified, nothing is engineered, and no part here is ready to print.
+"""
+
+from pathlib import Path
+
+import cadquery as cq
+
+import dimensions as d
+
+OUT = Path(__file__).parent / "models"
+MM = 1000  # millimetres per metre
+
+# One colour per shared module, as in the family drawing.
+COLOURS = {
+    "frame": (0.62, 0.66, 0.71),  # aluminium profile and plates
+    "drive": (0.16, 0.20, 0.27),  # wheels, motors, bumpers
+    "power": (0.17, 0.54, 0.24),
+    "brain": (0.18, 0.50, 0.84),
+    "tool": (0.94, 0.71, 0.16),  # tool interface
+    "printed": (0.91, 0.35, 0.05),
+    "body": (0.95, 0.95, 0.93),  # trays, crates, covers
+    "crop": (0.25, 0.57, 0.26),
+    "fruit": (0.85, 0.20, 0.14),
+    "stop": (0.80, 0.10, 0.10),  # emergency stop
+    "rail": (0.85, 0.28, 0.06),
+    "person": (0.36, 0.39, 0.45),
+}
+
+PROFILE = 0.03  # side of the square aluminium profile
+BASE_TOP = d.GROUND_CLEARANCE + d.BASE_H
+DECK_T = 0.006
+DECK_TOP = BASE_TOP + DECK_T
+WHEEL_W = 0.045
+
+
+def box(x, y, z, w, depth, h):
+    """A box with its lowest corner at (x, y, z); sizes along X, Y and Z, in metres."""
+    return cq.Solid.makeBox(w * MM, depth * MM, h * MM, cq.Vector(x * MM, y * MM, z * MM))
+
+
+def cbox(x, y, z, w, depth, h):
+    """A box centred on (x, y) with its underside at z."""
+    return box(x - w / 2, y - depth / 2, z, w, depth, h)
+
+
+def rod(start, end, diameter):
+    """A solid cylinder between two points, in metres."""
+    a = cq.Vector(*(v * MM for v in start))
+    b = cq.Vector(*(v * MM for v in end))
+    return cq.Solid.makeCylinder(diameter * MM / 2, (b - a).Length, a, b - a)
+
+
+def ball(centre, diameter):
+    return cq.Solid.makeSphere(
+        diameter * MM / 2, cq.Vector(*(v * MM for v in centre)), angleDegrees1=-90
+    )
+
+
+class Parts(dict):
+    """Solids grouped by module colour."""
+
+    def add(self, colour, *solids):
+        self.setdefault(colour, []).extend(solids)
+        return self
+
+    def merge(self, other):
+        for colour, solids in other.items():
+            self.add(colour, *solids)
+        return self
+
+    def moved(self, dx, dy=0.0, dz=0.0):
+        offset = cq.Vector(dx * MM, dy * MM, dz * MM)
+        return Parts(
+            {colour: [s.translate(offset) for s in solids] for colour, solids in self.items()}
+        )
+
+    def assembly(self, name):
+        assembly = cq.Assembly(name=name)
+        for colour, solids in self.items():
+            shape = cq.Workplane("XY").add(cq.Compound.makeCompound(solids))
+            assembly.add(shape, name=f"{name}_{colour}", color=cq.Color(*COLOURS[colour]))
+        return assembly
+
+
+def wheel(x, y, diameter, width=WHEEL_W):
+    """A wheel with its axle along Y, standing on the floor."""
+    z = diameter / 2
+    tyre = rod((x, y - width / 2, z), (x, y + width / 2, z), diameter)
+    hub = rod((x, y - width / 2 - 0.004, z), (x, y + width / 2 + 0.004, z), diameter * 0.45)
+    return tyre, hub
+
+
+def drive_base():
+    """The shared drive base: profile frame, two hub-motor wheels, two casters and the modules.
+
+    It is left without side panels so the modules can be seen.
+    """
+    p = Parts()
+    half_l, half_w = d.BASE_L / 2, d.BASE_W / 2
+    low, high = d.GROUND_CLEARANCE, BASE_TOP - PROFILE
+    for z in (low, high):
+        for y in (-half_w, half_w - PROFILE):
+            p.add("frame", box(-half_l, y, z, d.BASE_L, PROFILE, PROFILE))
+        for x in (-half_l, half_l - PROFILE):
+            p.add("frame", box(x, -half_w, z, PROFILE, d.BASE_W, PROFILE))
+    for x in (-half_l, half_l - PROFILE):
+        for y in (-half_w, half_w - PROFILE):
+            p.add("frame", box(x, y, low, PROFILE, PROFILE, d.BASE_H))
+            p.add(
+                "printed",
+                box(x - 0.004, y - 0.004, low - 0.004, PROFILE + 0.008, PROFILE + 0.008, 0.02),
+            )
+            p.add(
+                "printed",
+                box(x - 0.004, y - 0.004, BASE_TOP - 0.016, PROFILE + 0.008, PROFILE + 0.008, 0.02),
+            )
+    p.add("frame", cbox(0, 0, low, d.BASE_L - 0.06, d.BASE_W - 0.06, 0.004))  # floor plate
+    p.add("frame", cbox(0, 0, BASE_TOP, d.BASE_L, d.BASE_W, DECK_T))  # deck plate
+
+    drive_x = -0.14
+    for side in (-1, 1):
+        y = side * (half_w + WHEEL_W / 2 + 0.008)
+        tyre, hub = wheel(drive_x, y, d.WHEEL_D)
+        p.add("drive", tyre)
+        p.add("frame", hub)
+        mount_y = side * (half_w - 0.02) - 0.02
+        p.add(
+            "printed", box(drive_x - 0.05, mount_y, low + PROFILE, 0.1, 0.04, 0.09)
+        )  # motor mount
+        caster_y = side * 0.14
+        tyre, hub = wheel(0.2, caster_y, d.CASTER_D, 0.025)
+        p.add("drive", tyre)
+        p.add("printed", cbox(0.2, caster_y, d.CASTER_D - 0.01, 0.05, 0.05, 0.05))  # caster fork
+    p.add("drive", box(half_l, -half_w + 0.02, low + 0.03, 0.015, d.BASE_W - 0.04, 0.06))  # bumper
+
+    p.add("power", cbox(-0.02, 0, low + 0.004, 0.22, 0.16, 0.11))
+    p.add("tool", box(-half_l - 0.004, -0.06, low + 0.06, 0.008, 0.03, 0.03))  # charging contacts
+    p.add("tool", box(-half_l - 0.004, 0.03, low + 0.06, 0.008, 0.03, 0.03))
+    p.add("brain", cbox(0.18, 0.08, low + 0.02, 0.09, 0.06, 0.03))  # computer
+    p.add("brain", cbox(0.18, -0.08, low + 0.02, 0.07, 0.05, 0.03))  # motor and safety controller
+    p.add("printed", cbox(0.18, 0, low + 0.004, 0.11, 0.24, 0.016))  # electronics plate
+    p.add("brain", rod((0.24, 0, DECK_TOP), (0.24, 0, DECK_TOP + 0.045), 0.075))  # lidar
+    p.add("brain", box(half_l - 0.01, -0.03, high - 0.03, 0.025, 0.06, 0.03))  # front camera
+    p.add("stop", rod((-0.24, 0.16, DECK_TOP), (-0.24, 0.16, DECK_TOP + 0.03), 0.04))
+    p.add("tool", cbox(-0.02, 0, DECK_TOP, 0.18, 0.18, 0.012))  # tool interface
+    return p
+
+
+def tray_with_crop(x, y, z, length=0.5, width=0.38):
+    p = Parts()
+    p.add("body", cbox(x, y, z, length, width, 0.06))
+    p.add("crop", cbox(x, y, z + 0.06, length - 0.04, width - 0.04, 0.08))
+    return p
+
+
+def arm(x, y, z, reach=1):
+    """A small printed arm standing on (x, y, z), reaching towards +X or -X."""
+    p = Parts()
+    shoulder = (x, y, z + 0.1)
+    elbow = (x - reach * 0.12, y, shoulder[2] + d.ARM_UPPER * 0.9)
+    wrist = (elbow[0] + reach * d.ARM_FORE * 0.95, y, elbow[2] + 0.02)
+    p.add("printed", rod((x, y, z), (x, y, z + 0.06), 0.13))  # turntable
+    p.add("printed", rod((x, y, z + 0.06), shoulder, 0.09))
+    p.add("printed", rod(shoulder, elbow, 0.06), rod(elbow, wrist, 0.05))
+    for joint, size in ((shoulder, 0.1), (elbow, 0.085), (wrist, 0.07)):
+        p.add("frame", ball(joint, size))
+    palm = (wrist[0] + reach * 0.05, y, wrist[2])
+    p.add("printed", rod(wrist, palm, 0.04))
+    for finger_y in (-0.03, 0.03):
+        p.add(
+            "drive",
+            rod(
+                (palm[0], y + finger_y, palm[2]),
+                (palm[0] + reach * 0.08, y + finger_y * 0.6, palm[2]),
+                0.015,
+            ),
+        )
+    p.add("brain", cbox(wrist[0], y, wrist[2] + 0.04, 0.05, 0.04, 0.03))  # wrist camera
+    return p
+
+
+def carrier():
+    p = drive_base()
+    top = DECK_TOP + 0.012
+    for y in (-0.2, 0.2 - 0.015):  # printed rails that locate a tray on the deck
+        p.add("printed", box(-0.27, y, top, 0.54, 0.015, 0.03))
+    return p.merge(tray_with_crop(0.0, 0, top + 0.002))
+
+
+def tender():
+    p = drive_base()
+    top = DECK_TOP + 0.012
+    p.add("printed", cbox(-0.02, 0, top, 0.16, 0.16, 0.02))  # tool-side plate
+    p.add("frame", cbox(-0.02, 0, top + 0.02, 0.06, 0.06, d.COLUMN_H))  # column
+    return p.merge(arm(-0.02, 0, top + 0.02 + d.COLUMN_H))
+
+
+def lifter():
+    p = drive_base()
+    top = DECK_TOP + 0.012
+    mast_x = 0.1
+    p.add("printed", cbox(mast_x, 0, top, 0.12, 0.3, 0.02))
+    for y in (-0.12, 0.12):
+        p.add("frame", cbox(mast_x, y, top + 0.02, 0.04, 0.04, d.MAST_H))
+    p.add("frame", cbox(mast_x, 0, top + 0.02 + d.MAST_H - 0.04, 0.04, 0.28, 0.04))
+    p.add("printed", cbox(mast_x, 0, top + 0.02 + d.MAST_H, 0.08, 0.1, 0.06))  # lift motor housing
+    fork_z = 1.35
+    p.add("drive", cbox(mast_x + 0.04, 0, fork_z - 0.05, 0.05, 0.34, 0.16))  # carriage
+    for y in (-0.15, 0.15):
+        p.add("printed", box(mast_x + 0.06, y - 0.015, fork_z, d.FORK_L, 0.03, 0.02))
+    return p.merge(tray_with_crop(mast_x + 0.06 + d.FORK_L / 2 + 0.05, 0, fork_z + 0.02))
+
+
+def rail_trolley():
+    """The glasshouse trolley on a short piece of pipe rail."""
+    p = Parts()
+    gauge, pipe_d, pipe_z = 0.55, 0.051, 0.12
+    half_l = d.TROLLEY_L / 2
+    rail_top = pipe_z + pipe_d / 2
+    for side in (-1, 1):
+        y = side * gauge / 2
+        p.add("rail", rod((-half_l - 0.3, y, pipe_z), (half_l + 0.3, y, pipe_z), pipe_d))
+        for x in (-0.4, 0.4):
+            z = rail_top + 0.07
+            p.add("drive", rod((x, y - 0.035, z), (x, y + 0.035, z), 0.14))
+            p.add("drive", rod((x, y - side * 0.045, z), (x, y - side * 0.035, z), 0.2))  # flange
+    for x in (-0.6, 0, 0.6):
+        p.add("frame", cbox(x, 0, 0, 0.04, gauge + 0.16, pipe_z - pipe_d / 2))  # pipe supports
+    chassis_z = rail_top + 0.07
+    p.add("frame", cbox(0, 0, chassis_z, d.TROLLEY_L, 0.62, 0.02))
+    for y in (-0.31, 0.31 - PROFILE):
+        p.add("frame", box(-half_l, y, chassis_z + 0.02, d.TROLLEY_L, PROFILE, PROFILE))
+    p.add("power", cbox(-0.3, 0, chassis_z + 0.02, 0.22, 0.16, 0.11))
+    p.add("brain", cbox(0.38, 0.1, chassis_z + 0.02, 0.09, 0.06, 0.03))
+    p.add("brain", cbox(0.38, -0.1, chassis_z + 0.02, 0.07, 0.05, 0.03))
+    p.add("stop", rod((0.5, 0.25, chassis_z + 0.02), (0.5, 0.25, chassis_z + 0.06), 0.04))
+
+    low = chassis_z + 0.05
+    deck = low + d.TROLLEY_LIFT * 0.6
+    mid = (low + deck) / 2
+    for y in (-0.24, 0.24):
+        for z0, z1 in ((low, mid), (mid, deck)):
+            p.add("printed", rod((-0.45, y, z0), (0.45, y, z1), 0.035))
+            p.add("printed", rod((0.45, y, z0), (-0.45, y, z1), 0.035))
+    p.add("frame", cbox(0, 0, deck, 1.0, 0.6, 0.03))
+    top = deck + 0.03
+    p.add("tool", cbox(0.25, 0, top, 0.18, 0.18, 0.012))
+    p.merge(arm(0.25, 0, top + 0.012))
+    p.add("body", cbox(-0.25, 0, top, 0.4, 0.3, 0.2))  # harvest crate
+    for i in range(4):
+        for j in range(3):
+            p.add("fruit", ball((-0.37 + i * 0.08, -0.08 + j * 0.08, top + 0.22), 0.07))
+    return p
+
+
+def delivery_rover():
+    p = Parts()
+    half_l, half_w = d.ROVER_L / 2, 0.24
+    for side in (-1, 1):
+        for x in (-0.25, 0, 0.25):
+            tyre, hub = wheel(x, side * (half_w + 0.035), d.ROVER_WHEEL_D, 0.06)
+            p.add("drive", tyre)
+            p.add("frame", hub)
+            p.add("printed", cbox(x, side * (half_w - 0.01), 0.07, 0.06, 0.03, 0.08))  # wheel arm
+    p.add("frame", cbox(0, 0, 0.12, d.ROVER_L, 2 * half_w - 0.04, 0.08))  # chassis tub
+    p.add("power", cbox(-0.1, 0, 0.2, 0.22, 0.16, 0.02))  # battery, seen from below the box
+    box_z = 0.2
+    body = (
+        cq.Workplane("XY")
+        .box(
+            (d.ROVER_L - 0.06) * MM,
+            (2 * half_w - 0.06) * MM,
+            (d.ROVER_H - 0.1) * MM,
+            centered=(True, True, False),
+        )
+        .edges("|Z")
+        .fillet(0.06 * MM)
+        .translate((0, 0, box_z * MM))
+    )
+    p.add("body", body.val())
+    lid_z = box_z + d.ROVER_H - 0.1
+    lid = (
+        cq.Workplane("XY")
+        .box(
+            (d.ROVER_L - 0.04) * MM,
+            (2 * half_w - 0.04) * MM,
+            0.035 * MM,
+            centered=(True, True, False),
+        )
+        .edges("|Z")
+        .fillet(0.06 * MM)
+        .translate((0, 0, lid_z * MM))
+    )
+    p.add("printed", lid.val())
+    p.add("brain", box(half_l - 0.035, -0.12, box_z + 0.14, 0.02, 0.24, 0.05))  # camera bar
+    p.add(
+        "brain", rod((half_l - 0.1, 0, lid_z + 0.035), (half_l - 0.1, 0, lid_z + 0.075), 0.07)
+    )  # lidar
+    p.add(
+        "drive", box(half_l - 0.03, -half_w + 0.04, 0.13, 0.015, 2 * half_w - 0.08, 0.05)
+    )  # bumper
+    p.add(
+        "stop",
+        rod((-half_l + 0.08, 0.12, lid_z + 0.035), (-half_l + 0.08, 0.12, lid_z + 0.06), 0.04),
+    )
+    p.add(
+        "frame",
+        rod((-half_l + 0.06, -0.15, lid_z + 0.035), (-half_l + 0.06, -0.15, lid_z + 0.5), 0.008),
+    )
+    p.add("printed", box(-half_l + 0.06, -0.152, lid_z + 0.41, 0.1, 0.004, 0.08))  # flag
+    return p
+
+
+def person(x, y=0.0):
+    return Parts().add("person", rod((x, y, 0), (x, y, 1.5), 0.36), ball((x, y, 1.66), 0.26))
+
+
+ROBOTS = {
+    "carrier": carrier,
+    "tender": tender,
+    "lifter": lifter,
+    "rail-trolley": rail_trolley,
+    "delivery-rover": delivery_rover,
+}
+FAMILY_SPACING = (0.0, 1.0, 2.05, 3.55, 5.0)  # where each robot stands in the line-up
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    family = Parts().add("frame", box(-0.7, -0.7, -0.02, 7.3, 1.4, 0.02))
+    for (name, build), x in zip(ROBOTS.items(), FAMILY_SPACING, strict=True):
+        parts = build()
+        assembly = parts.assembly(name.replace("-", "_"))
+        assembly.export(str(OUT / f"{name}.glb"), tolerance=0.3, angularTolerance=0.35)
+        assembly.export(str(OUT / f"{name}.step"))
+        size = assembly.toCompound().BoundingBox()
+        print(f"{name:<16}{size.xlen / MM:.2f} x {size.ylen / MM:.2f} x {size.zlen / MM:.2f} m")
+        family.merge(parts.moved(x))
+    family.merge(person(6.1))
+    family.assembly("family").export(str(OUT / "family.glb"), tolerance=0.3, angularTolerance=0.35)
+    for file in sorted(OUT.iterdir()):
+        print(f"{file.name}: {file.stat().st_size / 1e6:.1f} MB")
+
+
+if __name__ == "__main__":
+    main()

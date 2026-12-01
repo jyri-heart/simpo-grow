@@ -48,6 +48,7 @@ select = ["E", "F", "I", "UP", "B"]
 "firmware/grow_unit/*" = ["UP"]
 # SVG markup strings read better unbroken.
 "hardware/*/draw.py" = ["E501"]
+"hardware/robots/model.py" = ["E501"]  # long one-line part definitions read better unbroken
 
 [tool.ruff.lint.isort]
 known-first-party = ["logic", "hardware", "dimensions"]

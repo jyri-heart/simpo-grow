@@ -24,6 +24,12 @@ site themselves.
 
 ![Side views of the five robot types with a person for scale](../hardware/robots/images/family.svg)
 
+![3D models of the five robots standing in a row beside a person](../hardware/robots/images/model-family.png)
+
+The same family as 3D models. Colours mark the shared modules, as in the drawing: grey frame,
+dark wheels and bumpers, green battery, blue computer and sensors, yellow tool interface,
+and orange for printed structure.
+
 | Robot | Job | Built from |
 |---|---|---|
 | **Carrier** | Moves trays, crates, tools and printed parts between stations | Drive base with a flat load deck |
@@ -39,6 +45,20 @@ the motor controller and, on the trolley, the arm.
 At a full-size site the tall rack halls use an industrial stacker crane, as described in the
 [site concept](site-concept.md). The Lifter is its small, self-built counterpart for the
 prototype and for a first tray bay.
+
+<p>
+  <img src="../hardware/robots/images/model-carrier.png" alt="Carrier: a drive base carrying a tray" width="32%">
+  <img src="../hardware/robots/images/model-tender.png" alt="Tender: a drive base with a column and an arm" width="25%">
+  <img src="../hardware/robots/images/model-lifter.png" alt="Lifter: a drive base with a mast and forks holding a tray" width="21%">
+</p>
+<p>
+  <img src="../hardware/robots/images/model-rail-trolley.png" alt="Rail trolley on pipe rails with its scissor lift raised" width="34%">
+  <img src="../hardware/robots/images/model-delivery-rover.png" alt="Delivery rover with six wheels and an insulated box" width="34%">
+</p>
+
+Top row: Carrier, Tender and Lifter, all on the same drive base. It is drawn without side
+panels so the battery and electronics can be seen. Bottom row: the rail trolley on a piece
+of pipe rail, and the delivery rover.
 
 ## Shared modules
 
@@ -101,6 +121,28 @@ with a standard place to be gripped. Pipes that push-fit. Lamps that hang on hoo
 in. A printed marker on every part and every position so a robot can check its own work. The
 printed parts of the prototype shelf are a first, small step in this direction: saddles that
 stand on the deck, hangers that snap onto a wire.
+
+## 3D models
+
+The models are written as code in [`hardware/robots/model.py`](../hardware/robots/model.py)
+from the assumptions in `dimensions.py`. Each robot is in `hardware/robots/models/` as GLB and
+STEP, and `family.glb` has all five in a row. They show the layout and proportions only:
+shapes are simplified, joints do not move, and no part is ready to print.
+
+To look around them in a browser:
+
+```sh
+python3 -m http.server --directory hardware
+```
+
+Then open, for example, <http://localhost:8000/viewer.html?model=robots/models/family.glb> or
+<http://localhost:8000/viewer.html?model=robots/models/tender.glb>.
+
+To rebuild them after changing the assumptions:
+
+```sh
+uv run --group cad python hardware/robots/model.py
+```
 
 ## Steps from here
 
