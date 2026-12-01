@@ -64,7 +64,7 @@ of pipe rail, and the delivery rover.
 
 | Module | What it is | Printed | Bought |
 |---|---|---|---|
-| **Drive** | Two driven wheels and a caster under a 60 × 45 cm frame | Motor mounts, corner brackets, covers | Hub motors with built-in wheels (the kind used in hoverboards), motor controller, aluminium profile |
+| **Drive** | Two driven wheels and two casters under a 60 × 45 cm frame | Motor mounts, corner brackets, covers | Hub motors with built-in wheels (the kind used in hoverboards), motor controller, aluminium profile |
 | **Power** | A removable battery pack with contacts for a charging dock | Housing, dock guide | Lithium battery with its protection circuit, charger |
 | **Brain and senses** | The computer, a 2D lidar, cameras, bumper switches and an emergency stop | Mounts, sensor shrouds | Raspberry Pi, lidar, cameras, a microcontroller for motors and safety |
 | **Tool interface** | One mechanical mount and one plug for power and data, the same on every robot | The mount and the tool-side plate | Connector, locating pins |
@@ -147,7 +147,8 @@ uv run --group cad python hardware/robots/model.py
 ## Steps from here
 
 1. **Drive base.** One Carrier that maps a room, drives to a marked point and docks to a
-   charger.
+   charger. Started: a [detailed design](../hardware/robots/carrier/README.md) with a parts
+   list, printable parts and wiring, and drive software tested in simulation.
 2. **Arm.** Build one open-source printed arm and learn its limits before designing our own.
 3. **Tender at the prototype shelf.** Mount the arm on the base and have it take a net pot out
    of a channel.

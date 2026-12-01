@@ -61,7 +61,8 @@ flowchart LR
   refunds and restocks. Orders move through placed, preparing, out for delivery and delivered.
 - **Robots** (`robotics`). ROS 2 (Python). A family of five robot types built from shared
   modules: Carrier, Tender, Lifter, rail trolley and delivery rover. See
-  [the robot concept](robots.md). Nothing is built yet.
+  [the robot concept](robots.md). The Carrier base has a detailed design and drive software
+  tested in simulation; nothing is built yet.
 - **Operator dashboard.** A web page served by the API: live readings, actuator states and
   24-hour charts for every unit. Plain JavaScript with no build step.
 - **Resident app.** A phone-first web page served by the API at `/app/`: wallet balance,
