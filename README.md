@@ -87,7 +87,7 @@ look: [docs/site-concept.md](docs/site-concept.md).
 | `services/ledger/` | Virtual currency ledger and wallets (`simpo_ledger`) | First version |
 | `services/orders/` | Residents, menu and food orders (`simpo_orders`) | First version |
 | `firmware/` | Grow unit firmware (MicroPython, ESP32) | First version, untested on hardware |
-| `robotics/` | ROS 2 packages for the robots | Planned |
+| `robotics/` | ROS 2 packages for the robots; rough design in `docs/robots.md` | Concept |
 | `hardware/` | Prototype shelf: parts list, drawings, wiring and 3D model | Started |
 | `infra/` | MQTT broker for development; deployment is planned | Started |
 
