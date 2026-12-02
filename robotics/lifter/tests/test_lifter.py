@@ -29,8 +29,8 @@ def test_lift_refuses_to_move_before_it_is_homed():
 
 def test_homing_finds_the_bottom_and_sets_the_height():
     lift, motor = homed_lift(true_height=0.7)
-    assert motor.true_height == pytest.approx(LIFTER.fork_min, abs=0.002)
-    assert lift.height == pytest.approx(LIFTER.fork_min)
+    assert motor.true_height == pytest.approx(LIFTER.lift_min, abs=0.002)
+    assert lift.height == pytest.approx(LIFTER.lift_min)
 
 
 def test_lift_reaches_its_target_within_speed_and_acceleration_limits():
@@ -49,7 +49,7 @@ def test_lift_reaches_its_target_within_speed_and_acceleration_limits():
 
 def test_lift_refuses_heights_outside_its_travel_and_loads_over_the_rating():
     lift, _ = homed_lift()
-    assert "outside" in lift.go_to(LIFTER.fork_max + 0.1)
+    assert "outside" in lift.go_to(LIFTER.lift_max + 0.1)
     assert "outside" in lift.go_to(0.0)
     assert "rated" in lift.go_to(1.0, load_kg=LIFTER.rated_load + 1)
 
@@ -90,24 +90,24 @@ def test_lost_steps_are_noticed_at_the_bottom_switch():
 
 
 def test_centre_of_mass_rises_and_moves_forward_with_a_raised_load():
-    low, high = assess(0.3, 0.0), assess(LIFTER.fork_max, LIFTER.rated_load)
+    low, high = assess(0.3, 0.0), assess(LIFTER.lift_max, LIFTER.rated_load)
     assert high.cg_z > low.cg_z
     assert high.cg_x > low.cg_x
     assert high.mass == pytest.approx(low.mass + LIFTER.rated_load)
 
 
 def test_rated_load_at_full_height_keeps_the_centre_of_mass_inside_the_footprint():
-    s = assess(LIFTER.fork_max, LIFTER.rated_load)
+    s = assess(LIFTER.lift_max, LIFTER.rated_load)
     assert s.smallest_margin > 0.2
     assert s.tipping_angle_deg() > 20
-    assert may_lift(LIFTER.rated_load, LIFTER.fork_max) is None
+    assert may_lift(LIFTER.rated_load, LIFTER.lift_max) is None
 
 
 def test_a_narrow_footprint_is_refused():
     from dataclasses import replace
 
     no_legs = replace(LIFTER, caster_x=0.20, caster_half_track=0.14)
-    assert assess(LIFTER.fork_max, LIFTER.rated_load, no_legs).forward_margin < 0
+    assert assess(LIFTER.lift_max, LIFTER.rated_load, no_legs).forward_margin < 0
     assert may_lift(LIFTER.rated_load, 1.0, no_legs) == "the robot would be too easy to tip"
 
 

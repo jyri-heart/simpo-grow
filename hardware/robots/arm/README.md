@@ -70,7 +70,8 @@ have licence problems. Two ways forward, to be decided after the first arm has b
 
 1. **A short arm on a lift.** Put a 0.4 to 0.5 m arm on a vertical axis instead of giving it
    a long reach. The [Lifter's](../lifter/README.md) mast and carriage are exactly such an
-   axis, and a short arm carries more and bends less. This is the option to try first.
+   axis, and a short arm carries more and bends less. This is the option to try first, and
+   the [Tender's design](../tender/README.md) follows it.
 2. **Our own longer arm.** Take the drive of PAROL6, stepper motors with planetary gearboxes
    and belts, and the freely editable design files of Thor, and redesign shoulder and elbow
    for the longer links. Doubling the reach roughly doubles the load on the shoulder before

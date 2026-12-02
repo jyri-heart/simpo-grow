@@ -33,9 +33,9 @@ and orange for printed structure.
 | Robot | Job | Built from |
 |---|---|---|
 | **Carrier** | Moves trays, crates, tools and printed parts between stations | Drive base with a flat load deck |
-| **Tender** | Plants seedlings, inspects with a camera, harvests, and assembles parts | Drive base, a column and a printed arm |
+| **Tender** | Plants and collects seedlings and inspects with a camera; harvesting and assembly need a stronger arm | Drive base, a lift column and a small printed arm on its carriage |
 | **Lifter** | Puts trays into and takes them out of rack positions up to about 1.6 m | Drive base on two legs that reach under the load, a mast of aluminium profile and forks |
-| **Rail trolley** | Tends and harvests tall crops in the glasshouse | Its own long chassis on the pipe rails, a scissor lift and the Tender's arm |
+| **Rail trolley** | Tends and harvests tall crops in the glasshouse | Its own long chassis on the pipe rails, a scissor lift and an arm stronger than the Tender's |
 | **Delivery rover** | Carries meals from the dispatch dock to homes | Its own six-wheeled chassis and an insulated box |
 
 Carrier and Tender are one machine with two tools. The Lifter is the same base with legs and
@@ -78,8 +78,8 @@ neither can long stiff members, which are cut from aluminium profile. The bought
 parts are where most of the cost lies.
 
 **Starting points.** Open-source printed arms were [compared](../hardware/robots/arm/README.md)
-and the SO-101 chosen as the first one to build. None has the reach the Tender is drawn with,
-so a short arm on a lift is the option to try first. Hoverboard hub motors driven by
+and the SO-101 chosen as the first one to build. None has the reach the Tender was first drawn
+with, so the [Tender](../hardware/robots/tender/README.md) carries a short arm on a lift column. Hoverboard hub motors driven by
 an open motor controller are a common base for home-built mobile robots.
 
 ## Moving without people
@@ -155,7 +155,9 @@ uv run --group cad python hardware/robots/model.py
 2. **Arm.** Build one open-source printed arm and learn its limits before designing our own.
    Chosen: the SO-101, after a [comparison](../hardware/robots/arm/README.md). Not built.
 3. **Tender at the prototype shelf.** Mount the arm on the base and have it take a net pot out
-   of a channel.
+   of a channel. Started: a [detailed design](../hardware/robots/tender/README.md) with a lift
+   column, a pot rack, printable parts and pot-handling software tested in simulation. It
+   reaches only the row of channels nearest the aisle.
 4. **Lifter and a tray bay.** Move a tray between a rack position and the Carrier. Started: a
    [detailed design](../hardware/robots/lifter/README.md) with a parts list, printable parts,
    tipping estimates and lift software tested in simulation. The tray bay is not designed.

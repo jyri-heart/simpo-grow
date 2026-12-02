@@ -19,7 +19,8 @@ INSERTED_WITHIN = 0.03  # the forks are under the supports this close to full re
 class SimulatedLiftMotor:
     """A stepper that follows its step rate exactly, unless told to lose steps."""
 
-    true_height: float = 0.40  # where the forks really are; unknown to the controller
+    true_height: float = 0.40  # where the carriage really is; unknown to the controller
+    bottom: float = LIFTER.lift_min  # where the bottom switch closes
     sent: float = 0.0
     slip: float = 0.0  # fraction of steps lost, to test what happens when the count is wrong
     _rate: float = 0.0
@@ -31,12 +32,12 @@ class SimulatedLiftMotor:
         return self.sent
 
     def bottom_switch(self) -> bool:
-        return self.true_height <= LIFTER.fork_min
+        return self.true_height <= self.bottom
 
     def advance(self, dt: float) -> None:
         self.sent += self._rate * dt
         moved = self._rate * dt * (1 - self.slip) / STEPS_PER_METRE
-        self.true_height = max(LIFTER.fork_min, self.true_height + moved)
+        self.true_height = max(self.bottom, self.true_height + moved)
 
 
 @dataclass

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Protocol
 
-from simpo_lifter.geometry import LIFTER, LifterGeometry
+from simpo_lifter.geometry import LIFTER, LiftGeometry
 from simpo_lifter.stability import may_lift
 
 # 200 full steps, 8 microsteps, a 10:1 gearbox and a 20-tooth pulley for 5 mm pitch belt.
@@ -32,7 +32,7 @@ class LiftMotor(Protocol):
 
 
 class Lift:
-    def __init__(self, motor: LiftMotor, geometry: LifterGeometry = LIFTER) -> None:
+    def __init__(self, motor: LiftMotor, geometry: LiftGeometry = LIFTER) -> None:
         self.motor = motor
         self.geometry = geometry
         self.homed = False
@@ -46,7 +46,7 @@ class Lift:
     def height(self) -> float:
         """Estimated height of the forks' top surface above the floor. Trust it only if homed."""
         return (
-            self.geometry.fork_min + (self.motor.steps_sent() - self._zero_steps) / STEPS_PER_METRE
+            self.geometry.lift_min + (self.motor.steps_sent() - self._zero_steps) / STEPS_PER_METRE
         )
 
     @property
@@ -69,8 +69,8 @@ class Lift:
             return self.fault
         if not self.homed:
             return "lift is not homed"
-        if not g.fork_min <= height <= g.fork_max:
-            return f"height {height:.2f} m is outside {g.fork_min:.2f} to {g.fork_max:.2f} m"
+        if not g.lift_min <= height <= g.lift_max:
+            return f"height {height:.2f} m is outside {g.lift_min:.2f} to {g.lift_max:.2f} m"
         if height > self.height:
             refusal = may_lift(load_kg, height, g)
             if refusal:
@@ -92,7 +92,7 @@ class Lift:
         elif self._homing:
             self._home_step(bottom_switch)
         elif (
-            bottom_switch and self.homed and self.height > self.geometry.fork_min + SWITCH_TOLERANCE
+            bottom_switch and self.homed and self.height > self.geometry.lift_min + SWITCH_TOLERANCE
         ):
             self._stop("lift position lost")
         elif self._target is not None:

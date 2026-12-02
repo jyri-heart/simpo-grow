@@ -15,7 +15,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
-from simpo_lifter.geometry import LIFTER, LifterGeometry
+from simpo_lifter.geometry import LIFTER, LiftGeometry
 
 G = 9.81
 SPEED_MARGIN = 4.0  # allowed speed is the estimated tipping speed divided by this
@@ -51,33 +51,34 @@ class Stability:
         return math.sqrt(2 * G * rise)
 
 
-def assess(fork_height: float, load_kg: float, geometry: LifterGeometry = LIFTER) -> Stability:
+def assess(fork_height: float, load_kg: float, geometry: LiftGeometry = LIFTER) -> Stability:
     g = geometry
-    lumps = [(m.kg, m.x, m.z) for m in g.fixed]
-    lumps.append((g.carriage_kg, g.carriage_x, fork_height + g.carriage_centre_above_forks))
+    lumps = [(m.kg, m.x, m.y, m.z) for m in g.fixed]
+    lumps.append((g.carriage_kg, g.carriage_x, g.carriage_y, fork_height + g.carriage_above))
     if load_kg:
-        lumps.append((load_kg, g.fork_load_x, fork_height + g.load_centre_above_forks))
-    mass = sum(kg for kg, _, _ in lumps)
-    cg_x = sum(kg * x for kg, x, _ in lumps) / mass
-    cg_z = sum(kg * z for kg, _, z in lumps) / mass
+        lumps.append((load_kg, g.load_x, g.load_y, fork_height + g.load_above))
+    mass = sum(lump[0] for lump in lumps)
+    cg_x = sum(kg * x for kg, x, _, _ in lumps) / mass
+    cg_y = sum(kg * y for kg, _, y, _ in lumps) / mass
+    cg_z = sum(kg * z for kg, _, _, z in lumps) / mass
 
-    # The side edge runs from a drive wheel to the caster on the same side. The load is
-    # assumed centred between the forks, so both sides are alike.
+    # Each side edge runs from a drive wheel to the caster on the same side. The centre of
+    # mass is nearer to one of them if anything is carried off-centre.
     ax, ay = g.drive_x, g.drive_half_track
     bx, by = g.caster_x, g.caster_half_track
     edge = math.hypot(bx - ax, by - ay)
-    sideways = ((bx - ax) * ay - (by - ay) * (ax - cg_x)) / edge
+    sideways = ((bx - ax) * (ay - abs(cg_y)) - (by - ay) * (ax - cg_x)) / edge
     return Stability(
         mass=mass,
         cg_x=cg_x,
         cg_z=cg_z,
         forward_margin=g.caster_x - cg_x,
-        backward_margin=cg_x - g.drive_x,
+        backward_margin=cg_x - (g.drive_x if g.rear_stop_x is None else g.rear_stop_x),
         sideways_margin=sideways,
     )
 
 
-def may_lift(load_kg: float, to_height: float, geometry: LifterGeometry = LIFTER) -> str | None:
+def may_lift(load_kg: float, to_height: float, geometry: LiftGeometry = LIFTER) -> str | None:
     """Why this load must not be raised to this height, or None if it may."""
     if load_kg > geometry.rated_load:
         return f"load {load_kg:.1f} kg is over the rated {geometry.rated_load:.1f} kg"
@@ -87,7 +88,7 @@ def may_lift(load_kg: float, to_height: float, geometry: LifterGeometry = LIFTER
 
 
 def drive_speed_limit(
-    fork_height: float, load_kg: float, top_speed: float, geometry: LifterGeometry = LIFTER
+    fork_height: float, load_kg: float, top_speed: float, geometry: LiftGeometry = LIFTER
 ) -> float:
     """The fastest the base may drive with the forks at this height, in m/s."""
     if fork_height > geometry.travel_height:
@@ -100,7 +101,7 @@ def print_table() -> None:
     g = LIFTER
     print("forks  load   mass  centre of mass   margin to edge (m)    tips at  dead stop")
     print("  (m)  (kg)   (kg)    x      z       front  back   side    (deg)    (m/s)")
-    for height in (g.fork_min, g.travel_height, 0.5, 1.0, g.fork_max):
+    for height in (g.lift_min, g.travel_height, 0.5, 1.0, g.lift_max):
         for load in (0.0, g.rated_load):
             s = assess(height, load)
             print(

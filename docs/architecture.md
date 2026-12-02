@@ -66,7 +66,7 @@ flowchart LR
   lower when orders are refused, higher when food is wasted. An operator applies it.
 - **Robots** (`robotics`). ROS 2 (Python). A family of five robot types built from shared
   modules: Carrier, Tender, Lifter, rail trolley and delivery rover. See
-  [the robot concept](robots.md). The Carrier base and the Lifter have detailed designs and software
+  [the robot concept](robots.md). The Carrier base, the Lifter and the Tender have detailed designs and software
   tested in simulation; nothing is built yet.
 - **Operator dashboard.** A web page served by the API: live readings, actuator states and
   24-hour charts for every unit. Plain JavaScript with no build step.
