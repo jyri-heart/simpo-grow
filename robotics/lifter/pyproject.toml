@@ -1,0 +1,16 @@
+[project]
+name = "simpo-lifter"
+version = "0.1.0"
+description = "Lift logic, stability estimates and simulator for the Lifter robot"
+requires-python = ">=3.12"
+dependencies = ["simpo-carrier"]
+
+[project.scripts]
+simpo-lifter-sim = "simpo_lifter.__main__:main"
+
+[tool.uv.sources]
+simpo-carrier = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

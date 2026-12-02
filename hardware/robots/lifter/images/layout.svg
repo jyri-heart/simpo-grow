@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-labelledby="t d">
+<title id="t">Lifter layout</title><desc id="d">Side and top views of the Lifter with its main dimensions and the footprint it stands on.</desc>
+<rect width="1200" height="800" fill="#fbfaf7"/>
+<text x="40.0" y="44.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="24" font-weight="600" text-anchor="start" fill="#1f2733">Lifter layout</text>
+<text x="40.0" y="68.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#5b6474">A Carrier drive base on two legs that reach under the load, with a mast in front. Sizes in millimetres.</text>
+<text x="150.0" y="100.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="15" font-weight="600" text-anchor="start" fill="#1f2733">Side view</text>
+<path d="M90 700H571.0" stroke="#1f2733" stroke-width="1.5"/>
+<path d="M345.0 415.0L154.5 619.0" stroke="#aab2bd" stroke-width="9" stroke-linecap="round"/>
+<path d="M345.0 415.0L154.5 619.0" stroke="#1f2733" stroke-width="1" fill="none" opacity="0.4"/>
+<rect x="150.0" y="619.0" width="180.0" height="51.0" rx="2" fill="#aab2bd" stroke="#1f2733" stroke-width="1.2"/>
+<circle cx="198.0" cy="675.2" r="24.8" fill="#2a3342"/>
+<rect x="321.0" y="670.0" width="189.0" height="9.0" rx="2" fill="#aab2bd" stroke="#1f2733" stroke-width="1.2"/>
+<circle cx="501.0" cy="692.5" r="7.5" fill="#2a3342"/>
+<rect x="339.0" y="115.0" width="12.0" height="555.0" rx="2" fill="#aab2bd" stroke="#1f2733" stroke-width="1.2"/>
+<rect x="334.5" y="613.0" width="21.0" height="48.0" rx="2" fill="#2a3342" stroke="#1f2733" stroke-width="1.2"/>
+<rect x="331.5" y="332.5" width="37.5" height="64.5" rx="2" fill="#e8590c" stroke="#1f2733" stroke-width="1.2"/>
+<rect x="331.5" y="391.0" width="193.5" height="6.0" rx="2" fill="#aab2bd" stroke="#1f2733" stroke-width="1.2"/>
+<rect x="366.0" y="373.0" width="150.0" height="18.0" rx="2" fill="#ffffff" stroke="#1f2733" stroke-width="1.2"/>
+<ellipse cx="381.0" cy="361.0" rx="13" ry="11" fill="#3f9142"/>
+<ellipse cx="405.0" cy="361.0" rx="13" ry="11" fill="#3f9142"/>
+<ellipse cx="429.0" cy="361.0" rx="13" ry="11" fill="#3f9142"/>
+<ellipse cx="453.0" cy="361.0" rx="13" ry="11" fill="#3f9142"/>
+<ellipse cx="477.0" cy="361.0" rx="13" ry="11" fill="#3f9142"/>
+<ellipse cx="501.0" cy="361.0" rx="13" ry="11" fill="#3f9142"/>
+<rect x="331.5" y="676.0" width="193.5" height="6.0" rx="2" fill="none" stroke="#2f7fd6" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="531.5" y="683.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#2f7fd6">forks lowest: 80</text>
+<rect x="331.5" y="214.0" width="193.5" height="6.0" rx="2" fill="none" stroke="#2f7fd6" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="531.5" y="221.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#2f7fd6">forks highest: 1620</text>
+<path d="M110.0 700.0L110.0 115.0" stroke="#5b6474" stroke-width="1"/>
+<circle cx="110.0" cy="700.0" r="2.4" fill="#5b6474"/>
+<circle cx="110.0" cy="115.0" r="2.4" fill="#5b6474"/>
+<text x="102.0" y="411.5" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="end" fill="#5b6474">1950</text>
+<path d="M150.0 726.0L525.0 726.0" stroke="#5b6474" stroke-width="1"/>
+<circle cx="150.0" cy="726.0" r="2.4" fill="#5b6474"/>
+<circle cx="525.0" cy="726.0" r="2.4" fill="#5b6474"/>
+<text x="337.5" y="742.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#5b6474">1250 overall</text>
+<path d="M198.0 750.0L501.0 750.0" stroke="#5b6474" stroke-width="1"/>
+<circle cx="198.0" cy="750.0" r="2.4" fill="#5b6474"/>
+<circle cx="501.0" cy="750.0" r="2.4" fill="#5b6474"/>
+<text x="349.5" y="766.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#5b6474">1010 between drive wheels and leg casters</text>
+<text x="640.0" y="100.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="15" font-weight="600" text-anchor="start" fill="#1f2733">Top view</text>
+<rect x="700.0" y="222.5" width="180.0" height="135.0" rx="2" fill="#aab2bd" stroke="#1f2733" stroke-width="1.2"/>
+<rect x="723.2" y="359.9" width="49.5" height="13.5" rx="2" fill="#2a3342" stroke="#1f2733" stroke-width="1.2"/>
+<rect x="880.0" y="380.0" width="180.0" height="9.0" rx="2" fill="#aab2bd" stroke="#1f2733" stroke-width="1.2"/>
+<rect x="889.0" y="323.0" width="12.0" height="6.0" rx="2" fill="#2a3342" stroke="#1f2733" stroke-width="1.2"/>
+<rect x="881.5" y="333.5" width="193.5" height="6.0" rx="2" fill="#aab2bd" stroke="#1f2733" stroke-width="1.2"/>
+<rect x="881.5" y="331.1" width="37.5" height="2.4" rx="2" fill="#e8590c" stroke="#1f2733" stroke-width="1.2"/>
+<rect x="723.2" y="206.6" width="49.5" height="13.5" rx="2" fill="#2a3342" stroke="#1f2733" stroke-width="1.2"/>
+<rect x="880.0" y="191.0" width="180.0" height="9.0" rx="2" fill="#aab2bd" stroke="#1f2733" stroke-width="1.2"/>
+<rect x="889.0" y="251.0" width="12.0" height="6.0" rx="2" fill="#2a3342" stroke="#1f2733" stroke-width="1.2"/>
+<rect x="881.5" y="240.5" width="193.5" height="6.0" rx="2" fill="#aab2bd" stroke="#1f2733" stroke-width="1.2"/>
+<rect x="881.5" y="246.5" width="37.5" height="2.4" rx="2" fill="#e8590c" stroke="#1f2733" stroke-width="1.2"/>
+<rect x="871.0" y="191.0" width="9.0" height="198.0" rx="2" fill="#aab2bd" stroke="#1f2733" stroke-width="1.2"/>
+<rect x="916.0" y="233.0" width="150.0" height="114.0" rx="2" fill="none" stroke="#3f9142" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="991.0" y="294.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#3f9142">tray</text>
+<polygon points="748.0,213.3 1051.0,195.5 1051.0,384.5 748.0,366.6" fill="#2f7fd6" fill-opacity="0.08" stroke="#2f7fd6" stroke-width="1.6" stroke-dasharray="8 5"/>
+<path d="M880.0 413.0L1060.0 413.0" stroke="#5b6474" stroke-width="1"/>
+<circle cx="880.0" cy="413.0" r="2.4" fill="#5b6474"/>
+<circle cx="1060.0" cy="413.0" r="2.4" fill="#5b6474"/>
+<text x="970.0" y="429.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#5b6474">legs 600</text>
+<path d="M1090.0 200.0L1090.0 380.0" stroke="#5b6474" stroke-width="1"/>
+<circle cx="1090.0" cy="200.0" r="2.4" fill="#5b6474"/>
+<circle cx="1090.0" cy="380.0" r="2.4" fill="#5b6474"/>
+<text x="1098.0" y="294.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#5b6474">600 clear</text>
+<path d="M660.0 191.0L660.0 389.0" stroke="#5b6474" stroke-width="1"/>
+<circle cx="660.0" cy="191.0" r="2.4" fill="#5b6474"/>
+<circle cx="660.0" cy="389.0" r="2.4" fill="#5b6474"/>
+<text x="652.0" y="294.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="end" fill="#5b6474">660</text>
+<text x="640.0" y="520.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#2f7fd6">The dashed blue outline is the footprint.</text>
+<text x="640.0" y="541.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="400" text-anchor="start" fill="#1f2733">The load sits inside it at every fork height, so it cannot tip the robot forward</text>
+<text x="640.0" y="562.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="400" text-anchor="start" fill="#1f2733">while standing. The tipping estimates are in the README.</text>
+<text x="640.0" y="583.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="400" text-anchor="start" fill="#1f2733"></text>
+<text x="640.0" y="604.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#1f2733">What the place a tray is taken from must provide:</text>
+<text x="640.0" y="625.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="400" text-anchor="start" fill="#1f2733">an opening at least 700 mm wide at floor level, free floor under it for the legs,</text>
+<text x="640.0" y="646.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="400" text-anchor="start" fill="#1f2733">and the tray on two risers with 70 mm of room beneath it for the forks.</text>
+<text x="40.0" y="786.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#5b6474">A proposal. Not built or tested.</text>
+</svg>
