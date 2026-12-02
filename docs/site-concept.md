@@ -155,6 +155,10 @@ Left, a trolley at work: flanged wheels on the two pipes, a scissor lift raising
 and on it an arm, a camera mast and a crate for the harvest. Right, a trolley with its lift
 lowered, crossing the concrete to the next row.
 
+These site models show the first sketch of the trolley. Its
+[detailed design](../hardware/robots/rail-trolley/README.md) has a mast instead of a scissor
+lift and, for now, cameras instead of an arm: it photographs the crop and does not harvest.
+
 ### 3. Outside: delivery robots on the ground
 
 Delivery robots load at the dispatch dock and travel on paths and pavements. They never enter

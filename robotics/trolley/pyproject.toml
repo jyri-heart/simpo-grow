@@ -1,0 +1,16 @@
+[project]
+name = "simpo-trolley"
+version = "0.1.0"
+description = "Rail driving, row scanning and simulator for the glasshouse rail trolley"
+requires-python = ">=3.12"
+dependencies = ["simpo-lifter"]
+
+[project.scripts]
+simpo-trolley-sim = "simpo_trolley.__main__:main"
+
+[tool.uv.sources]
+simpo-lifter = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

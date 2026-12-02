@@ -1,143 +1,140 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" width="1200" height="690" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" role="img" aria-labelledby="t d">
 <title id="t">Robot family</title><desc id="d">Side views of five robot types built from shared modules, with a person for scale.</desc>
-<rect width="1200" height="690" fill="#fbfaf7"/>
+<rect width="1200" height="780" fill="#fbfaf7"/>
 <text x="40.0" y="44.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="24" font-weight="600" text-anchor="start" fill="#1f2733">Robot family: five robots from shared modules</text>
-<text x="40.0" y="68.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#5b6474">Carrier and Tender are the same drive base with a different tool on top; the Lifter adds legs and a mast to it. A rough concept, not a design.</text>
-<path d="M30 470H1170" stroke="#1f2733" stroke-width="1.6"/>
+<text x="40.0" y="68.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#5b6474">Carrier and Tender share one drive base; the Lifter adds legs and a mast, and the rail trolley borrows that mast. A rough concept, not a design.</text>
+<path d="M30 560H1170" stroke="#1f2733" stroke-width="1.6"/>
 <g transform="translate(1130 0)">
-<circle cx="0" cy="219.5" r="19.5" fill="#b9bfc8"/>
-<path d="M0.0 245.0L0.0 350.0" fill="none" stroke="#b9bfc8" stroke-width="30.0" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M-6.0 350.0L-18.0 470.0" fill="none" stroke="#b9bfc8" stroke-width="16.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M6.0 350.0L18.0 470.0" fill="none" stroke="#b9bfc8" stroke-width="16.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="0" cy="309.5" r="19.5" fill="#b9bfc8"/>
+<path d="M0.0 335.0L0.0 440.0" fill="none" stroke="#b9bfc8" stroke-width="30.0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-6.0 440.0L-18.0 560.0" fill="none" stroke="#b9bfc8" stroke-width="16.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M6.0 440.0L18.0 560.0" fill="none" stroke="#b9bfc8" stroke-width="16.5" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
-<text x="1130.0" y="188.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#5b6474">1.8 m</text>
+<text x="1130.0" y="278.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#5b6474">1.8 m</text>
 <g transform="translate(60 0)">
-<circle cx="21.0" cy="457.6" r="12.4" fill="#1f2733"/>
-<circle cx="21.0" cy="457.6" r="4.3" fill="#b9bfc8"/>
-<circle cx="79.5" cy="464.4" r="5.6" fill="#5b6474"/>
-<circle cx="79.5" cy="464.4" r="2.0" fill="#b9bfc8"/>
-<rect x="0.0" y="429.5" width="90.0" height="25.5" rx="6" fill="#2a3346" stroke="#1f2733" stroke-width="1.3"/>
-<rect x="33.0" y="434.0" width="30.0" height="16.5" rx="3" fill="#2b8a3e" stroke="#1f2733" stroke-width="1.3"/>
-<rect x="67.5" y="435.5" width="16.5" height="13.5" rx="3" fill="#2f7fd6" stroke="#1f2733" stroke-width="1.3"/>
-<rect x="82.5" y="426.5" width="10.5" height="9.0" rx="2" fill="#2f7fd6" stroke="#1f2733" stroke-width="1.3"/>
-<rect x="27.0" y="425.8" width="36.0" height="3.8" rx="2" fill="#f0b429" stroke="#1f2733" stroke-width="1.3"/>
-<rect x="4.5" y="421.2" width="81.0" height="4.5" rx="2" fill="#e8590c" stroke="#1f2733" stroke-width="1.3"/>
-<rect x="12.0" y="409.2" width="66.0" height="12.0" rx="2" fill="#ffffff" stroke="#1f2733" stroke-width="1.3"/>
-<ellipse cx="19.5" cy="404.0" rx="7" ry="6" fill="#3f9142"/>
-<ellipse cx="32.3" cy="404.0" rx="7" ry="6" fill="#3f9142"/>
-<ellipse cx="45.0" cy="404.0" rx="7" ry="6" fill="#3f9142"/>
-<ellipse cx="57.8" cy="404.0" rx="7" ry="6" fill="#3f9142"/>
-<ellipse cx="70.5" cy="404.0" rx="7" ry="6" fill="#3f9142"/>
+<circle cx="21.0" cy="547.6" r="12.4" fill="#1f2733"/>
+<circle cx="21.0" cy="547.6" r="4.3" fill="#b9bfc8"/>
+<circle cx="79.5" cy="554.4" r="5.6" fill="#5b6474"/>
+<circle cx="79.5" cy="554.4" r="2.0" fill="#b9bfc8"/>
+<rect x="0.0" y="519.5" width="90.0" height="25.5" rx="6" fill="#2a3346" stroke="#1f2733" stroke-width="1.3"/>
+<rect x="33.0" y="524.0" width="30.0" height="16.5" rx="3" fill="#2b8a3e" stroke="#1f2733" stroke-width="1.3"/>
+<rect x="67.5" y="525.5" width="16.5" height="13.5" rx="3" fill="#2f7fd6" stroke="#1f2733" stroke-width="1.3"/>
+<rect x="82.5" y="516.5" width="10.5" height="9.0" rx="2" fill="#2f7fd6" stroke="#1f2733" stroke-width="1.3"/>
+<rect x="27.0" y="515.8" width="36.0" height="3.8" rx="2" fill="#f0b429" stroke="#1f2733" stroke-width="1.3"/>
+<rect x="4.5" y="511.2" width="81.0" height="4.5" rx="2" fill="#e8590c" stroke="#1f2733" stroke-width="1.3"/>
+<rect x="12.0" y="499.2" width="66.0" height="12.0" rx="2" fill="#ffffff" stroke="#1f2733" stroke-width="1.3"/>
+<ellipse cx="19.5" cy="494.0" rx="7" ry="6" fill="#3f9142"/>
+<ellipse cx="32.3" cy="494.0" rx="7" ry="6" fill="#3f9142"/>
+<ellipse cx="45.0" cy="494.0" rx="7" ry="6" fill="#3f9142"/>
+<ellipse cx="57.8" cy="494.0" rx="7" ry="6" fill="#3f9142"/>
+<ellipse cx="70.5" cy="494.0" rx="7" ry="6" fill="#3f9142"/>
 </g>
-<text x="105.0" y="500.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#1f2733">Carrier</text>
-<text x="105.0" y="520.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474">moves trays and crates</text>
+<text x="105.0" y="590.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#1f2733">Carrier</text>
+<text x="105.0" y="610.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474">moves trays and crates</text>
 <g transform="translate(260 0)">
-<circle cx="21.0" cy="457.6" r="12.4" fill="#1f2733"/>
-<circle cx="21.0" cy="457.6" r="4.3" fill="#b9bfc8"/>
-<circle cx="79.5" cy="464.4" r="5.6" fill="#5b6474"/>
-<circle cx="79.5" cy="464.4" r="2.0" fill="#b9bfc8"/>
-<rect x="0.0" y="429.5" width="90.0" height="25.5" rx="6" fill="#2a3346" stroke="#1f2733" stroke-width="1.3"/>
-<rect x="33.0" y="434.0" width="30.0" height="16.5" rx="3" fill="#2b8a3e" stroke="#1f2733" stroke-width="1.3"/>
-<rect x="67.5" y="435.5" width="16.5" height="13.5" rx="3" fill="#2f7fd6" stroke="#1f2733" stroke-width="1.3"/>
-<rect x="82.5" y="426.5" width="10.5" height="9.0" rx="2" fill="#2f7fd6" stroke="#1f2733" stroke-width="1.3"/>
-<rect x="27.0" y="425.8" width="36.0" height="3.8" rx="2" fill="#f0b429" stroke="#1f2733" stroke-width="1.3"/>
-<rect x="39.8" y="238.2" width="4.5" height="187.5" rx="1" fill="#b9bfc8" stroke="#1f2733" stroke-width="1.3"/>
-<rect x="30.0" y="403.2" width="9.0" height="22.5" rx="2" fill="#2a3346" stroke="#1f2733" stroke-width="1.3"/>
-<rect x="36.8" y="351.5" width="10.5" height="19.5" rx="2" fill="#e8590c" stroke="#1f2733" stroke-width="1.3"/>
-<rect x="19.5" y="353.0" width="63.0" height="3.0" rx="1" fill="#b9bfc8" stroke="#1f2733" stroke-width="1.3"/>
-<rect x="16.5" y="346.2" width="9.0" height="11.2" rx="2" fill="#e8590c" stroke="#1f2733" stroke-width="1.3"/>
-<ellipse cx="21.0" cy="339.5" rx="7" ry="6" fill="#3f9142"/>
-<rect x="73.5" y="346.2" width="9.0" height="11.2" rx="2" fill="#e8590c" stroke="#1f2733" stroke-width="1.3"/>
-<ellipse cx="78.0" cy="339.5" rx="7" ry="6" fill="#3f9142"/>
-<rect x="42.0" y="345.5" width="9.0" height="7.5" rx="2" fill="#e8590c" stroke="#1f2733" stroke-width="1.3"/>
-<path d="M46.5 335.0L49.5 317.6L64.5 331.1" fill="none" stroke="#e8590c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="46.5" cy="335.0" r="3.3" fill="#e3e7ec" stroke="#1f2733" stroke-width="1.3"/>
-<circle cx="49.5" cy="317.6" r="3.3" fill="#e3e7ec" stroke="#1f2733" stroke-width="1.3"/>
-<circle cx="64.5" cy="331.1" r="3.3" fill="#e3e7ec" stroke="#1f2733" stroke-width="1.3"/>
-<path d="M64.5 331.1L75.0 334.1" fill="none" stroke="#1f2733" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="21.0" cy="547.6" r="12.4" fill="#1f2733"/>
+<circle cx="21.0" cy="547.6" r="4.3" fill="#b9bfc8"/>
+<circle cx="79.5" cy="554.4" r="5.6" fill="#5b6474"/>
+<circle cx="79.5" cy="554.4" r="2.0" fill="#b9bfc8"/>
+<rect x="0.0" y="519.5" width="90.0" height="25.5" rx="6" fill="#2a3346" stroke="#1f2733" stroke-width="1.3"/>
+<rect x="33.0" y="524.0" width="30.0" height="16.5" rx="3" fill="#2b8a3e" stroke="#1f2733" stroke-width="1.3"/>
+<rect x="67.5" y="525.5" width="16.5" height="13.5" rx="3" fill="#2f7fd6" stroke="#1f2733" stroke-width="1.3"/>
+<rect x="82.5" y="516.5" width="10.5" height="9.0" rx="2" fill="#2f7fd6" stroke="#1f2733" stroke-width="1.3"/>
+<rect x="27.0" y="515.8" width="36.0" height="3.8" rx="2" fill="#f0b429" stroke="#1f2733" stroke-width="1.3"/>
+<rect x="39.8" y="328.2" width="4.5" height="187.5" rx="1" fill="#b9bfc8" stroke="#1f2733" stroke-width="1.3"/>
+<rect x="30.0" y="493.2" width="9.0" height="22.5" rx="2" fill="#2a3346" stroke="#1f2733" stroke-width="1.3"/>
+<rect x="36.8" y="441.5" width="10.5" height="19.5" rx="2" fill="#e8590c" stroke="#1f2733" stroke-width="1.3"/>
+<rect x="19.5" y="443.0" width="63.0" height="3.0" rx="1" fill="#b9bfc8" stroke="#1f2733" stroke-width="1.3"/>
+<rect x="16.5" y="436.2" width="9.0" height="11.2" rx="2" fill="#e8590c" stroke="#1f2733" stroke-width="1.3"/>
+<ellipse cx="21.0" cy="429.5" rx="7" ry="6" fill="#3f9142"/>
+<rect x="73.5" y="436.2" width="9.0" height="11.2" rx="2" fill="#e8590c" stroke="#1f2733" stroke-width="1.3"/>
+<ellipse cx="78.0" cy="429.5" rx="7" ry="6" fill="#3f9142"/>
+<rect x="42.0" y="435.5" width="9.0" height="7.5" rx="2" fill="#e8590c" stroke="#1f2733" stroke-width="1.3"/>
+<path d="M46.5 425.0L49.5 407.6L64.5 421.1" fill="none" stroke="#e8590c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="46.5" cy="425.0" r="3.3" fill="#e3e7ec" stroke="#1f2733" stroke-width="1.3"/>
+<circle cx="49.5" cy="407.6" r="3.3" fill="#e3e7ec" stroke="#1f2733" stroke-width="1.3"/>
+<circle cx="64.5" cy="421.1" r="3.3" fill="#e3e7ec" stroke="#1f2733" stroke-width="1.3"/>
+<path d="M64.5 421.1L75.0 424.1" fill="none" stroke="#1f2733" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
-<text x="305.0" y="500.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#1f2733">Tender</text>
-<text x="305.0" y="520.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474">plants, harvests, assembles</text>
+<text x="305.0" y="590.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#1f2733">Tender</text>
+<text x="305.0" y="610.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474">plants, harvests, assembles</text>
 <g transform="translate(450 0)">
-<circle cx="21.0" cy="457.6" r="12.4" fill="#1f2733"/>
-<circle cx="21.0" cy="457.6" r="4.3" fill="#b9bfc8"/>
-<rect x="0.0" y="429.5" width="90.0" height="25.5" rx="6" fill="#2a3346" stroke="#1f2733" stroke-width="1.3"/>
-<rect x="33.0" y="434.0" width="30.0" height="16.5" rx="3" fill="#2b8a3e" stroke="#1f2733" stroke-width="1.3"/>
-<rect x="67.5" y="435.5" width="16.5" height="13.5" rx="3" fill="#2f7fd6" stroke="#1f2733" stroke-width="1.3"/>
-<rect x="82.5" y="426.5" width="10.5" height="9.0" rx="2" fill="#2f7fd6" stroke="#1f2733" stroke-width="1.3"/>
-<rect x="27.0" y="425.8" width="36.0" height="3.8" rx="2" fill="#f0b429" stroke="#1f2733" stroke-width="1.3"/>
-<path d="M97.5 327.5L2.2 429.5" fill="none" stroke="#b9bfc8" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="85.5" y="455.0" width="94.5" height="4.5" rx="1" fill="#b9bfc8" stroke="#1f2733" stroke-width="1.3"/>
-<circle cx="175.5" cy="466.2" r="3.8" fill="#5b6474"/>
-<circle cx="175.5" cy="466.2" r="1.3" fill="#b9bfc8"/>
-<rect x="94.5" y="177.5" width="6.0" height="277.5" rx="1" fill="#b9bfc8" stroke="#1f2733" stroke-width="1.3"/>
-<rect x="92.2" y="426.5" width="10.5" height="24.0" rx="2" fill="#2a3346" stroke="#1f2733" stroke-width="1.3"/>
-<rect x="90.8" y="286.2" width="18.8" height="32.2" rx="2" fill="#e8590c" stroke="#1f2733" stroke-width="1.3"/>
-<rect x="90.8" y="315.5" width="96.8" height="3.0" rx="1" fill="#b9bfc8" stroke="#1f2733" stroke-width="1.3"/>
-<rect x="108.0" y="306.5" width="75.0" height="9.0" rx="2" fill="#ffffff" stroke="#1f2733" stroke-width="1.3"/>
-<ellipse cx="114.8" cy="301.2" rx="7" ry="6" fill="#3f9142"/>
-<ellipse cx="127.0" cy="301.2" rx="7" ry="6" fill="#3f9142"/>
-<ellipse cx="139.3" cy="301.2" rx="7" ry="6" fill="#3f9142"/>
-<ellipse cx="151.7" cy="301.2" rx="7" ry="6" fill="#3f9142"/>
-<ellipse cx="163.9" cy="301.2" rx="7" ry="6" fill="#3f9142"/>
-<ellipse cx="176.2" cy="301.2" rx="7" ry="6" fill="#3f9142"/>
+<circle cx="21.0" cy="547.6" r="12.4" fill="#1f2733"/>
+<circle cx="21.0" cy="547.6" r="4.3" fill="#b9bfc8"/>
+<rect x="0.0" y="519.5" width="90.0" height="25.5" rx="6" fill="#2a3346" stroke="#1f2733" stroke-width="1.3"/>
+<rect x="33.0" y="524.0" width="30.0" height="16.5" rx="3" fill="#2b8a3e" stroke="#1f2733" stroke-width="1.3"/>
+<rect x="67.5" y="525.5" width="16.5" height="13.5" rx="3" fill="#2f7fd6" stroke="#1f2733" stroke-width="1.3"/>
+<rect x="82.5" y="516.5" width="10.5" height="9.0" rx="2" fill="#2f7fd6" stroke="#1f2733" stroke-width="1.3"/>
+<rect x="27.0" y="515.8" width="36.0" height="3.8" rx="2" fill="#f0b429" stroke="#1f2733" stroke-width="1.3"/>
+<path d="M97.5 417.5L2.2 519.5" fill="none" stroke="#b9bfc8" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="85.5" y="545.0" width="94.5" height="4.5" rx="1" fill="#b9bfc8" stroke="#1f2733" stroke-width="1.3"/>
+<circle cx="175.5" cy="556.2" r="3.8" fill="#5b6474"/>
+<circle cx="175.5" cy="556.2" r="1.3" fill="#b9bfc8"/>
+<rect x="94.5" y="267.5" width="6.0" height="277.5" rx="1" fill="#b9bfc8" stroke="#1f2733" stroke-width="1.3"/>
+<rect x="92.2" y="516.5" width="10.5" height="24.0" rx="2" fill="#2a3346" stroke="#1f2733" stroke-width="1.3"/>
+<rect x="90.8" y="376.2" width="18.8" height="32.2" rx="2" fill="#e8590c" stroke="#1f2733" stroke-width="1.3"/>
+<rect x="90.8" y="405.5" width="96.8" height="3.0" rx="1" fill="#b9bfc8" stroke="#1f2733" stroke-width="1.3"/>
+<rect x="108.0" y="396.5" width="75.0" height="9.0" rx="2" fill="#ffffff" stroke="#1f2733" stroke-width="1.3"/>
+<ellipse cx="114.8" cy="391.2" rx="7" ry="6" fill="#3f9142"/>
+<ellipse cx="127.0" cy="391.2" rx="7" ry="6" fill="#3f9142"/>
+<ellipse cx="139.3" cy="391.2" rx="7" ry="6" fill="#3f9142"/>
+<ellipse cx="151.7" cy="391.2" rx="7" ry="6" fill="#3f9142"/>
+<ellipse cx="163.9" cy="391.2" rx="7" ry="6" fill="#3f9142"/>
+<ellipse cx="176.2" cy="391.2" rx="7" ry="6" fill="#3f9142"/>
 </g>
-<text x="540.0" y="500.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#1f2733">Lifter</text>
-<text x="540.0" y="520.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474">reaches trays up to 1.6 m</text>
+<text x="540.0" y="590.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#1f2733">Lifter</text>
+<text x="540.0" y="610.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474">reaches trays up to 1.6 m</text>
 <g transform="translate(690 0)">
-<path d="M-15.0 452.8L180.0 452.8" fill="none" stroke="#d9480f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="30.0" cy="438.5" r="10.5" fill="#1f2733"/>
-<circle cx="135.0" cy="438.5" r="10.5" fill="#1f2733"/>
-<rect x="0.0" y="410.0" width="165.0" height="30.0" rx="6" fill="#2a3346" stroke="#1f2733" stroke-width="1.3"/>
-<rect x="57.0" y="416.0" width="30.0" height="19.5" rx="3" fill="#2b8a3e" stroke="#1f2733" stroke-width="1.3"/>
-<rect x="99.0" y="419.0" width="16.5" height="15.0" rx="3" fill="#2f7fd6" stroke="#1f2733" stroke-width="1.3"/>
-<path d="M15.0 410.0L150.0 331.6" fill="none" stroke="#e8590c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M150.0 410.0L15.0 331.6" fill="none" stroke="#e8590c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M15.0 331.6L150.0 253.3" fill="none" stroke="#e8590c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M150.0 331.6L15.0 253.3" fill="none" stroke="#e8590c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="7.5" y="247.3" width="150.0" height="6.0" rx="2" fill="#e8590c" stroke="#1f2733" stroke-width="1.3"/>
-<rect x="67.5" y="243.5" width="36.0" height="3.8" rx="2" fill="#f0b429" stroke="#1f2733" stroke-width="1.3"/>
-<rect x="79.5" y="207.5" width="12.0" height="36.0" rx="2" fill="#e8590c" stroke="#1f2733" stroke-width="1.3"/>
-<path d="M85.5 208.2L100.5 158.8L145.5 173.8" fill="none" stroke="#e8590c" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="85.5" cy="208.2" r="4.5" fill="#e3e7ec" stroke="#1f2733" stroke-width="1.3"/>
-<circle cx="100.5" cy="158.8" r="4.5" fill="#e3e7ec" stroke="#1f2733" stroke-width="1.3"/>
-<circle cx="145.5" cy="173.8" r="4.5" fill="#e3e7ec" stroke="#1f2733" stroke-width="1.3"/>
-<rect x="15.0" y="223.3" width="45.0" height="24.0" rx="2" fill="#ffffff" stroke="#1f2733" stroke-width="1.3"/>
+<rect x="-18.0" y="538.2" width="201.0" height="7.6" rx="3" fill="#d9480f" stroke="#d9480f" stroke-width="1.3"/>
+<rect x="0.0" y="502.6" width="165.0" height="25.5" rx="3" fill="#b9bfc8" stroke="#1f2733" stroke-width="1.3"/>
+<rect x="24.0" y="508.6" width="39.0" height="16.5" rx="3" fill="#2b8a3e" stroke="#1f2733" stroke-width="1.3"/>
+<rect x="135.0" y="513.0" width="15.0" height="10.5" rx="3" fill="#2f7fd6" stroke="#1f2733" stroke-width="1.3"/>
+<circle cx="22.5" cy="530.7" r="12.4" fill="#1f2733"/>
+<circle cx="22.5" cy="530.7" r="7.5" fill="#e8590c"/>
+<circle cx="142.5" cy="532.2" r="6.0" fill="#e8590c"/>
+<path d="M4.5 502.6L82.5 342.0" fill="none" stroke="#b9bfc8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M160.5 502.6L82.5 342.0" fill="none" stroke="#b9bfc8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="79.5" y="127.6" width="6.0" height="375.0" rx="1" fill="#b9bfc8" stroke="#1f2733" stroke-width="1.3"/>
+<rect x="73.5" y="475.6" width="10.5" height="24.0" rx="2" fill="#2a3346" stroke="#1f2733" stroke-width="1.3"/>
+<rect x="77.2" y="278.3" width="18.8" height="32.2" rx="2" fill="#e8590c" stroke="#1f2733" stroke-width="1.3"/>
+<rect x="95.2" y="280.6" width="27.0" height="1.8" rx="1" fill="#f0b429" stroke="#1f2733" stroke-width="1.3"/>
+<rect x="107.3" y="258.1" width="3.0" height="22.5" rx="1" fill="#b9bfc8" stroke="#1f2733" stroke-width="1.3"/>
+<rect x="105.0" y="250.6" width="7.5" height="7.5" rx="2" fill="#2f7fd6" stroke="#1f2733" stroke-width="1.3"/>
 </g>
-<text x="772.5" y="500.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#1f2733">Rail trolley</text>
-<text x="772.5" y="520.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474">works tall crops from the pipe rails</text>
+<text x="772.5" y="590.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#1f2733">Rail trolley</text>
+<text x="772.5" y="610.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474">photographs tall crops from the pipe rails</text>
 <g transform="translate(950 0)">
-<circle cx="15.0" cy="455.0" r="15.0" fill="#1f2733"/>
-<circle cx="15.0" cy="455.0" r="5.2" fill="#b9bfc8"/>
-<circle cx="52.5" cy="455.0" r="15.0" fill="#1f2733"/>
-<circle cx="52.5" cy="455.0" r="5.2" fill="#b9bfc8"/>
-<circle cx="90.0" cy="455.0" r="15.0" fill="#1f2733"/>
-<circle cx="90.0" cy="455.0" r="5.2" fill="#b9bfc8"/>
-<rect x="0.0" y="437.0" width="105.0" height="15.0" rx="6" fill="#2a3346" stroke="#1f2733" stroke-width="1.3"/>
-<rect x="6.0" y="384.5" width="93.0" height="52.5" rx="10" fill="#ffffff" stroke="#1f2733" stroke-width="1.3"/>
-<rect x="6.0" y="384.5" width="93.0" height="9.0" rx="6" fill="#e8590c" stroke="#1f2733" stroke-width="1.3"/>
-<rect x="33.0" y="438.5" width="30.0" height="9.0" rx="2" fill="#2b8a3e" stroke="#1f2733" stroke-width="1.3"/>
-<rect x="84.0" y="414.5" width="15.0" height="10.5" rx="2" fill="#2f7fd6" stroke="#1f2733" stroke-width="1.3"/>
-<path d="M15.0 384.5L15.0 332.0" fill="none" stroke="#1f2733" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="15.0" y="335.0" width="15.0" height="10.5" rx="1" fill="#e8590c" stroke="#1f2733" stroke-width="1.3"/>
+<circle cx="15.0" cy="545.0" r="15.0" fill="#1f2733"/>
+<circle cx="15.0" cy="545.0" r="5.2" fill="#b9bfc8"/>
+<circle cx="52.5" cy="545.0" r="15.0" fill="#1f2733"/>
+<circle cx="52.5" cy="545.0" r="5.2" fill="#b9bfc8"/>
+<circle cx="90.0" cy="545.0" r="15.0" fill="#1f2733"/>
+<circle cx="90.0" cy="545.0" r="5.2" fill="#b9bfc8"/>
+<rect x="0.0" y="527.0" width="105.0" height="15.0" rx="6" fill="#2a3346" stroke="#1f2733" stroke-width="1.3"/>
+<rect x="6.0" y="474.5" width="93.0" height="52.5" rx="10" fill="#ffffff" stroke="#1f2733" stroke-width="1.3"/>
+<rect x="6.0" y="474.5" width="93.0" height="9.0" rx="6" fill="#e8590c" stroke="#1f2733" stroke-width="1.3"/>
+<rect x="33.0" y="528.5" width="30.0" height="9.0" rx="2" fill="#2b8a3e" stroke="#1f2733" stroke-width="1.3"/>
+<rect x="84.0" y="504.5" width="15.0" height="10.5" rx="2" fill="#2f7fd6" stroke="#1f2733" stroke-width="1.3"/>
+<path d="M15.0 474.5L15.0 422.0" fill="none" stroke="#1f2733" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="15.0" y="425.0" width="15.0" height="10.5" rx="1" fill="#e8590c" stroke="#1f2733" stroke-width="1.3"/>
 </g>
-<text x="1002.5" y="500.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#1f2733">Delivery rover</text>
-<text x="1002.5" y="520.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474">takes meals to homes, outdoors</text>
-<path d="M40 550H1160" stroke="#b9bfc8"/>
-<rect x="40" y="574" width="16" height="16" rx="3" fill="#2a3346"/>
-<text x="64.0" y="587.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#1f2733">Drive module</text>
-<text x="64.0" y="605.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="start" fill="#5b6474">wheels, motors, motor controller</text>
-<rect x="266" y="574" width="16" height="16" rx="3" fill="#2b8a3e"/>
-<text x="290.0" y="587.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#1f2733">Power module</text>
-<text x="290.0" y="605.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="start" fill="#5b6474">battery, charging contacts</text>
-<rect x="492" y="574" width="16" height="16" rx="3" fill="#2f7fd6"/>
-<text x="516.0" y="587.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#1f2733">Brain and senses</text>
-<text x="516.0" y="605.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="start" fill="#5b6474">computer, lidar, cameras</text>
-<rect x="718" y="574" width="16" height="16" rx="3" fill="#f0b429"/>
-<text x="742.0" y="587.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#1f2733">Tool interface</text>
-<text x="742.0" y="605.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="start" fill="#5b6474">one mount and plug for every tool</text>
-<rect x="944" y="574" width="16" height="16" rx="3" fill="#e8590c"/>
-<text x="968.0" y="587.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#1f2733">Printed structure</text>
-<text x="968.0" y="605.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="start" fill="#5b6474">the parts specific to each robot</text>
-<text x="40.0" y="650.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#5b6474">Printed: brackets, housings, arm links, wheel hubs, gripper fingers.   Bought: motors, batteries, electronics, sensors, bearings, aluminium profiles.</text>
+<text x="1002.5" y="590.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#1f2733">Delivery rover</text>
+<text x="1002.5" y="610.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474">takes meals to homes, outdoors</text>
+<path d="M40 640H1160" stroke="#b9bfc8"/>
+<rect x="40" y="664" width="16" height="16" rx="3" fill="#2a3346"/>
+<text x="64.0" y="677.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#1f2733">Drive module</text>
+<text x="64.0" y="695.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="start" fill="#5b6474">wheels, motors, motor controller</text>
+<rect x="266" y="664" width="16" height="16" rx="3" fill="#2b8a3e"/>
+<text x="290.0" y="677.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#1f2733">Power module</text>
+<text x="290.0" y="695.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="start" fill="#5b6474">battery, charging contacts</text>
+<rect x="492" y="664" width="16" height="16" rx="3" fill="#2f7fd6"/>
+<text x="516.0" y="677.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#1f2733">Brain and senses</text>
+<text x="516.0" y="695.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="start" fill="#5b6474">computer, lidar, cameras</text>
+<rect x="718" y="664" width="16" height="16" rx="3" fill="#f0b429"/>
+<text x="742.0" y="677.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#1f2733">Tool interface</text>
+<text x="742.0" y="695.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="start" fill="#5b6474">one mount and plug for every tool</text>
+<rect x="944" y="664" width="16" height="16" rx="3" fill="#e8590c"/>
+<text x="968.0" y="677.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#1f2733">Printed structure</text>
+<text x="968.0" y="695.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="start" fill="#5b6474">the parts specific to each robot</text>
+<text x="40.0" y="740.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#5b6474">Printed: brackets, housings, arm links, wheel hubs, gripper fingers.   Bought: motors, batteries, electronics, sensors, bearings, aluminium profiles.</text>
 </svg>

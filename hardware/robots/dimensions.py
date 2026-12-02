@@ -32,9 +32,14 @@ LEG_INNER_W = 0.60  # clear width between the legs: a Carrier or a tray fits bet
 LEG_CASTER_D = 0.05
 LIFTER_TRAY_L, LIFTER_TRAY_W = 0.50, 0.38
 
-# ---- rail trolley, as in the glasshouse model
-TROLLEY_L = 1.10
-TROLLEY_LIFT = 1.9
+# ---- rail trolley: a long chassis on the glasshouse pipe rail, with the Lifter's mast
+TROLLEY_L, TROLLEY_W = 1.10, 0.36
+TROLLEY_MAST_H = 2.5
+TROLLEY_TOOL_MIN, TROLLEY_TOOL_MAX = 0.50, 2.30  # tool plate above the floor, off the rail
+PIPE_D, PIPE_GAUGE, PIPE_H = 0.051, 0.55, 0.12  # as in site-concept/dimensions.py
+RAIL_DRUM_D, RAIL_ROLLER_D = 0.10, 0.08  # drums beside the drive tyres, rollers at the front
+RAIL_RISE = PIPE_H + PIPE_D / 2 + RAIL_DRUM_D / 2 - WHEEL_D / 2  # lift when it drives on
+TROLLEY_AXLE_X, TROLLEY_ROLLER_X = -0.40, 0.40
 
 # ---- delivery rover
 ROVER_L, ROVER_H = 0.70, 0.45

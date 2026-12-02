@@ -386,45 +386,128 @@ def lifter(fork_height=1.03):
     return p.merge(tray_with_crop(tray_x, 0, h, d.LIFTER_TRAY_L, d.LIFTER_TRAY_W))
 
 
-def rail_trolley():
-    """The glasshouse trolley on a short piece of pipe rail."""
-    p = Parts()
-    gauge, pipe_d, pipe_z = 0.55, 0.051, 0.12
-    half_l = d.TROLLEY_L / 2
-    rail_top = pipe_z + pipe_d / 2
-    for side in (-1, 1):
-        y = side * gauge / 2
-        p.add("rail", rod((-half_l - 0.3, y, pipe_z), (half_l + 0.3, y, pipe_z), pipe_d))
-        for x in (-0.4, 0.4):
-            z = rail_top + 0.07
-            p.add("drive", rod((x, y - 0.035, z), (x, y + 0.035, z), 0.14))
-            p.add("drive", rod((x, y - side * 0.045, z), (x, y - side * 0.035, z), 0.2))  # flange
-    for x in (-0.6, 0, 0.6):
-        p.add("frame", cbox(x, 0, 0, 0.04, gauge + 0.16, pipe_z - pipe_d / 2))  # pipe supports
-    chassis_z = rail_top + 0.07
-    p.add("frame", cbox(0, 0, chassis_z, d.TROLLEY_L, 0.62, 0.02))
-    for y in (-0.31, 0.31 - PROFILE):
-        p.add("frame", box(-half_l, y, chassis_z + 0.02, d.TROLLEY_L, PROFILE, PROFILE))
-    p.add("power", cbox(-0.3, 0, chassis_z + 0.02, 0.22, 0.16, 0.11))
-    p.add("brain", cbox(0.38, 0.1, chassis_z + 0.02, 0.09, 0.06, 0.03))
-    p.add("brain", cbox(0.38, -0.1, chassis_z + 0.02, 0.07, 0.05, 0.03))
-    p.add("stop", rod((0.5, 0.25, chassis_z + 0.02), (0.5, 0.25, chassis_z + 0.06), 0.04))
+def rail_trolley(tool_height=1.6):
+    """The rail trolley standing on a piece of pipe rail, with its tool plate at the given
+    height above the floor as measured off the rail.
 
-    low = chassis_z + 0.05
-    deck = low + d.TROLLEY_LIFT * 0.6
-    mid = (low + deck) / 2
-    for y in (-0.24, 0.24):
-        for z0, z1 in ((low, mid), (mid, deck)):
-            p.add("printed", rod((-0.45, y, z0), (0.45, y, z1), 0.035))
-            p.add("printed", rod((0.45, y, z0), (-0.45, y, z1), 0.035))
-    p.add("frame", cbox(0, 0, deck, 1.0, 0.6, 0.03))
-    top = deck + 0.03
-    p.add("tool", cbox(0.25, 0, top, 0.18, 0.18, 0.012))
-    p.merge(arm(0.25, 0, top + 0.012))
-    p.add("body", cbox(-0.25, 0, top, 0.4, 0.3, 0.2))  # harvest crate
-    for i in range(4):
-        for j in range(3):
-            p.add("fruit", ball((-0.37 + i * 0.08, -0.08 + j * 0.08, top + 0.22), 0.07))
+    See hardware/robots/rail-trolley/README.md for the design this follows.
+    """
+    p = Parts()  # built standing on the floor, then lifted onto the rail
+    half_l, half_w = d.TROLLEY_L / 2, d.TROLLEY_W / 2
+    low, high = d.GROUND_CLEARANCE, BASE_TOP - PROFILE
+    for z in (low, high):
+        for y in (-half_w, half_w - PROFILE):
+            p.add("frame", box(-half_l, y, z, d.TROLLEY_L, PROFILE, PROFILE))
+        for x in (-half_l, -PROFILE / 2, half_l - PROFILE):
+            p.add("frame", box(x, -half_w, z, PROFILE, d.TROLLEY_W, PROFILE))
+    for x in (-half_l, half_l - PROFILE):
+        for y in (-half_w, half_w - PROFILE):
+            p.add("frame", box(x, y, low, PROFILE, PROFILE, d.BASE_H))
+    p.add("frame", cbox(0, 0, low, d.TROLLEY_L - 0.06, d.TROLLEY_W - 0.06, 0.004))
+    p.add("frame", cbox(0, 0, BASE_TOP, d.TROLLEY_L, d.TROLLEY_W, DECK_T))
+
+    # Rear axle: each hub motor's tyre drives on the floor; the drum bolted to its outer face
+    # drives on the pipe, with a flange between the two to keep the trolley on the rail.
+    half_gauge = d.PIPE_GAUGE / 2
+    for side in (-1, 1):
+        x, axle_z = d.TROLLEY_AXLE_X, d.WHEEL_D / 2
+        tyre, hub = wheel(x, side * 0.215, d.WHEEL_D)
+        p.add("drive", tyre)
+        p.add("frame", hub)
+        p.add("printed", rod((x, side * 0.24, axle_z), (x, side * 0.2475, axle_z), 0.13))
+        p.add("printed", rod((x, side * 0.2475, axle_z), (x, side * 0.2975, axle_z), d.RAIL_DRUM_D))
+        p.add("printed", cbox(x, side * (half_w - PROFILE / 2), low - 0.04, 0.07, 0.034, 0.04))
+        # Front: a free roller on the pipe line, and a caster for the floor.
+        x, roller_z = d.TROLLEY_ROLLER_X, d.WHEEL_D / 2 - d.RAIL_DRUM_D / 2 + d.RAIL_ROLLER_D / 2
+        p.add("printed", rod((x, side * 0.24, roller_z), (x, side * 0.2475, roller_z), 0.11))
+        p.add(
+            "printed",
+            rod((x, side * 0.2475, roller_z), (x, side * 0.295, roller_z), d.RAIL_ROLLER_D),
+        )
+        p.add("printed", cbox(x, side * 0.215, low - 0.075, 0.06, 0.04, 0.075))  # roller bracket
+        tyre, hub = wheel(0.28, side * 0.12, d.CASTER_D, 0.025)
+        p.add("drive", tyre)
+        p.add(
+            "printed",
+            cbox(0.28, side * 0.12, d.CASTER_D - 0.012, 0.06, 0.05, low - d.CASTER_D + 0.012),
+        )
+    p.add(
+        "frame", box(d.TROLLEY_ROLLER_X - PROFILE / 2, -0.25, low - PROFILE, PROFILE, 0.5, PROFILE)
+    )
+    p.add(
+        "frame", box(0.28 - PROFILE / 2, -half_w, low, PROFILE, d.TROLLEY_W, PROFILE)
+    )  # caster rail
+
+    p.add("power", cbox(-0.27, 0, low + 0.004, 0.26, 0.16, 0.11))
+    p.add("brain", cbox(0.42, 0.08, low + 0.02, 0.09, 0.06, 0.03))
+    p.add("brain", cbox(0.42, -0.08, low + 0.02, 0.07, 0.05, 0.03))
+    p.add("brain", rod((0.47, 0, DECK_TOP), (0.47, 0, DECK_TOP + 0.045), 0.075))  # lidar
+    p.add("stop", rod((-0.47, 0.14, DECK_TOP), (-0.47, 0.14, DECK_TOP + 0.03), 0.04))
+    for end in (-1, 1):  # end-of-rail switches: levers that reach ahead of the chassis
+        p.add("printed", cbox(end * (half_l - 0.02), -0.12, low + 0.05, 0.04, 0.03, 0.03))
+        p.add(
+            "stop",
+            rod(
+                (end * half_l, -0.12, low + 0.065),
+                (end * (half_l + 0.1), -0.12, low + 0.065),
+                0.008,
+            ),
+        )
+
+    # Mast: the Lifter's, taller, standing on the middle of the deck with four braces.
+    mast_y, mast_top = 0.12, DECK_TOP + d.TROLLEY_MAST_H
+    for side in (-1, 1):
+        y = side * mast_y
+        p.add("frame", cbox(0, y, DECK_TOP, 0.04, 0.02, d.TROLLEY_MAST_H))
+        for end in (-1, 1):
+            p.add(
+                "frame",
+                rod((0, y, 1.35), (end * (half_l - 0.03), side * (half_w - 0.015), DECK_TOP), 0.03),
+            )
+    for z in (DECK_TOP, mast_top - 0.02):
+        p.add("frame", cbox(0, 0, z, 0.04, 2 * mast_y - 0.02, 0.02))
+    pulley_z, idler_z = DECK_TOP + 0.07, mast_top - 0.06
+    p.add("printed", cbox(-0.02, 0.06, DECK_TOP + 0.02, 0.09, 0.1, 0.006))
+    p.add("drive", cbox(-0.02, 0.065, DECK_TOP + 0.03, 0.07, 0.07, 0.08))  # gearbox
+    p.add("drive", cbox(-0.02, 0.065, DECK_TOP + 0.11, 0.057, 0.057, 0.076))  # stepper motor
+    p.add("frame", rod((0, -0.012, pulley_z), (0, 0.03, pulley_z), 0.032))
+    p.add("frame", rod((0, -0.012, idler_z), (0, 0.012, idler_z), 0.032))
+    p.add("printed", cbox(0, 0, idler_z - 0.02, 0.04, 0.036, 0.04))
+    for x in (-0.016, 0.016):
+        p.add("drive", cbox(x, 0, pulley_z, 0.002, 0.015, idler_z - pulley_z))
+    p.add("brain", cbox(-0.3, -0.1, DECK_TOP, 0.12, 0.08, 0.035))  # stepper driver, lift controller
+
+    # Carriage, as on the Lifter, carrying a tool plate instead of forks.
+    h = tool_height
+    for side in (-1, 1):
+        plate_y = 0.137 if side > 0 else -0.145
+        p.add("printed", box(-0.035, plate_y, h - 0.2, 0.125, 0.008, 0.215))
+        for x in (-0.03, 0.03):
+            for z in (h - 0.15, h - 0.02):
+                y = side * mast_y
+                p.add("drive", rod((x, y - 0.0055, z), (x, y + 0.0055, z), 0.024))
+    for z in (h - 0.18, h - 0.045):
+        p.add("frame", box(0.065, -0.137, z, 0.02, 0.274, 0.02))
+    p.add("printed", cbox(0.045, 0, h - 0.05, 0.05, 0.036, 0.03))  # belt clamp
+    for y in (-0.07, 0.07):
+        p.add("printed", box(0.085, y - 0.004, h - 0.18, 0.16, 0.008, 0.174))  # shelf bracket
+    plate_x = 0.175
+    p.add("tool", cbox(plate_x, 0, h - 0.006, 0.18, 0.18, 0.006))
+
+    # The scouting head: a camera facing each row, each with a light.
+    p.add("printed", cbox(plate_x, 0, h, 0.18, 0.18, 0.006))
+    p.add("frame", cbox(plate_x, 0, h + 0.006, 0.02, 0.02, 0.14))
+    p.add("printed", cbox(plate_x, 0, h + 0.146, 0.05, 0.21, 0.012))
+    for side in (-1, 1):
+        p.add("brain", cbox(plate_x, side * 0.09, h + 0.158, 0.035, 0.03, 0.035))
+        p.add("tool", cbox(plate_x, side * 0.093, h + 0.2, 0.12, 0.012, 0.02))  # light bar
+
+    p = p.moved(0, 0, d.RAIL_RISE)
+    for side in (-1, 1):
+        y = side * half_gauge
+        p.add("rail", rod((-half_l - 0.4, y, d.PIPE_H), (half_l + 0.4, y, d.PIPE_H), d.PIPE_D))
+    for x in (-0.75, 0, 0.75):
+        p.add("frame", cbox(x, 0, 0, 0.04, d.PIPE_GAUGE + 0.16, d.PIPE_H - d.PIPE_D / 2))
     return p
 
 
@@ -497,7 +580,7 @@ ROBOTS = {
     "rail-trolley": rail_trolley,
     "delivery-rover": delivery_rover,
 }
-FAMILY_SPACING = (0.0, 1.0, 2.05, 4.05, 5.5)  # where each robot stands in the line-up
+FAMILY_SPACING = (0.0, 1.0, 2.05, 4.1, 5.6)  # where each robot stands in the line-up
 
 
 def main():
