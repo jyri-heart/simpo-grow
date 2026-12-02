@@ -16,6 +16,7 @@ members = [
     "simpo-dev",
     "simpo-grow",
     "simpo-ledger",
+    "simpo-lifter",
     "simpo-orders",
     "simpo-sim",
 ]
@@ -2185,6 +2186,7 @@ dependencies = [
     { name = "simpo-core" },
     { name = "simpo-dev" },
     { name = "simpo-ledger" },
+    { name = "simpo-lifter" },
     { name = "simpo-orders" },
     { name = "simpo-sim" },
 ]
@@ -2207,6 +2209,7 @@ requires-dist = [
     { name = "simpo-core", editable = "core" },
     { name = "simpo-dev", editable = "dev" },
     { name = "simpo-ledger", editable = "services/ledger" },
+    { name = "simpo-lifter", editable = "robotics/lifter" },
     { name = "simpo-orders", editable = "services/orders" },
     { name = "simpo-sim", editable = "sim" },
 ]
@@ -2223,6 +2226,17 @@ dev = [
 name = "simpo-ledger"
 version = "0.1.0"
 source = { editable = "services/ledger" }
+
+[[package]]
+name = "simpo-lifter"
+version = "0.1.0"
+source = { editable = "robotics/lifter" }
+dependencies = [
+    { name = "simpo-carrier" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "simpo-carrier", editable = "robotics/carrier" }]
 
 [[package]]
 name = "simpo-orders"

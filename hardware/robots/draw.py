@@ -79,10 +79,11 @@ class Canvas:
         (OUT / name).write_text("\n".join([*self.parts, "</svg>"]) + "\n")
 
 
-def base(c):
+def base(c, caster=True):
     """The shared drive base: two driven wheels, a caster, battery, computer and tool interface."""
     c.wheel(0.14, d.WHEEL_D)
-    c.wheel(d.BASE_L - 0.07, d.CASTER_D, GREY)
+    if caster:
+        c.wheel(d.BASE_L - 0.07, d.CASTER_D, GREY)
     c.box(0, d.GROUND_CLEARANCE, d.BASE_L, d.BASE_H, DRIVE, 6)
     c.box(0.22, d.GROUND_CLEARANCE + 0.03, 0.2, 0.11, POWER)
     c.box(0.45, d.GROUND_CLEARANCE + 0.04, 0.11, 0.09, BRAIN)
@@ -117,17 +118,21 @@ def tender(c):
 
 
 def lifter(c):
-    base(c)
-    top = d.DECK_H + 0.025
-    c.box(0.05, top, 0.07, d.MAST_H, PRINTED, 2)
-    fork_z = 1.35
-    c.box(0.12, fork_z - 0.03, 0.08, 0.14, DRIVE, 2)
-    c.box(0.12, fork_z, d.FORK_L, 0.025, PRINTED, 1)
-    c.box(0.2, fork_z + 0.025, 0.52, 0.06, "#ffffff", 2)  # a tray on the forks
+    base(c, caster=False)
+    low = d.GROUND_CLEARANCE
+    c.line([(d.BASE_L + 0.05, 0.95), (0.015, d.DECK_H)], MUTED, 5)  # brace
+    c.box(d.BASE_L - 0.03, low - 0.03, d.LEG_L + 0.03, 0.03, MUTED, 1)  # leg under the load
+    c.wheel(d.BASE_L + d.LEG_L - 0.03, d.LEG_CASTER_D, GREY)
+    c.box(d.BASE_L + 0.03, low, 0.04, d.MAST_H, MUTED, 1)  # mast
+    c.box(d.BASE_L + 0.015, low + 0.03, 0.07, 0.16, DRIVE, 2)  # lift motor, kept low
+    fork_z = 1.03
+    c.box(d.BASE_L + 0.005, fork_z - 0.02, 0.125, 0.215, PRINTED, 2)  # carriage
+    c.box(d.BASE_L + 0.005, fork_z - 0.02, d.FORK_L, 0.02, MUTED, 1)
+    c.box(d.BASE_L + 0.12, fork_z, d.LIFTER_TRAY_L, 0.06, "#ffffff", 2)  # a tray on the forks
     for i in range(6):
-        cx = (0.245 + i * 0.085) * S
+        cx = (d.BASE_L + 0.165 + i * 0.082) * S
         c.add(
-            f'<ellipse cx="{cx:.1f}" cy="{FLOOR - (fork_z + 0.115) * S:.1f}" rx="7" ry="6" fill="#3f9142"/>'
+            f'<ellipse cx="{cx:.1f}" cy="{FLOOR - (fork_z + 0.095) * S:.1f}" rx="7" ry="6" fill="#3f9142"/>'
         )
 
 
@@ -187,7 +192,7 @@ def person(c):
 ROBOTS = [
     ("Carrier", "moves trays and crates", carrier, 60, d.BASE_L),
     ("Tender", "plants, harvests, assembles", tender, 260, d.BASE_L),
-    ("Lifter", "reaches trays up to 2 m", lifter, 450, d.BASE_L + 0.2),
+    ("Lifter", "reaches trays up to 1.6 m", lifter, 450, d.BASE_L + d.LEG_L),
     ("Rail trolley", "works tall crops from the pipe rails", trolley, 690, d.TROLLEY_L),
     ("Delivery rover", "takes meals to homes, outdoors", rover, 950, d.ROVER_L),
 ]
@@ -204,7 +209,7 @@ def family():
     c.text(
         40,
         68,
-        "Carrier, Tender and Lifter are the same drive base with a different tool on top. A rough concept, not a design.",
+        "Carrier and Tender are the same drive base with a different tool on top; the Lifter adds legs and a mast to it. A rough concept, not a design.",
         14,
         fill=GREY,
     )

@@ -34,11 +34,13 @@ and orange for printed structure.
 |---|---|---|
 | **Carrier** | Moves trays, crates, tools and printed parts between stations | Drive base with a flat load deck |
 | **Tender** | Plants seedlings, inspects with a camera, harvests, and assembles parts | Drive base, a column and a printed arm |
-| **Lifter** | Puts trays into and takes them out of rack positions up to about 2 m | Drive base, a mast of aluminium profile and forks |
+| **Lifter** | Puts trays into and takes them out of rack positions up to about 1.6 m | Drive base on two legs that reach under the load, a mast of aluminium profile and forks |
 | **Rail trolley** | Tends and harvests tall crops in the glasshouse | Its own long chassis on the pipe rails, a scissor lift and the Tender's arm |
 | **Delivery rover** | Carries meals from the dispatch dock to homes | Its own six-wheeled chassis and an insulated box |
 
-Carrier, Tender and Lifter are one machine with three tools. The rail trolley and the rover
+Carrier and Tender are one machine with two tools. The Lifter is the same base with legs and
+a mast bolted to its frame: working out its [detailed design](../hardware/robots/lifter/README.md)
+showed that a mast standing on the tool interface would tip over. The rail trolley and the rover
 need their own chassis because of where they drive, but they reuse the battery, the computer,
 the motor controller and, on the trolley, the arm.
 
@@ -49,14 +51,14 @@ prototype and for a first tray bay.
 <p>
   <img src="../hardware/robots/images/model-carrier.png" alt="Carrier: a drive base carrying a tray" width="32%">
   <img src="../hardware/robots/images/model-tender.png" alt="Tender: a drive base with a column and an arm" width="25%">
-  <img src="../hardware/robots/images/model-lifter.png" alt="Lifter: a drive base with a mast and forks holding a tray" width="21%">
+  <img src="../hardware/robots/images/model-lifter.png" alt="Lifter: a drive base on two legs with a mast and forks holding a tray" width="21%">
 </p>
 <p>
   <img src="../hardware/robots/images/model-rail-trolley.png" alt="Rail trolley on pipe rails with its scissor lift raised" width="34%">
   <img src="../hardware/robots/images/model-delivery-rover.png" alt="Delivery rover with six wheels and an insulated box" width="34%">
 </p>
 
-Top row: Carrier, Tender and Lifter, all on the same drive base. It is drawn without side
+Top row: Carrier, Tender and Lifter, all built on the same drive base. It is drawn without side
 panels so the battery and electronics can be seen. Bottom row: the rail trolley on a piece
 of pipe rail, and the delivery rover.
 
@@ -75,8 +77,9 @@ be printed. Motors, batteries, electronics, sensors, bearings and fasteners cann
 neither can long stiff members, which are cut from aluminium profile. The bought
 parts are where most of the cost lies.
 
-**Starting points to evaluate.** Open-source printed arms exist and are worth studying before
-designing one: BCN3D Moveo, Thor and the AR4 are well known. Hoverboard hub motors driven by
+**Starting points.** Open-source printed arms were [compared](../hardware/robots/arm/README.md)
+and the SO-101 chosen as the first one to build. None has the reach the Tender is drawn with,
+so a short arm on a lift is the option to try first. Hoverboard hub motors driven by
 an open motor controller are a common base for home-built mobile robots.
 
 ## Moving without people
@@ -150,9 +153,12 @@ uv run --group cad python hardware/robots/model.py
    charger. Started: a [detailed design](../hardware/robots/carrier/README.md) with a parts
    list, printable parts and wiring, and drive software tested in simulation.
 2. **Arm.** Build one open-source printed arm and learn its limits before designing our own.
+   Chosen: the SO-101, after a [comparison](../hardware/robots/arm/README.md). Not built.
 3. **Tender at the prototype shelf.** Mount the arm on the base and have it take a net pot out
    of a channel.
-4. **Lifter and a tray bay.** Move a tray between a rack position and the Carrier.
+4. **Lifter and a tray bay.** Move a tray between a rack position and the Carrier. Started: a
+   [detailed design](../hardware/robots/lifter/README.md) with a parts list, printable parts,
+   tipping estimates and lift software tested in simulation. The tray bay is not designed.
 5. **A printer cell.** Robots unload printers and deliver parts, the first piece of stage 3.
 
 ## Open questions

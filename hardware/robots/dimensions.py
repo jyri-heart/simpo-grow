@@ -15,9 +15,14 @@ DECK_H = GROUND_CLEARANCE + BASE_H  # height of the tool interface on top of the
 COLUMN_H = 0.45
 ARM_UPPER, ARM_FORE = 0.40, 0.35
 
-# ---- lifter: a base with a mast and forks, for a tray bay three levels high
-MAST_H = 2.2
-FORK_L = 0.65
+# ---- lifter: a base on straddle legs with a mast and forks, for a tray bay three levels high
+MAST_H = 1.85  # length of the mast uprights; the robot is 1.95 m tall and passes a door
+FORK_L = 0.645
+FORK_MIN, FORK_MAX = 0.08, 1.62  # height of the forks' top surface above the floor
+LEG_L = 0.60  # legs reach this far ahead of the base, under the load
+LEG_INNER_W = 0.60  # clear width between the legs: a Carrier or a tray fits between them
+LEG_CASTER_D = 0.05
+LIFTER_TRAY_L, LIFTER_TRAY_W = 0.50, 0.38
 
 # ---- rail trolley, as in the glasshouse model
 TROLLEY_L = 1.10

@@ -99,10 +99,11 @@ def wheel(x, y, diameter, width=WHEEL_W):
     return tyre, hub
 
 
-def drive_base():
+def drive_base(front_casters=True):
     """The shared drive base: profile frame, two hub-motor wheels, two casters and the modules.
 
-    It is left without side panels so the modules can be seen.
+    It is left without side panels so the modules can be seen. The Lifter carries its casters
+    on its legs instead, and has no front bumper.
     """
     p = Parts()
     half_l, half_w = d.BASE_L / 2, d.BASE_W / 2
@@ -128,9 +129,8 @@ def drive_base():
 
     drive_x = -0.14
     caster_x = 0.2
-    p.add(
-        "frame", box(caster_x - PROFILE / 2, -half_w, low, PROFILE, d.BASE_W, PROFILE)
-    )  # caster rail
+    if front_casters:  # the rail they hang from
+        p.add("frame", box(caster_x - PROFILE / 2, -half_w, low, PROFILE, d.BASE_W, PROFILE))
     for side in (-1, 1):
         y = side * (half_w + WHEEL_W / 2 + 0.008)
         tyre, hub = wheel(drive_x, y, d.WHEEL_D)
@@ -139,6 +139,8 @@ def drive_base():
         # The axle clamp hangs under the lower side rail and grips the motor's axle stub.
         rail_y = side * (half_w - PROFILE / 2)
         p.add("printed", cbox(drive_x, rail_y, low - 0.04, 0.07, 0.034, 0.04))
+        if not front_casters:
+            continue
         caster_y = side * 0.14
         tyre, hub = wheel(caster_x, caster_y, d.CASTER_D, 0.025)
         p.add("drive", tyre)
@@ -146,7 +148,10 @@ def drive_base():
             "printed",
             cbox(caster_x, caster_y, d.CASTER_D - 0.012, 0.06, 0.05, low - d.CASTER_D + 0.012),
         )
-    p.add("drive", box(half_l, -half_w + 0.02, low + 0.03, 0.015, d.BASE_W - 0.04, 0.06))  # bumper
+    if front_casters:
+        p.add(
+            "drive", box(half_l, -half_w + 0.02, low + 0.03, 0.015, d.BASE_W - 0.04, 0.06)
+        )  # bumper
 
     p.add("power", cbox(-0.02, 0, low + 0.004, 0.22, 0.16, 0.11))
     p.add("tool", box(-half_l - 0.004, -0.06, low + 0.06, 0.008, 0.03, 0.03))  # charging contacts
@@ -210,20 +215,75 @@ def tender():
     return p.merge(arm(-0.02, 0, top + 0.02 + d.COLUMN_H))
 
 
-def lifter():
-    p = drive_base()
-    top = DECK_TOP + 0.012
-    mast_x = 0.1
-    p.add("printed", cbox(mast_x, 0, top, 0.12, 0.3, 0.02))
-    for y in (-0.12, 0.12):
-        p.add("frame", cbox(mast_x, y, top + 0.02, 0.04, 0.04, d.MAST_H))
-    p.add("frame", cbox(mast_x, 0, top + 0.02 + d.MAST_H - 0.04, 0.04, 0.28, 0.04))
-    p.add("printed", cbox(mast_x, 0, top + 0.02 + d.MAST_H, 0.08, 0.1, 0.06))  # lift motor housing
-    fork_z = 1.35
-    p.add("drive", cbox(mast_x + 0.04, 0, fork_z - 0.05, 0.05, 0.34, 0.16))  # carriage
-    for y in (-0.15, 0.15):
-        p.add("printed", box(mast_x + 0.06, y - 0.015, fork_z, d.FORK_L, 0.03, 0.02))
-    return p.merge(tray_with_crop(mast_x + 0.06 + d.FORK_L / 2 + 0.05, 0, fork_z + 0.02))
+def lifter(fork_height=1.03):
+    """The Lifter, with its forks' top surface at the given height above the floor.
+
+    See hardware/robots/lifter/README.md for the design this follows.
+    """
+    p = drive_base(front_casters=False)
+    front, low = d.BASE_L / 2, d.GROUND_CLEARANCE
+    leg_z = low - PROFILE  # the legs hang under the frame, so the forks can come down low
+
+    # Straddle legs: a beam under the front rail, two legs reaching under the load, and the
+    # casters at their tips. A tray, or a Carrier, fits between the legs.
+    leg_y = d.LEG_INNER_W / 2
+    p.add(
+        "frame",
+        box(front - PROFILE, -leg_y - PROFILE, leg_z, PROFILE, d.LEG_INNER_W + 0.06, PROFILE),
+    )
+    for side in (-1, 1):
+        y = leg_y if side > 0 else -leg_y - PROFILE
+        p.add("frame", box(front, y, leg_z, d.LEG_L, PROFILE, PROFILE))
+        p.add("frame", box(front, y, leg_z + PROFILE, 0.09, PROFILE, 0.004))  # joining plate
+        caster_x, caster_y = front + d.LEG_L - 0.03, side * (leg_y + PROFILE / 2)
+        tyre, hub = wheel(caster_x, caster_y, d.LEG_CASTER_D, 0.02)
+        p.add("drive", tyre)
+        p.add(
+            "printed", cbox(caster_x, caster_y, d.LEG_CASTER_D, 0.07, 0.05, leg_z - d.LEG_CASTER_D)
+        )
+
+    # Mast: two uprights standing 30 mm ahead of the base, so the carriage wheels can pass
+    # behind them. They are held by brackets on their inner faces and by two braces.
+    mast_x, mast_y, mast_top = front + 0.03, 0.12, low + d.MAST_H
+    for side in (-1, 1):
+        y = side * mast_y
+        p.add("frame", cbox(mast_x + 0.02, y, low, 0.04, 0.02, d.MAST_H))
+        for z in (low, BASE_TOP - PROFILE):
+            p.add("frame", cbox(front + 0.035, side * (mast_y - 0.02), z, 0.07, 0.02, PROFILE))
+        p.add("frame", rod((mast_x + 0.02, y, 0.95), (-front + 0.015, side * 0.21, DECK_TOP), 0.03))
+    for z in (low, mast_top - 0.02):  # foot bar and top bar between the uprights
+        p.add("frame", cbox(mast_x + 0.02, 0, z, 0.04, 2 * mast_y - 0.02, 0.02))
+
+    # Lift drive, kept low: a stepper on a worm gearbox turns a belt that runs up to an idler.
+    belt_x, pulley_z, idler_z = mast_x + 0.02, 0.17, mast_top - 0.06
+    p.add("printed", cbox(belt_x, 0.06, low + 0.02, 0.09, 0.1, 0.006))  # motor plate
+    p.add("drive", cbox(belt_x, 0.065, low + 0.03, 0.07, 0.07, 0.08))  # gearbox
+    p.add("drive", cbox(belt_x, 0.065, low + 0.11, 0.057, 0.057, 0.076))  # stepper motor
+    p.add("frame", rod((belt_x, -0.012, pulley_z), (belt_x, 0.03, pulley_z), 0.032))
+    p.add("frame", rod((belt_x, -0.012, idler_z), (belt_x, 0.012, idler_z), 0.032))
+    p.add("printed", cbox(belt_x, 0, idler_z - 0.02, 0.04, 0.036, 0.04))  # idler bracket
+    for x in (belt_x - 0.016, belt_x + 0.016):
+        p.add("drive", cbox(x, 0, pulley_z, 0.002, 0.015, idler_z - pulley_z))
+    p.add(
+        "brain", cbox(-0.12, 0, DECK_TOP, 0.12, 0.08, 0.035)
+    )  # stepper driver and lift controller
+
+    # Carriage: two printed side plates with four wheels each, joined by two crossbars.
+    h = fork_height
+    for side in (-1, 1):
+        plate_y = 0.137 if side > 0 else -0.145
+        p.add("printed", box(front + 0.005, plate_y, h - 0.02, 0.125, 0.008, 0.215))
+        for x in (mast_x - 0.01, mast_x + 0.05):
+            for z in (h + 0.05, h + 0.18):
+                y = side * mast_y
+                p.add("drive", rod((x, y - 0.0055, z), (x, y + 0.0055, z), 0.024))
+        fork_y = 0.145 if side > 0 else -0.165
+        p.add("frame", box(front + 0.005, fork_y, h - 0.02, d.FORK_L, 0.02, 0.02))
+    for z in (h + 0.02, h + 0.155):
+        p.add("frame", box(front + 0.105, -0.137, z, 0.02, 0.274, 0.02))
+    p.add("printed", cbox(belt_x + 0.03, 0, h + 0.15, 0.05, 0.036, 0.03))  # belt clamp
+    tray_x = front + 0.12 + d.LIFTER_TRAY_L / 2
+    return p.merge(tray_with_crop(tray_x, 0, h, d.LIFTER_TRAY_L, d.LIFTER_TRAY_W))
 
 
 def rail_trolley():
@@ -337,12 +397,12 @@ ROBOTS = {
     "rail-trolley": rail_trolley,
     "delivery-rover": delivery_rover,
 }
-FAMILY_SPACING = (0.0, 1.0, 2.05, 3.55, 5.0)  # where each robot stands in the line-up
+FAMILY_SPACING = (0.0, 1.0, 2.05, 4.05, 5.5)  # where each robot stands in the line-up
 
 
 def main():
     OUT.mkdir(exist_ok=True)
-    family = Parts().add("frame", box(-0.7, -0.7, -0.02, 7.3, 1.4, 0.02))
+    family = Parts().add("frame", box(-0.7, -0.7, -0.02, 7.8, 1.4, 0.02))
     for (name, build), x in zip(ROBOTS.items(), FAMILY_SPACING, strict=True):
         parts = build()
         assembly = parts.assembly(name.replace("-", "_"))
@@ -351,7 +411,7 @@ def main():
         size = assembly.toCompound().BoundingBox()
         print(f"{name:<16}{size.xlen / MM:.2f} x {size.ylen / MM:.2f} x {size.zlen / MM:.2f} m")
         family.merge(parts.moved(x))
-    family.merge(person(6.1))
+    family.merge(person(6.6))
     family.assembly("family").export(str(OUT / "family.glb"), tolerance=0.3, angularTolerance=0.35)
     for file in sorted(OUT.iterdir()):
         print(f"{file.name}: {file.stat().st_size / 1e6:.1f} MB")
