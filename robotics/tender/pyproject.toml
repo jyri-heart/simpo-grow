@@ -1,0 +1,16 @@
+[project]
+name = "simpo-tender"
+version = "0.1.0"
+description = "Arm reach, pot handling sequences and simulator for the Tender robot"
+requires-python = ">=3.12"
+dependencies = ["simpo-lifter"]
+
+[project.scripts]
+simpo-tender-sim = "simpo_tender.__main__:main"
+
+[tool.uv.sources]
+simpo-lifter = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

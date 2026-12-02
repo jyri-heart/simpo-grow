@@ -105,16 +105,24 @@ def carrier(c):
 def tender(c):
     base(c)
     top = d.DECK_H + 0.025
-    c.box(0.26, top, 0.08, d.COLUMN_H, PRINTED, 2)
-    shoulder = (0.30, top + d.COLUMN_H)
-    elbow = (shoulder[0] - 0.12, shoulder[1] + d.ARM_UPPER * 0.9)
-    wrist = (elbow[0] + d.ARM_FORE * 0.95, elbow[1] + 0.02)
-    c.line([shoulder, elbow, wrist], PRINTED, 9)
+    c.box(0.265, top, 0.03, d.COLUMN_H, MUTED, 1)  # lift column
+    c.box(0.20, top, 0.06, 0.15, DRIVE, 2)  # lift motor
+    plate = 0.78  # height of the plate the arm stands on
+    c.box(0.245, plate - 0.12, 0.07, 0.13, PRINTED, 2)  # carriage
+    c.box(0.13, plate - 0.02, 0.42, 0.02, MUTED, 1)  # rack spokes
+    for x in (0.14, 0.52):  # carried pots
+        c.box(x - 0.03, plate - 0.03, 0.06, 0.075, PRINTED, 2)
+        c.add(
+            f'<ellipse cx="{x * S:.1f}" cy="{FLOOR - (plate + 0.09) * S:.1f}" rx="7" ry="6" fill="#3f9142"/>'
+        )
+    shoulder = (0.31, plate + d.SMALL_ARM[0])
+    elbow = (shoulder[0] + 0.02, shoulder[1] + d.SMALL_ARM[1])
+    wrist = (elbow[0] + 0.10, elbow[1] - 0.09)
+    c.box(0.28, plate, 0.06, 0.05, PRINTED, 2)
+    c.line([shoulder, elbow, wrist], PRINTED, 7)
     for point in (shoulder, elbow, wrist):
-        c.joint(*point)
-    c.line([wrist, (wrist[0] + 0.07, wrist[1] - 0.05)], INK, 3)
-    c.line([wrist, (wrist[0] + 0.07, wrist[1] + 0.05)], INK, 3)
-    c.box(wrist[0] - 0.03, wrist[1] + 0.05, 0.06, 0.05, BRAIN, 2)  # camera
+        c.joint(*point, r=0.022)
+    c.line([wrist, (wrist[0] + 0.07, wrist[1] - 0.02)], INK, 3)
 
 
 def lifter(c):

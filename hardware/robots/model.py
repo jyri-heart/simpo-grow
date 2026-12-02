@@ -10,6 +10,7 @@ faces +X and stands on the floor at z = 0. This is a rough concept in three dime
 shapes are simplified, nothing is engineered, and no part here is ready to print.
 """
 
+import math
 from pathlib import Path
 
 import cadquery as cq
@@ -207,12 +208,111 @@ def carrier():
     return p.merge(tray_with_crop(0.0, 0, top + 0.002))
 
 
-def tender():
+def small_arm(x, y, z, out, up, pan_deg):
+    """The small arm standing on (x, y, z) with its fingertips `out` from its axis and `up`."""
+    sh, l1, l2, hand = d.SMALL_ARM
+    pan = math.radians(pan_deg)
+    wx, wz = out - hand, up - sh
+    dist = math.hypot(wx, wz)
+    elbow = -math.acos((dist**2 - l1**2 - l2**2) / (2 * l1 * l2))
+    shoulder = math.atan2(wz, wx) - math.atan2(l2 * math.sin(elbow), l1 + l2 * math.cos(elbow))
+
+    def at(r, h):
+        return (x + r * math.cos(pan), y + r * math.sin(pan), z + h)
+
+    s = at(0, sh)
+    e = at(l1 * math.cos(shoulder), sh + l1 * math.sin(shoulder))
+    w = at(wx, up)
+    tip = at(out - 0.05, up)
+    p = Parts()
+    p.add("printed", rod((x, y, z), (x, y, z + 0.05), 0.09))  # turntable
+    p.add("printed", rod((x, y, z + 0.05), s, 0.05), rod(s, e, 0.04), rod(e, w, 0.035))
+    for joint, size in ((s, 0.06), (e, 0.05), (w, 0.045)):
+        p.add("frame", ball(joint, size))
+    p.add("printed", rod(w, tip, 0.03))
+    side = (-math.sin(pan), math.cos(pan))
+    for sgn in (-1, 1):
+        a = (tip[0] + sgn * 0.02 * side[0], tip[1] + sgn * 0.02 * side[1], tip[2])
+        b = (
+            at(out, up)[0] + sgn * 0.008 * side[0],
+            at(out, up)[1] + sgn * 0.008 * side[1],
+            tip[2],
+        )
+        p.add("drive", rod(a, b, 0.01))
+    p.add("brain", cbox(w[0], w[1], w[2] + 0.025, 0.035, 0.035, 0.025))  # wrist camera
+    return p
+
+
+def pot(x, y, z_tab, pan_deg, plant=True):
+    """A net pot in its collar: the collar's tab stands at `z_tab` on the side facing `pan`."""
+    pan = math.radians(pan_deg)
+    p = Parts()
+    seat_z = z_tab - 0.035
+    p.add("body", rod((x, y, seat_z - 0.05), (x, y, seat_z + 0.004), 0.05))
+    tab = (x - 0.045 * math.cos(pan), y - 0.045 * math.sin(pan))
+    p.add("printed", rod((x, y, seat_z + 0.004), (x, y, seat_z + 0.008), 0.064))
+    p.add("printed", rod((*tab, seat_z + 0.004), (*tab, z_tab + 0.015), 0.012))
+    if plant:
+        p.add("crop", ball((x, y, seat_z + 0.05), 0.09))
+    return p
+
+
+def tender(arm_height=0.78):
+    """The Tender, with the plate its arm stands on at the given height above the floor.
+
+    See hardware/robots/tender/README.md for the design this follows.
+    """
     p = drive_base()
-    top = DECK_TOP + 0.012
-    p.add("printed", cbox(-0.02, 0, top, 0.16, 0.16, 0.02))  # tool-side plate
-    p.add("frame", cbox(-0.02, 0, top + 0.02, 0.06, 0.06, d.COLUMN_H))  # column
-    return p.merge(arm(-0.02, 0, top + 0.02 + d.COLUMN_H))
+    low, top = d.GROUND_CLEARANCE, DECK_TOP + 0.012
+    col_x, h = -0.02, arm_height
+
+    # An anti-tip wheel under the rear rail, just clear of the floor.
+    tyre, _ = wheel(d.REAR_STOP_X, 0, 0.04, 0.02)
+    p.add("drive", tyre.translate(cq.Vector(0, 0, 5)))
+    p.add("printed", cbox(d.REAR_STOP_X, 0, 0.045, 0.06, 0.04, low - 0.045))
+
+    # Column: one upright in a printed foot on the tool interface, with the lift drive beside it.
+    p.add("printed", cbox(col_x, 0, top, 0.18, 0.18, 0.008))
+    p.add("printed", cbox(col_x, 0, top + 0.008, 0.036, 0.056, 0.045))
+    p.add("frame", cbox(col_x, 0, top + 0.008, 0.02, 0.04, d.COLUMN_H))
+    col_top = top + 0.008 + d.COLUMN_H
+    belt_x, pulley_z, idler_z = col_x - 0.045, top + 0.07, col_top - 0.03
+    p.add("drive", cbox(col_x - 0.075, 0.03, top + 0.008, 0.07, 0.07, 0.08))  # gearbox
+    p.add("drive", cbox(col_x - 0.075, 0.03, top + 0.088, 0.057, 0.057, 0.076))  # stepper motor
+    p.add("frame", rod((belt_x, -0.03, pulley_z), (belt_x, 0.0, pulley_z), 0.032))
+    p.add("frame", rod((belt_x, -0.027, idler_z), (belt_x, -0.003, idler_z), 0.032))
+    p.add("printed", cbox(col_x - 0.02, -0.015, col_top, 0.07, 0.04, 0.006))  # idler bracket
+    for x in (belt_x - 0.016, belt_x + 0.016):
+        p.add("drive", cbox(x, -0.015, pulley_z, 0.002, 0.015, idler_z - pulley_z))
+
+    # Carriage: two printed plates with four wheels between them, a boom, and the arm's plate.
+    for x in (col_x - 0.0175, col_x + 0.0115):
+        p.add("printed", box(x, -0.05, h - 0.12, 0.006, 0.10, 0.13))
+    for y in (-0.03, 0.03):
+        for z in (h - 0.10, h - 0.01):
+            p.add("drive", rod((col_x - 0.0055, y, z), (col_x + 0.0055, y, z), 0.024))
+    p.add("printed", cbox(belt_x + 0.016, -0.015, h - 0.07, 0.012, 0.036, 0.04))  # belt clamp
+    boom_x = col_x + 0.0175
+    p.add("frame", box(boom_x, -0.05, h - 0.026, 0.02, d.TENDER_ARM_Y + 0.10, 0.02))
+    ax, ay = d.TENDER_ARM_X, d.TENDER_ARM_Y
+    p.add("printed", cbox(ax, ay, h - 0.006, 0.11, 0.11, 0.006))
+
+    # Rack: a spoke and a seat for each carried pot.
+    for i, pan_deg in enumerate(d.RACK_PANS):
+        pan = math.radians(pan_deg)
+        px, py = ax + d.RACK_OUT * math.cos(pan), ay + d.RACK_OUT * math.sin(pan)
+        inner = (ax + 0.05 * math.cos(pan), ay + 0.05 * math.sin(pan), h - 0.016)
+        outer = (
+            ax + (d.RACK_OUT - 0.04) * math.cos(pan),
+            ay + (d.RACK_OUT - 0.04) * math.sin(pan),
+            h - 0.016,
+        )
+        p.add("frame", rod(inner, outer, 0.02))
+        p.add("printed", rod((px, py, h - 0.03), (px, py, h + 0.045), 0.078))
+        if i != 1:  # one seat is left empty, to show it
+            p.merge(pot(px, py, h + 0.08, pan_deg))
+    # The arm reaches out to the left, towards a pot in a channel beside the robot.
+    return p.merge(small_arm(ax, ay, h, 0.30, 0.09, 90))
 
 
 def lifter(fork_height=1.03):

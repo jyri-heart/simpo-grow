@@ -11,8 +11,16 @@ CASTER_D = 0.075
 GROUND_CLEARANCE = 0.10  # under the frame; set by the wheel axle clamps and the casters
 DECK_H = GROUND_CLEARANCE + BASE_H  # height of the tool interface on top of the base
 
-# ---- tender: a base with an arm
-COLUMN_H = 0.45
+# ---- tender: a base with a lift column and a small arm on the column's carriage
+COLUMN_H = 1.25
+TENDER_ARM_X, TENDER_ARM_Y = 0.01, 0.12  # the arm's turntable axis, from the base's centre
+TENDER_ARM_MIN, TENDER_ARM_MAX = 0.42, 1.36  # height of the plate the arm stands on
+SMALL_ARM = (0.12, 0.116, 0.135, 0.15)  # shoulder height, upper arm, forearm, hand. Placeholders
+RACK_PANS = (-35, -60, 205)  # where the carried pots sit around the arm, degrees
+RACK_OUT = 0.345  # centre of a carried pot from the arm's axis
+REAR_STOP_X = -0.27  # anti-tip wheel behind the drive axle
+
+# ---- arm of the rail trolley, as first sketched: longer than any open design found so far
 ARM_UPPER, ARM_FORE = 0.40, 0.35
 
 # ---- lifter: a base on straddle legs with a mast and forks, for a tray bay three levels high

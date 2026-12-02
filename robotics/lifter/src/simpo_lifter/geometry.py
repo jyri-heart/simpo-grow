@@ -18,22 +18,31 @@ class Mass:
     kg: float
     x: float
     z: float
+    y: float = 0.0  # to the left of the centre line
 
 
 @dataclass(frozen=True)
-class LifterGeometry:
+class LiftGeometry:
+    """A drive base with a lift axis: where it stands, how far it lifts and what it weighs.
+
+    The Lifter's values are the defaults. The Tender uses the same lift with its own.
+    """
+
     # Where the robot touches the floor: drive wheels at the rear, casters at the leg tips.
     drive_x: float = -0.14
     drive_half_track: float = 0.2555
     caster_x: float = 0.87
     caster_half_track: float = 0.315
+    rear_stop_x: float | None = None  # an anti-tip wheel behind the drive axle, if fitted
 
-    # The lift axis. Heights are of the forks' top surface above the floor.
-    fork_min: float = 0.08
-    fork_max: float = 1.62
+    # The lift axis. Heights are of the carriage's reference surface above the floor: for
+    # the Lifter, the top of the forks.
+    lift_min: float = 0.08
+    lift_max: float = 1.62
     travel_height: float = 0.30  # forks are carried at or below this when driving
-    fork_load_x: float = 0.67  # centre of a tray sitting on the forks
-    load_centre_above_forks: float = 0.10  # a tray with its crop
+    load_x: float = 0.67  # centre of a tray sitting on the forks
+    load_y: float = 0.0
+    load_above: float = 0.10  # a tray with its crop
 
     rated_load: float = 6.0  # kg; a tray of leafy crops with its water drained
 
@@ -46,7 +55,8 @@ class LifterGeometry:
     )
     carriage_kg: float = 2.5  # carriage and forks, which ride up and down
     carriage_x: float = 0.52
-    carriage_centre_above_forks: float = 0.05
+    carriage_y: float = 0.0
+    carriage_above: float = 0.05
 
 
-LIFTER = LifterGeometry()
+LIFTER = LiftGeometry()

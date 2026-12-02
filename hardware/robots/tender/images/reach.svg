@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-labelledby="t d">
+<title id="t">Tender reach</title><desc id="d">The Tender seen from behind, beside the prototype shelf, with the band its gripper can reach at each tier.</desc>
+<rect width="1200" height="800" fill="#fbfaf7"/>
+<text x="40.0" y="44.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="24" font-weight="600" text-anchor="start" fill="#1f2733">Tender reach at the prototype shelf</text>
+<text x="40.0" y="68.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#5b6474">Seen from behind the robot, which drives along the shelf and reaches out to its left. Sizes in millimetres.</text>
+<path d="M60.0 745H553.0" stroke="#1f2733" stroke-width="1.5"/>
+<rect x="342.2" y="711.0" width="153.0" height="4.1" rx="2" fill="#aab2bd" stroke="#1f2733" stroke-width="1.2"/>
+<rect x="342.2" y="507.0" width="153.0" height="4.1" rx="2" fill="#aab2bd" stroke="#1f2733" stroke-width="1.2"/>
+<rect x="342.2" y="337.0" width="153.0" height="4.1" rx="2" fill="#aab2bd" stroke="#1f2733" stroke-width="1.2"/>
+<rect x="342.2" y="167.0" width="153.0" height="4.1" rx="2" fill="#aab2bd" stroke="#1f2733" stroke-width="1.2"/>
+<rect x="342.2" y="133.0" width="8.5" height="612.0" rx="2" fill="#aab2bd" stroke="#1f2733" stroke-width="1.2"/>
+<rect x="486.7" y="133.0" width="8.5" height="612.0" rx="2" fill="#aab2bd" stroke="#1f2733" stroke-width="1.2"/>
+<rect x="369.4" y="473.0" width="34.0" height="17.0" rx="2" fill="#ffffff" stroke="#1f2733" stroke-width="1.2"/>
+<ellipse cx="386.4" cy="452.6" rx="19" ry="17" fill="#3f9142"/>
+<path d="M371.1 473.0L371.1 461.1" fill="none" stroke="#e8590c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="434.0" y="473.0" width="34.0" height="17.0" rx="2" fill="#ffffff" stroke="#1f2733" stroke-width="1.2"/>
+<ellipse cx="451.0" cy="452.6" rx="19" ry="17" fill="#3f9142"/>
+<path d="M435.7 473.0L435.7 461.1" fill="none" stroke="#e8590c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="369.4" y="303.0" width="34.0" height="17.0" rx="2" fill="#ffffff" stroke="#1f2733" stroke-width="1.2"/>
+<ellipse cx="386.4" cy="282.6" rx="19" ry="17" fill="#3f9142"/>
+<path d="M371.1 303.0L371.1 291.1" fill="none" stroke="#e8590c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="434.0" y="303.0" width="34.0" height="17.0" rx="2" fill="#ffffff" stroke="#1f2733" stroke-width="1.2"/>
+<ellipse cx="451.0" cy="282.6" rx="19" ry="17" fill="#3f9142"/>
+<path d="M435.7 303.0L435.7 291.1" fill="none" stroke="#e8590c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="153.5" y="653.2" width="153.0" height="57.8" rx="2" fill="#aab2bd" stroke="#1f2733" stroke-width="1.2"/>
+<rect x="135.5" y="688.9" width="15.3" height="56.1" rx="2" fill="#2a3342" stroke="#2a3342" stroke-width="1.2"/>
+<rect x="309.2" y="688.9" width="15.3" height="56.1" rx="2" fill="#2a3342" stroke="#2a3342" stroke-width="1.2"/>
+<rect x="223.2" y="219.4" width="13.6" height="425.0" rx="2" fill="#aab2bd" stroke="#1f2733" stroke-width="1.2"/>
+<rect x="352.4" y="224.8" width="37.7" height="353.6" rx="2" fill="#2f7fd6" stroke="#2f7fd6" stroke-width="1.2" fill-opacity="0.10" stroke-dasharray="7 5"/>
+<g opacity="0.45">
+<rect x="213.0" y="488.3" width="34.0" height="44.2" rx="2" fill="#e8590c" stroke="#1f2733" stroke-width="1.2"/>
+<rect x="213.0" y="493.7" width="74.8" height="6.8" rx="2" fill="#aab2bd" stroke="#1f2733" stroke-width="1.2"/>
+<rect x="255.5" y="474.7" width="30.6" height="17.0" rx="2" fill="#e8590c" stroke="#1f2733" stroke-width="1.2"/>
+<path d="M270.8 450.9L297.0 421.4L320.1 461.1L371.1 461.1" fill="none" stroke="#e8590c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="270.8" cy="450.9" r="8" fill="#e3e7ec" stroke="#1f2733" stroke-width="1.2"/>
+<circle cx="297.0" cy="421.4" r="8" fill="#e3e7ec" stroke="#1f2733" stroke-width="1.2"/>
+<circle cx="320.1" cy="461.1" r="8" fill="#e3e7ec" stroke="#1f2733" stroke-width="1.2"/>
+</g>
+<g opacity="1.0">
+<rect x="213.0" y="318.3" width="34.0" height="44.2" rx="2" fill="#e8590c" stroke="#1f2733" stroke-width="1.2"/>
+<rect x="213.0" y="323.7" width="74.8" height="6.8" rx="2" fill="#aab2bd" stroke="#1f2733" stroke-width="1.2"/>
+<rect x="255.5" y="304.7" width="30.6" height="17.0" rx="2" fill="#e8590c" stroke="#1f2733" stroke-width="1.2"/>
+<path d="M270.8 280.9L297.0 251.4L320.1 291.1L371.1 291.1" fill="none" stroke="#e8590c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="270.8" cy="280.9" r="8" fill="#e3e7ec" stroke="#1f2733" stroke-width="1.2"/>
+<circle cx="297.0" cy="251.4" r="8" fill="#e3e7ec" stroke="#1f2733" stroke-width="1.2"/>
+<circle cx="320.1" cy="291.1" r="8" fill="#e3e7ec" stroke="#1f2733" stroke-width="1.2"/>
+</g>
+<circle cx="371.1" cy="461.1" r="7" fill="none" stroke="#2f7fd6" stroke-width="2.4"/>
+<text x="509.2" y="465.1" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="start" fill="#2f7fd6">near row: reached</text>
+<circle cx="435.7" cy="461.1" r="7" fill="none" stroke="#c92a2a" stroke-width="2.4"/>
+<text x="509.2" y="483.1" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="start" fill="#c92a2a">far row: out of reach</text>
+<circle cx="371.1" cy="291.1" r="7" fill="none" stroke="#2f7fd6" stroke-width="2.4"/>
+<text x="509.2" y="295.1" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="start" fill="#2f7fd6">near row: reached</text>
+<circle cx="435.7" cy="291.1" r="7" fill="none" stroke="#c92a2a" stroke-width="2.4"/>
+<text x="509.2" y="313.1" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="start" fill="#c92a2a">far row: out of reach</text>
+<path d="M230.0 190.8H270.8" stroke="#5b6474" stroke-width="1"/>
+<circle cx="230.0" cy="190.8" r="2.4" fill="#5b6474"/>
+<circle cx="270.8" cy="190.8" r="2.4" fill="#5b6474"/>
+<text x="250.4" y="183.8" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#5b6474">120</text>
+<path d="M270.8 163.6H390.1" stroke="#5b6474" stroke-width="1"/>
+<circle cx="270.8" cy="163.6" r="2.4" fill="#5b6474"/>
+<circle cx="390.1" cy="163.6" r="2.4" fill="#5b6474"/>
+<text x="330.4" y="156.6" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#5b6474">working reach 351</text>
+<path d="M325.2 643.0H342.2" stroke="#5b6474" stroke-width="1"/>
+<circle cx="325.2" cy="643.0" r="2.4" fill="#5b6474"/>
+<circle cx="342.2" cy="643.0" r="2.4" fill="#5b6474"/>
+<text x="333.7" y="636.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#5b6474">50</text>
+<text x="223.2" y="209.4" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#5b6474">column</text>
+<text x="418.7" y="99.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#5b6474">prototype shelf</text>
+<text x="730.0" y="210.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" text-anchor="start" fill="#1f2733">What the drawing shows</text>
+<text x="730.0" y="232.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#1f2733">The blue band is where the gripper can work with the hand level:</text>
+<text x="730.0" y="254.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#1f2733">from 240 to 351 mm out from the arm's axis, at any height the</text>
+<text x="730.0" y="276.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#1f2733">column can bring the arm to (540 to 1480 mm for the shoulder).</text>
+<text x="730.0" y="298.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#1f2733"></text>
+<text x="730.0" y="320.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" text-anchor="start" fill="#2f7fd6">The near row of both tiers is inside the band.</text>
+<text x="730.0" y="342.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" text-anchor="start" fill="#c92a2a">The far row is not, and the near row's plants are in the way.</text>
+<text x="730.0" y="364.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#1f2733"></text>
+<text x="730.0" y="386.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#1f2733">So with this arm the shelf needs an aisle on both sides, or</text>
+<text x="730.0" y="408.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#1f2733">channels no further than about 150 mm in from its edge.</text>
+<text x="730.0" y="430.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#1f2733"></text>
+<text x="730.0" y="452.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#1f2733">The arm's link lengths are placeholders until the arm is built</text>
+<text x="730.0" y="474.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#1f2733">and measured. Every figure here follows from them.</text>
+<text x="40.0" y="786.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#5b6474">A proposal. Not built or tested.</text>
+</svg>
