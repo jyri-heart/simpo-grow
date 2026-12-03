@@ -44,6 +44,17 @@ No generated picture exists in this repository yet.
 > across the polished grey concrete floor, which has yellow lane markings. Dark ceiling
 > with steel beams, dark grey walls, cool white light spilling from the racks.
 
+## Work cell: `scene-workcell.jpg`
+
+> Close view inside a modern indoor vertical farm, at the open work area in front of very
+> tall steel racks filled with white trays of green lettuce under white LED strip lights.
+> In the foreground a small wheeled robot, knee high, with an open aluminium frame, black
+> rubber wheels and a thin robot arm on a slim post, reaches over a white tray of lettuce
+> that stands on a steel table at waist height. To the right a second small wheeled robot
+> carries a crate of lettuce across the grey concrete floor with yellow lane markings.
+> Behind them, in a very narrow aisle between two racks, an orange automated stacker crane
+> on a steel floor rail holds another tray of lettuce on its carriage.
+
 ## Glasshouse: `scene-glasshouse.jpg`
 
 > Inside a modern commercial tomato glasshouse, bright diffuse daylight through a glass

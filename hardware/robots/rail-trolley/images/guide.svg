@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-labelledby="t d">
+<title id="t">Overhead guide rail of the rail trolley</title>
+<desc id="d">Left: cross-section of the guide channel with the roller on the mast top inside it. Right: the flared mouth of the channel seen from above, where the roller enters after the trolley has climbed the ramp.</desc>
+<rect width="1200" height="640" fill="#fbfaf7"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e8590c"/></marker></defs>
+<text x="40" y="44" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="24" font-weight="600" text-anchor="start" fill="#1f2733">Overhead guide rail: what keeps the trolley upright</text>
+<text x="40" y="68" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#5b6474">A steel channel above the path, open downwards. A roller on the mast top runs inside it and carries no weight.</text>
+<text x="40" y="112" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#1f2733">Section across the path</text>
+<path d="M231.0 330V171.0H429.0V330H420.0V180.0H240.0V330Z" fill="#aab2bd" stroke="#1f2733" stroke-width="1.2" />
+<path d="M330 171.0V131.0" fill="none" stroke="#1f2733" stroke-width="3" />
+<text x="340" y="149" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#5b6474">hanger rod to the roof</text>
+<rect x="255.0" y="231.0" width="150.0" height="90.0" rx="11" fill="#e8590c" stroke="#1f2733" stroke-width="1.2"/>
+<rect x="306.0" y="321.0" width="48.0" height="18.0" fill="#e8590c" stroke="#1f2733" stroke-width="1.2"/>
+<rect x="225.0" y="339.0" width="210.0" height="24.0" fill="#e8590c" stroke="#1f2733" stroke-width="1.2"/>
+<path d="M330 221.0V381.0" fill="none" stroke="#2a3342" stroke-width="4" />
+<rect x="180.0" y="363.0" width="300.0" height="60.0" fill="#aab2bd" stroke="#1f2733" stroke-width="1.2"/>
+<rect x="180.0" y="423.0" width="60.0" height="50" fill="#aab2bd" stroke="#1f2733" stroke-width="1.2"/>
+<rect x="420.0" y="423.0" width="60.0" height="50" fill="#aab2bd" stroke="#1f2733" stroke-width="1.2"/>
+<text x="330" y="493" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#5b6474">mast top bar and uprights (drawn closer together than they are)</text>
+<text x="469" y="210" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="start" fill="#5b6474">17 mm of headroom</text>
+<path d="M457 180L457 231" fill="none" stroke="#5b6474" stroke-width="1" />
+<circle cx="457" cy="180" r="2.2" fill="#5b6474"/>
+<circle cx="457" cy="231" r="2.2" fill="#5b6474"/>
+<text x="443" y="271" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="start" fill="#e8590c">guide-roller, printed,</text>
+<text x="443" y="287" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#e8590c">50 across, on two 608 bearings</text>
+<text x="443" y="334" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="start" fill="#5b6474">channel: 60 wide inside, 50 deep</text>
+<text x="447" y="355" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="start" fill="#e8590c">guide-mount, printed</text>
+<path d="M240 251L255 251" fill="none" stroke="#5b6474" stroke-width="1" />
+<circle cx="240" cy="251" r="2.2" fill="#5b6474"/>
+<circle cx="255" cy="251" r="2.2" fill="#5b6474"/>
+<text x="217" y="255" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="end" fill="#5b6474">5 mm of play each side</text>
+<path d="M217 330L217 363" fill="none" stroke="#5b6474" stroke-width="1" />
+<circle cx="217" cy="330" r="2.2" fill="#5b6474"/>
+<circle cx="217" cy="363" r="2.2" fill="#5b6474"/>
+<text x="207" y="350" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="end" fill="#5b6474">11 mm under the channel</text>
+<text x="700" y="112" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#1f2733">The mouth, seen from above</text>
+<path d="M880 186.0L1100.0 213.5H1160" fill="none" stroke="#1f2733" stroke-width="3" />
+<path d="M880 274.0L1100.0 246.5H1160" fill="none" stroke="#1f2733" stroke-width="3" />
+<path d="M730 230H1160" fill="none" stroke="#5b6474" stroke-width="1" stroke-dasharray="6 5"/>
+<circle cx="930" cy="248" r="13.750000000000002" fill="#e8590c" stroke="#1f2733" stroke-width="1.2"/>
+<path d="M820 248H906" fill="none" stroke="#e8590c" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M866 186L866 274" fill="none" stroke="#5b6474" stroke-width="1" />
+<circle cx="866" cy="186" r="2.2" fill="#5b6474"/>
+<circle cx="866" cy="274" r="2.2" fill="#5b6474"/>
+<text x="856" y="178" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="end" fill="#5b6474">mouth 160 wide</text>
+<path d="M880 296L1100 296" fill="none" stroke="#5b6474" stroke-width="1" />
+<circle cx="880" cy="296" r="2.2" fill="#5b6474"/>
+<circle cx="1100" cy="296" r="2.2" fill="#5b6474"/>
+<text x="990" y="316" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#5b6474">flare 400 long</text>
+<text x="1160" y="202" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="end" fill="#5b6474">channel 60 wide</text>
+<text x="730" y="270" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#e8590c">the roller may arrive</text>
+<text x="730" y="286" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="start" fill="#e8590c">up to 55 mm off centre</text>
+<text x="700" y="380" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#1f2733">Where it starts, seen from the side</text>
+<path d="M605.0 440H1160" fill="none" stroke="#c2410c" stroke-width="6" />
+<path d="M535.0 456L605.0 440" fill="none" stroke="#1f2733" stroke-width="4" />
+<text x="529" y="476" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="end" fill="#c2410c">ramp</text>
+<text x="1160" y="428" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="end" fill="#c2410c">pipe rail</text>
+<path d="M605.0 414V474" fill="none" stroke="#5b6474" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M880 414V474" fill="none" stroke="#5b6474" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="605" y="408" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#5b6474">top of the ramp</text>
+<text x="880" y="408" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#5b6474">mouth begins</text>
+<path d="M605 474L880 474" fill="none" stroke="#5b6474" stroke-width="1" />
+<circle cx="605" cy="474" r="2.2" fill="#5b6474"/>
+<circle cx="880" cy="474" r="2.2" fill="#5b6474"/>
+<text x="742" y="494" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#5b6474">500</text>
+<text x="894" y="478" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#5b6474">the mast is 400 behind the drums, plus 100</text>
+<text x="40" y="548" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">The mouth starts where the trolley is level again after the ramp. Before that the mast top is lower and swings,</text>
+<text x="40" y="567" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">and the roller is not held: the mast must be all the way down on the ramp.</text>
+<text x="40" y="586" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">The channel has to follow the height of the pipes within about 10 mm, so the hangers need adjusting nuts.</text>
+<text x="40" y="622" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#5b6474">A proposal. Not built or tested. The channel, hangers and mouth are sheet steel and are not drawn in detail. Sizes in millimetres.</text>
+</svg>

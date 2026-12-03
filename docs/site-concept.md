@@ -85,6 +85,11 @@ gravity to a reservoir at floor level, as on the prototype.
 about 600 heads a day. The cycle length is an assumption, and real output depends on the crop
 mix and on losses.
 
+**How tight, and is one crane enough?** [Rack module estimates](rack-module-estimates.md)
+compares this module with taller, deeper and longer ones, and estimates the crane's trip
+times. In short: height adds the most plants per floor area, and the work cell, not the
+crane, limits how many trays can be handled in a day.
+
 **Rough power.** Lamps for leafy greens typically draw on the order of 100 to 200 W per square
 metre of crop. For one module that is roughly 80 to 170 kW while the lamps are on, nearly all
 of which becomes heat inside the hall. This drives the heat design below.

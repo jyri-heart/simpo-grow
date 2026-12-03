@@ -22,7 +22,7 @@
     <script type="module">
       // Concept scenes for the front page: the robot models from ../robots/models placed in
       // surroundings that are built here in code. Serve the hardware directory over HTTP and
-      // open scenes/scene.html?scene=hall, glasshouse or doorstep. See README.md.
+      // open scenes/scene.html?scene=hall, workcell, glasshouse or doorstep. See README.md.
       //
       // Everything is laid out in metres with z up, like the CAD models; the `world` group
       // turns that into three.js's y-up.
@@ -260,6 +260,7 @@
       // high on both sides of a 1.5 m aisle, where the only machine is a crane on a floor
       // rail, held upright by a guide rail overhead. Floor robots stay in the work cell.
       async function hall() {
+        const close = which === "workcell"; // the same hall, seen from inside the work cell
         const LEVELS = 12, PITCH = 0.5, FIRST = 0.8, POSITION = 2.5, RACK_D = 1.3, AISLE = 1.5;
         const HALL_H = 7.5, SHOWN = 7, TRAY_L = 2.4, TRAY_D = 1.2;
         scene.background = new THREE.Color(0x0d1418);
@@ -317,7 +318,7 @@
         const guideZ = HALL_H - 0.45;
         box(railEnd, -0.06, guideZ, SHOWN * POSITION + 1 - railEnd, 0.12, 0.1, rail, false);
         for (let x = railEnd + 0.5; x < SHOWN * POSITION; x += 2.5) box(x - 0.03, -0.03, guideZ + 0.1, 0.06, 0.06, 0.35, steel, false);
-        const cx = 2.5 + 0.05 + TRAY_L / 2, level = 5, cz = FIRST + level * PITCH;
+        const cx = (close ? 0 : 2.5) + 0.05 + TRAY_L / 2, level = close ? 2 : 5, cz = FIRST + level * PITCH;
         box(cx - 1.75, -0.3, 0.06, 3.5, 0.6, 0.28, machine);
         for (const x of [cx - 1.45, cx + 1.45]) {
           box(x - 0.09, -0.11, 0.34, 0.18, 0.22, guideZ - 0.4, machine);
@@ -347,13 +348,14 @@
         lamp([-4.5, -0.5, 3.4], 0xfff1e0, 14, 14, true);
         lamp([cx, 0, cz + 1.2], 0xffe3f1, 2, 6);
 
-        const tender = await robot("tender", sx - 0.75, sy + 0.6, 0);
+        const tender = await robot("tender", sx - 0.6, sy + 0.6, close ? -90 : 0);
         tender.parts.crop.material = mat(0x79c653, 0.6);
-        const carrier = await robot("carrier", -4.2, -1.9, 80);
+        const carrier = close ? await robot("carrier", -3.5, -1.5, 20) : await robot("carrier", -4.2, -1.9, 80);
         const load = extent(carrier.parts.crop);
         carrier.parts.crop.visible = false;
         lettuces(lettuceBed(load.x0 + 0.02, load.y0 + 0.02, load.x1 - 0.02, load.y1 - 0.02, load.z0 - 0.01, 0.16));
-        look([-11.5, -0.7, 3.3], [5, 0.15, 2.4], 50);
+        if (close) look([-7.3, -2.1, 1.5], [-1.6, 0.8, 1.2], 46);
+        else look([-11.5, -0.7, 3.3], [5, 0.15, 2.4], 50);
         return { bloom: 0.3, exposure: 1.1 };
       }
 
@@ -533,7 +535,7 @@
         return { bloom: 0.3, exposure: 1.15, ao: false };
       }
 
-      const settings = await { hall, glasshouse, doorstep }[which]();
+      const settings = await { hall, workcell: hall, glasshouse, doorstep }[which]();
       if (query.has("from")) {
         // camera override for composing a shot: from=x,y,z&at=x,y,z&fov=degrees
         const numbers = (key) => query.get(key).split(",").map(Number);

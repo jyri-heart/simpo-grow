@@ -66,7 +66,7 @@ ON_RAIL = replace(
 
 GUIDE_H = 2.9  # underside of the overhead guide channel above the floor
 GUIDE_W, GUIDE_ROLLER_D = 0.06, 0.05
-GUIDE_ROLLER_Z = GUIDE_H + 0.03  # the roller's middle: it reaches 30 mm up into the channel
+GUIDE_ROLLER_Z = GUIDE_H + 0.018  # the roller's middle: a 30 mm roller, 3 mm above the edge
 GUIDE_RATED_N = 300.0  # sideways force the roller post and the hangers are meant to take
 
 

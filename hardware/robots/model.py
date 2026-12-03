@@ -513,10 +513,9 @@ def rail_trolley(tool_height=1.6):
     # on the mast top that runs inside it. It carries no weight; it stops the trolley tipping.
     top = mast_top + d.RAIL_RISE
     wall, lip = 0.003, 0.05
-    p.add("frame", cbox(0, 0, top, 0.03, 0.03, d.GUIDE_H - top))  # roller post
-    p.add(
-        "printed", rod((0, 0, d.GUIDE_H - 0.005), (0, 0, d.GUIDE_H + lip - 0.01), d.GUIDE_ROLLER_D)
-    )
+    p.add("printed", cbox(0.015, 0, top, 0.07, 0.07, 0.008))  # guide mount on the top bar
+    p.add("printed", rod((0.035, 0, top + 0.008), (0.035, 0, top + 0.014), 0.016))
+    p.add("printed", rod((0.035, 0, top + 0.014), (0.035, 0, top + 0.044), d.GUIDE_ROLLER_D))
     for side in (-1, 1):
         y = side * (d.GUIDE_W / 2 + wall / 2)
         p.add("rail", cbox(0, y, d.GUIDE_H, d.TROLLEY_L + 0.8, wall, lip))

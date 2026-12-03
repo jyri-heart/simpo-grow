@@ -1,11 +1,12 @@
 # Concept scenes
 
-The three pictures on the project's front page: the robot models placed in surroundings that
+The four pictures on the project's front page: the robot models placed in surroundings that
 show what they are for.
 
 | Scene | What it shows |
 |---|---|
 | `hall` | A rack module seen from its work cell: racks 12 levels high on both sides of a 1.5 m aisle, the crane on its floor rail and overhead guide rail carrying a tray, and the Tender and a Carrier at the work cell |
+| `workcell` | The same hall from inside the work cell: the Tender at a tray the crane has brought down, a Carrier taking lettuce away, and the crane fetching the next tray |
 | `glasshouse` | The rail trolley on the pipe rails between two rows of tomatoes, its mast top in the overhead guide rail |
 | `doorstep` | The delivery rover at a door at dusk, with the glasshouses and the data centre in the distance |
 
@@ -33,7 +34,7 @@ needs a network connection. Rendering uses Playwright with Chromium.
 
 ```sh
 python3 -m http.server 8765 --directory hardware &
-node hardware/scenes/render.js                 # all three, into docs/images/
+node hardware/scenes/render.js                 # all four, into docs/images/
 node hardware/scenes/render.js hall /tmp       # one scene, somewhere else
 ```
 

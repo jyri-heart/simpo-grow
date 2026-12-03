@@ -13,6 +13,7 @@ members = [
     "simpo-carrier",
     "simpo-controller",
     "simpo-core",
+    "simpo-crane",
     "simpo-dev",
     "simpo-grow",
     "simpo-ledger",
@@ -2154,6 +2155,11 @@ version = "0.1.0"
 source = { editable = "core" }
 
 [[package]]
+name = "simpo-crane"
+version = "0.1.0"
+source = { editable = "robotics/crane" }
+
+[[package]]
 name = "simpo-dev"
 version = "0.1.0"
 source = { editable = "dev" }
@@ -2187,6 +2193,7 @@ dependencies = [
     { name = "simpo-carrier" },
     { name = "simpo-controller" },
     { name = "simpo-core" },
+    { name = "simpo-crane" },
     { name = "simpo-dev" },
     { name = "simpo-ledger" },
     { name = "simpo-lifter" },
@@ -2213,6 +2220,7 @@ requires-dist = [
     { name = "simpo-carrier", editable = "robotics/carrier" },
     { name = "simpo-controller", editable = "services/controller" },
     { name = "simpo-core", editable = "core" },
+    { name = "simpo-crane", editable = "robotics/crane" },
     { name = "simpo-dev", editable = "dev" },
     { name = "simpo-ledger", editable = "services/ledger" },
     { name = "simpo-lifter", editable = "robotics/lifter" },

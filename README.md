@@ -16,6 +16,9 @@ That is Simpo Grow, and we are building it in the open.
   <img src="docs/images/scene-hall.jpg" alt="A grow hall packed with racks of lettuce twelve levels high under white lights. In the narrow aisle between two racks an orange crane on a floor rail, held by a guide rail under the ceiling, carries a tray. In front, a small robot with an arm tends a tray on a table and another carries a crate of lettuce" width="100%">
 </p>
 <p align="center">
+  <img src="docs/images/scene-workcell.jpg" alt="Close view of the work cell in front of the racks: a small wheeled robot reaches with a thin arm over a tray of lettuce on a steel table, another robot carries lettuce away, and behind them the orange crane holds the next tray in the narrow aisle" width="100%">
+</p>
+<p align="center">
   <img src="docs/images/scene-glasshouse.jpg" alt="A robot trolley on pipe rails between two tall rows of tomato plants, raising cameras on a mast whose top runs in a guide rail overhead" width="49%">
   <img src="docs/images/scene-doorstep.jpg" alt="A small delivery robot with an insulated box waiting at a front door at dusk, with glowing glasshouses and a data centre in the distance" width="49%">
 </p>
@@ -103,7 +106,7 @@ look: [docs/site-concept.md](docs/site-concept.md).
 | `services/ledger/` | Meal credit ledger (`simpo_ledger`) | First version |
 | `services/orders/` | Residents, menu and food orders (`simpo_orders`) | First version |
 | `firmware/` | Grow unit firmware (MicroPython, ESP32) | First version, untested on hardware |
-| `robotics/` | Robot software: drive logic for the Carrier base, lift logic and tipping estimates for the Lifter, arm reach and pot handling for the Tender, rail driving and crop scanning for the rail trolley, rule checks, heat estimates and handover for the delivery rover, each with a simulator | Started, simulation only |
+| `robotics/` | Robot software: drive logic for the Carrier base, lift logic and tipping estimates for the Lifter, arm reach and pot handling for the Tender, rail driving and crop scanning for the rail trolley, rule checks, heat estimates and handover for the delivery rover, each with a simulator; and floor-use and crane-time estimates for the rack module | Started, simulation only |
 | `hardware/` | Prototype shelf: parts list, drawings, wiring and 3D model | Started |
 | `infra/` | MQTT broker for development; deployment is planned | Started |
 

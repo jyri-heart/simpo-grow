@@ -4,7 +4,7 @@
 const { chromium } = require("playwright");
 const path = require("path");
 
-const SCENES = (process.argv[2] ?? "hall,glasshouse,doorstep").split(",");
+const SCENES = (process.argv[2] ?? "hall,workcell,glasshouse,doorstep").split(",");
 const OUT = process.argv[3] ?? path.join(__dirname, "..", "..", "docs", "images");
 const EXTRA = process.argv[4] ?? ""; // e.g. "&from=0,-8,6&at=0,2,1" to try a camera
 
