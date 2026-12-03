@@ -1,0 +1,13 @@
+[project]
+name = "simpo-crane"
+version = "0.1.0"
+description = "Space use of a rack module and travel-time estimates for its stacker crane"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+simpo-crane-sim = "simpo_crane.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

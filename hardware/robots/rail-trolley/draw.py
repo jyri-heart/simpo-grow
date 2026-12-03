@@ -266,6 +266,148 @@ def drawing():
     (OUT / "coverage.svg").write_text("\n".join([*sheet.parts, "</svg>"]) + "\n")
 
 
+def guide_drawing():
+    """The overhead guide: a section through the channel, and the mouth seen from above."""
+    w, h = 1200, 640
+    out = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-labelledby="t d">',
+        '<title id="t">Overhead guide rail of the rail trolley</title>',
+        '<desc id="d">Left: cross-section of the guide channel with the roller on the mast top inside it. Right: the flared mouth of the channel seen from above, where the roller enters after the trolley has climbed the ramp.</desc>',
+        f'<rect width="{w}" height="{h}" fill="{PAPER}"/>',
+        f'<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="{PRINTED}"/></marker></defs>',
+    ]
+
+    def text(x, y, content, size=12.5, weight=400, anchor="start", fill=INK):
+        out.append(
+            f'<text x="{x:.0f}" y="{y:.0f}" {FONT} font-size="{size}" font-weight="{weight}" text-anchor="{anchor}" fill="{fill}">{content}</text>'
+        )
+
+    def shape(d, fill="none", stroke=INK, width=1.2, extra=""):
+        out.append(
+            f'<path d="{d}" fill="{fill}" stroke="{stroke}" stroke-width="{width}" {extra}/>'
+        )
+
+    def dim(x1, y1, x2, y2):
+        shape(f"M{x1:.0f} {y1:.0f}L{x2:.0f} {y2:.0f}", stroke=GREY, width=1)
+        for x, y in ((x1, y1), (x2, y2)):
+            out.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="2.2" fill="{GREY}"/>')
+
+    text(40, 44, "Overhead guide rail: what keeps the trolley upright", 24, 600)
+    text(
+        40,
+        68,
+        "A steel channel above the path, open downwards. A roller on the mast top runs inside it and carries no weight.",
+        14,
+        fill=GREY,
+    )
+
+    # ---- left: section across the path, 3 px per mm
+    text(40, 112, "Section across the path", 16, 600)
+    s, cx, edge = 3.0, 330, 330  # scale, centre line, and the channel's lower edge
+    half, deep, wall = 30 * s, 50 * s, 3 * s
+    top = edge - deep
+    shape(
+        f"M{cx - half - wall} {edge}V{top - wall}H{cx + half + wall}V{edge}H{cx + half}V{top}H{cx - half}V{edge}Z",
+        fill=FRAME,
+    )
+    shape(f"M{cx} {top - wall}V{top - wall - 40}", width=3)
+    text(cx + 10, top - wall - 22, "hanger rod to the roof", 12, fill=GREY)
+    bar = edge + 11 * s  # top face of the mast's top bar
+    roller_low, roller_high = bar - 14 * s, bar - 44 * s
+    r = 25 * s
+    out.append(
+        f'<rect x="{cx - r}" y="{roller_high}" width="{2 * r}" height="{30 * s}" rx="11" fill="{PRINTED}" stroke="{INK}" stroke-width="1.2"/>'
+    )
+    out.append(
+        f'<rect x="{cx - 8 * s}" y="{roller_low}" width="{16 * s}" height="{6 * s}" fill="{PRINTED}" stroke="{INK}" stroke-width="1.2"/>'
+    )
+    out.append(
+        f'<rect x="{cx - 35 * s}" y="{bar - 8 * s}" width="{70 * s}" height="{8 * s}" fill="{PRINTED}" stroke="{INK}" stroke-width="1.2"/>'
+    )
+    shape(f"M{cx} {roller_high - 10}V{bar + 18}", stroke=DRIVE, width=4)
+    out.append(
+        f'<rect x="{cx - 50 * s}" y="{bar}" width="{100 * s}" height="{20 * s}" fill="{FRAME}" stroke="{INK}" stroke-width="1.2"/>'
+    )
+    for side in (-1, 1):
+        out.append(
+            f'<rect x="{cx + side * 40 * s - 10 * s}" y="{bar + 20 * s}" width="{20 * s}" height="50" fill="{FRAME}" stroke="{INK}" stroke-width="1.2"/>'
+        )
+    text(
+        cx,
+        bar + 20 * s + 70,
+        "mast top bar and uprights (drawn closer together than they are)",
+        12,
+        anchor="middle",
+        fill=GREY,
+    )
+    right = cx + half + wall + 14
+    text(right + 26, top + 30, "17 mm of headroom", 12, 600, fill=GREY)
+    dim(right + 14, top, right + 14, roller_high)
+    text(right, roller_high + 40, "guide-roller, printed,", 12.5, 600, fill=PRINTED)
+    text(right, roller_high + 56, "50 across, on two 608 bearings", 12.5, fill=PRINTED)
+    text(right, edge + 4, "channel: 60 wide inside, 50 deep", 12, 600, fill=GREY)
+    text(cx + 35 * s + 12, bar - 8, "guide-mount, printed", 12.5, 600, fill=PRINTED)
+    left = cx - half - wall - 14
+    dim(cx - half, roller_high + 20, cx - r, roller_high + 20)
+    text(left, roller_high + 24, "5 mm of play each side", 12, 600, "end", GREY)
+    dim(left, edge, left, bar)
+    text(left - 10, (edge + bar) / 2 + 4, "11 mm under the channel", 12, 600, "end", GREY)
+
+    # ---- right: the mouth seen from above, 0.55 px per mm, travel to the right
+    text(700, 112, "The mouth, seen from above", 16, 600)
+    k, mx, my = 0.55, 880, 230  # scale, start of the flare, centre line
+    flare, wide, narrow = 400 * k, 80 * k, 30 * k
+    end = 1160
+    for side in (-1, 1):
+        shape(f"M{mx} {my + side * wide}L{mx + flare} {my + side * narrow}H{end}", width=3)
+    shape(f"M{mx - 150} {my}H{end}", stroke=GREY, width=1, extra='stroke-dasharray="6 5"')
+    out.append(
+        f'<circle cx="{mx + 50}" cy="{my + 18}" r="{25 * k}" fill="{PRINTED}" stroke="{INK}" stroke-width="1.2"/>'
+    )
+    shape(
+        f"M{mx - 60} {my + 18}H{mx + 26}", stroke=PRINTED, width=2.5, extra='marker-end="url(#a)"'
+    )
+    dim(mx - 14, my - wide, mx - 14, my + wide)
+    text(mx - 24, my - wide - 8, "mouth 160 wide", 12, 600, "end", GREY)
+    dim(mx, my + wide + 22, mx + flare, my + wide + 22)
+    text(mx + flare / 2, my + wide + 42, "flare 400 long", 12, 600, "middle", GREY)
+    text(end, my - narrow - 12, "channel 60 wide", 12, 600, "end", GREY)
+    text(mx - 150, my + 40, "the roller may arrive", 12.5, fill=PRINTED)
+    text(mx - 150, my + 56, "up to 55 mm off centre", 12.5, 600, fill=PRINTED)
+
+    # the same stretch seen from the side: where the ramp ends and the mouth begins
+    text(700, 380, "Where it starts, seen from the side", 16, 600)
+    ry, ramp_top = 440, mx - 500 * k
+    shape(f"M{ramp_top} {ry}H{end}", stroke=RAIL, width=6)
+    shape(f"M{ramp_top - 70} {ry + 16}L{ramp_top} {ry}", width=4)
+    text(ramp_top - 76, ry + 36, "ramp", 12.5, 600, "end", RAIL)
+    text(end, ry - 12, "pipe rail", 12.5, 600, "end", RAIL)
+    shape(f"M{ramp_top} {ry - 26}V{ry + 34}", stroke=GREY, width=1, extra='stroke-dasharray="4 4"')
+    shape(f"M{mx} {ry - 26}V{ry + 34}", stroke=GREY, width=1, extra='stroke-dasharray="4 4"')
+    text(ramp_top, ry - 32, "top of the ramp", 12, 600, "middle", GREY)
+    text(mx, ry - 32, "mouth begins", 12, 600, "middle", GREY)
+    dim(ramp_top, ry + 34, mx, ry + 34)
+    text((ramp_top + mx) / 2, ry + 54, "500", 12, 600, "middle", GREY)
+    text(mx + 14, ry + 38, "the mast is 400 behind the drums, plus 100", 12, fill=GREY)
+
+    notes = [
+        "The mouth starts where the trolley is level again after the ramp. Before that the mast top is lower and swings,",
+        "and the roller is not held: the mast must be all the way down on the ramp.",
+        "The channel has to follow the height of the pipes within about 10 mm, so the hangers need adjusting nuts.",
+    ]
+    for i, line in enumerate(notes):
+        text(40, 548 + i * 19, line, 13)
+    text(
+        40,
+        622,
+        "A proposal. Not built or tested. The channel, hangers and mouth are sheet steel and are not drawn in detail. Sizes in millimetres.",
+        13,
+        fill=GREY,
+    )
+    (OUT / "guide.svg").write_text("\n".join([*out, "</svg>"]) + "\n")
+
+
 if __name__ == "__main__":
     drawing()
-    print(f"wrote coverage.svg to {OUT}")
+    guide_drawing()
+    print(f"wrote coverage.svg and guide.svg to {OUT}")

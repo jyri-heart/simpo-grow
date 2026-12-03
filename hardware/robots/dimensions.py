@@ -40,6 +40,8 @@ PIPE_D, PIPE_GAUGE, PIPE_H = 0.051, 0.55, 0.12  # as in site-concept/dimensions.
 RAIL_DRUM_D, RAIL_ROLLER_D = 0.10, 0.08  # drums beside the drive tyres, rollers at the front
 RAIL_RISE = PIPE_H + PIPE_D / 2 + RAIL_DRUM_D / 2 - WHEEL_D / 2  # lift when it drives on
 TROLLEY_AXLE_X, TROLLEY_ROLLER_X = -0.40, 0.40
+GUIDE_H, GUIDE_W = 2.9, 0.06  # overhead guide channel, as in site-concept/dimensions.py
+GUIDE_ROLLER_D = 0.05  # the roller on the mast top that runs in it
 
 # ---- delivery rover
 ROVER_L, ROVER_W, ROVER_H = 0.72, 0.64, 0.57  # inside the Finnish limits of 0.80, 0.65, 0.80

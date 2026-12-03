@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-labelledby="t d">
-<title id="t">Glasshouse with pipe rails</title><desc id="d">Cross-section of glasshouse crop rows with heating pipes on the floor that double as rails for a robot trolley.</desc>
+<title id="t">Glasshouse with pipe rails</title><desc id="d">Cross-section of glasshouse crop rows with heating pipes on the floor that double as rails for a robot trolley, and an overhead guide rail above each path.</desc>
 <defs><marker id="heat" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#d9480f"/></marker><marker id="ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#1f2733"/></marker><marker id="water" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#2f7fd6"/></marker></defs>
 <rect width="1200" height="600" fill="#fbfaf7"/>
 <text x="40.0" y="44.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="24" font-weight="600" text-anchor="start" fill="#1f2733">Glasshouse: the heating pipes are the rails</text>
@@ -111,7 +111,16 @@
 <circle cx="325.6" cy="508.1" r="4.9" fill="#1f2733"/>
 <path d="M292.0 494.8L320.0 429.0L292.0 429.0L320.0 366.0" fill="none" stroke="#e8590c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
 <rect x="285.0" y="357.6" width="42.0" height="7.0" rx="2" fill="#2a3346" stroke="none" stroke-width="0" />
-<path d="M306.0 357.6L306.0 317.0L276.6 303.0" fill="none" stroke="#e8590c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M293.4 357.6L293.4 327.5L271.0 306.5" fill="none" stroke="#e8590c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M306.0 494.8L306.0 314.9" fill="none" stroke="#2a3346" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M194.0 312.8L194.0 205.0" fill="none" stroke="#8a94a3" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="190.5" y="312.8" width="7.0" height="4.2" rx="0" fill="none" stroke="#1f2733" stroke-width="1.6" />
+<path d="M306.0 312.8L306.0 205.0" fill="none" stroke="#8a94a3" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="302.5" y="312.8" width="7.0" height="4.2" rx="0" fill="none" stroke="#1f2733" stroke-width="1.6" />
+<path d="M418.0 312.8L418.0 205.0" fill="none" stroke="#8a94a3" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="414.5" y="312.8" width="7.0" height="4.2" rx="0" fill="none" stroke="#1f2733" stroke-width="1.6" />
+<path d="M530.0 312.8L530.0 205.0" fill="none" stroke="#8a94a3" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="526.5" y="312.8" width="7.0" height="4.2" rx="0" fill="none" stroke="#1f2733" stroke-width="1.6" />
 <circle cx="64.5" cy="403.1" r="9.1" fill="#5b6474"/>
 <path d="M64.5 415.0L64.5 464.0" fill="none" stroke="#5b6474" stroke-width="14.0" stroke-linejoin="round" stroke-linecap="round" />
 <path d="M61.7 464.0L56.1 520.0" fill="none" stroke="#5b6474" stroke-width="7.7" stroke-linejoin="round" stroke-linecap="round" />
@@ -124,6 +133,8 @@
 <text x="504.0" y="300.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">3</text>
 <circle cx="504.0" cy="170.0" r="10" fill="#1f2733"/>
 <text x="504.0" y="174.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">4</text>
+<circle cx="438.0" cy="314.9" r="10" fill="#1f2733"/>
+<text x="438.0" y="319.1" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">5</text>
 <path d="M362.0 542.0L474.0 542.0" fill="none" stroke="#1f2733" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#ink)" marker-end="url(#ink)"/>
 <text x="418.0" y="558.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1f2733">rows 1.6 m apart</text>
 <path d="M677.0 520.0L677.0 205.0" fill="none" stroke="#1f2733" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#ink)" marker-end="url(#ink)"/>
@@ -146,11 +157,19 @@
 <text x="780.0" y="292.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">4</text>
 <text x="800.0" y="292.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#1f2733">Lamps</text>
 <text x="800.0" y="309.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#5b6474">For the dark season</text>
-<path d="M770 330H1160" stroke="#b9bfc8"/>
-<text x="770.0" y="362.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">Pipe rails are the standard way to heat and work a</text>
-<text x="770.0" y="382.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">modern glasshouse, so the heat loop and the robot</text>
-<text x="770.0" y="402.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">tracks cost one installation, not two.</text>
-<text x="770.0" y="422.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733"></text>
-<text x="770.0" y="442.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">A trolley changes row on a flat concrete path at the</text>
-<text x="770.0" y="462.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">end of the rows, where it drives on its own wheels.</text>
+<circle cx="780.0" cy="332.0" r="10" fill="#1f2733"/>
+<text x="780.0" y="336.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">5</text>
+<text x="800.0" y="336.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#1f2733">Overhead guide rail</text>
+<text x="800.0" y="353.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#5b6474">At 2.9 m. A roller on the trolley runs in it</text>
+<path d="M770 364H1160" stroke="#b9bfc8"/>
+<text x="770.0" y="392.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">Pipe rails are the standard way to heat and work a</text>
+<text x="770.0" y="412.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">modern glasshouse, so the heat loop and the robot</text>
+<text x="770.0" y="432.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">tracks cost one installation, not two.</text>
+<text x="770.0" y="452.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733"></text>
+<text x="770.0" y="472.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">A trolley changes row on a flat concrete path at the</text>
+<text x="770.0" y="492.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">end of the rows, where it drives on its own wheels.</text>
+<text x="770.0" y="512.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733"></text>
+<text x="770.0" y="532.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">The guide rail carries no weight. It holds the top of</text>
+<text x="770.0" y="552.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">the trolley, so a tall machine on a narrow rail cannot</text>
+<text x="770.0" y="572.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">tip over.</text>
 </svg>

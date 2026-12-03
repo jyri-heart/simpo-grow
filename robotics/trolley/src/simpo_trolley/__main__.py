@@ -9,7 +9,17 @@ import sys
 
 from simpo_lifter.stability import assess
 
-from simpo_trolley.geometry import ON_FLOOR, ON_RAIL, RAIL_RISE, tyre_clearance_over_supports
+from simpo_trolley.geometry import (
+    GUIDE_H,
+    GUIDE_RATED_N,
+    ON_FLOOR,
+    ON_RAIL,
+    RAIL_RISE,
+    guide_force,
+    guide_play,
+    lean_in_guide_deg,
+    tyre_clearance_over_supports,
+)
 from simpo_trolley.scout import Camera, estimate_minutes, pass_heights, rail_speed_for
 from simpo_trolley.sim import RailWorld
 
@@ -39,6 +49,26 @@ def print_stability() -> None:
                 f" {s.tipping_angle_deg():6.0f} deg {s.tipping_speed():7.2f} m/s"
                 f" {allowed:10.2f} m/s"
             )
+    g = ON_RAIL
+    top = assess(g.lift_max, g.rated_load, g)
+    lean = lean_in_guide_deg()
+    print(
+        f"with the overhead guide at {GUIDE_H:.2f} m the mast top has "
+        f"{guide_play() * 1000:.0f} mm of play:"
+    )
+    print(
+        f"  the trolley can lean {lean:.1f} deg at most, "
+        f"against {top.tipping_angle_deg():.0f} deg to tip"
+    )
+    print("  force on the guide roller if the trolley balances on one pipe and is pushed sideways:")
+    for push, height, what in (
+        (0, 0, "its own lean only"),
+        (100, 2.4, "a plant catches the tool plate, 100 N at 2.4 m"),
+        (200, 1.5, "a person leans on the mast, 200 N at 1.5 m"),
+    ):
+        force = guide_force(push, height, lean, top.mass, top.cg_z)
+        verdict = "ok" if force <= GUIDE_RATED_N else "OVER the rating"
+        print(f"  {what:<48} {force:5.0f} N of {GUIDE_RATED_N:.0f} N  {verdict}")
 
 
 def main() -> None:

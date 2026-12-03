@@ -36,6 +36,13 @@ DRUM_D, DRUM_W = 100.0, 50.0
 ROLLER_D, ROLLER_W = 80.0, 47.5
 FLANGE_EXTRA, FLANGE_W = 15.0, 7.5  # how far the flange stands out from the tread, and its width
 
+# ---- Overhead guide: these follow hardware/site-concept/dimensions.py
+GUIDE_W = 60.0  # inside width of the guide channel
+GUIDE_ROLLER_D, GUIDE_ROLLER_H = 50.0, 30.0
+GUIDE_AXLE_OFFSET = 35.0  # the roller's axle stands this far in front of the mast's top bar
+TOP_BAR_W = 40.0  # the mast's top bar, a 20 x 40 profile lying flat
+SLOT_PITCH = 20.0  # between the two slots in its top face
+
 # ---- Tool interface v0, as on the Carrier
 TOOL_PLATE = 180.0
 TOOL_BOLT_SQUARE = 150.0
@@ -192,6 +199,49 @@ def camera_bar():
     return bar
 
 
+def guide_roller():
+    """Runs inside the overhead guide channel and keeps the trolley upright.
+
+    A plain wheel on two 608 bearings, on a vertical M8 bolt. Rounded at both ends so that
+    it finds its way into the mouth of the channel. Print one, either end down.
+    """
+    roller = cq.Workplane("XY").circle(GUIDE_ROLLER_D / 2).extrude(GUIDE_ROLLER_H)
+    roller = roller.edges().chamfer(4.0)
+    roller = roller.cut(cq.Workplane("XY").circle(AXLE_D / 2 + 2).extrude(GUIDE_ROLLER_H))
+    seat = cq.Workplane("XY").circle(BEARING_D / 2 + FIT / 4).extrude(BEARING_W)
+    roof = (
+        cq.Workplane("XY")
+        .workplane(offset=BEARING_W)
+        .circle(BEARING_D / 2 + FIT / 4)
+        .workplane(offset=BEARING_D / 2 - AXLE_D / 2 - 2)
+        .circle(AXLE_D / 2 + 2)
+        .loft()
+    )
+    return roller.cut(seat).cut(roof).cut(seat.translate((0, 0, GUIDE_ROLLER_H - BEARING_W)))
+
+
+def guide_mount():
+    """Bolts flat onto the mast's top bar and holds the guide roller's axle beside it.
+
+    Four M5 bolts into the bar's two slots. The axle is an M8 bolt down through the roller
+    and the boss, with its nut under the part of the plate that overhangs the bar. Print one,
+    plate down.
+    """
+    length, width, thickness = TOP_BAR_W + 30.0, 70.0, 8.0
+    plate = _plate(length, width, thickness).translate((15.0, 0, 0))
+    boss = (
+        cq.Workplane("XY")
+        .workplane(offset=thickness)
+        .center(GUIDE_AXLE_OFFSET, 0)
+        .circle(8.0)
+        .extrude(6.0)
+    )
+    mount = plate.union(boss)
+    slots = [(x, y) for x in (-SLOT_PITCH / 2, SLOT_PITCH / 2) for y in (-25.0, 25.0)]
+    mount = _drill(mount, slots, BOLT_D, thickness)
+    return _drill(mount, [(GUIDE_AXLE_OFFSET, 0)], AXLE_D, thickness + 6.0)
+
+
 def parts():
     """Every part, oriented for printing, as name -> (shape, quantity, purpose)."""
     return {
@@ -200,6 +250,8 @@ def parts():
         "roller-bracket": (roller_bracket(), 2, "Hangs a front roller under the chassis"),
         "head-plate": (head_plate(), 1, "Fits the camera post to the tool interface"),
         "camera-bar": (camera_bar(), 1, "Carries the two cameras"),
+        "guide-roller": (guide_roller(), 1, "Runs in the overhead guide channel"),
+        "guide-mount": (guide_mount(), 1, "Holds the guide roller on the mast top"),
     }
 
 

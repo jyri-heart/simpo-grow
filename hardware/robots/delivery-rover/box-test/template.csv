@@ -1,0 +1,6 @@
+# Copy this file once per run and fill it in. Lines starting with # describe the run.
+# contents_kg: 0.5
+# heat_capacity_kj_per_kg_k: 4.19
+# ambient_c: -5
+# notes: one 0.5 kg jar of water, box at room temperature, lid never opened
+minutes,temp_c

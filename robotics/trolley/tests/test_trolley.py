@@ -7,12 +7,17 @@ from simpo_lifter.stability import assess
 from simpo_trolley.__main__ import CROP_BOTTOM, CROP_TOP, scan_row
 from simpo_trolley.geometry import (
     DRUM_R,
+    GUIDE_H,
+    GUIDE_RATED_N,
+    GUIDE_ROLLER_Z,
     ON_FLOOR,
     ON_RAIL,
     PIPE_TOP,
     RAIL_RISE,
     ROLLER_R,
     TYRE_R,
+    guide_force,
+    lean_in_guide_deg,
     tyre_clearance_over_supports,
 )
 from simpo_trolley.rail import END_MARGIN, MAX_ACCEL, MAX_SPEED, RailDrive
@@ -149,3 +154,22 @@ def test_scan_photographs_every_height_along_the_whole_row_and_returns():
 def test_time_estimate_is_close_to_the_simulated_scan():
     world, _, _, heights = scan_row()
     assert estimate_minutes(world.rail_length, heights) == pytest.approx(world.time / 60, rel=0.35)
+
+
+def test_overhead_guide_keeps_the_lean_far_below_the_tipping_angle():
+    top = assess(ON_RAIL.lift_max, ON_RAIL.rated_load, ON_RAIL)
+    assert lean_in_guide_deg() < 0.5
+    assert lean_in_guide_deg() < top.tipping_angle_deg() / 20
+    # the guide is over heads and over everything the mast carries
+    assert GUIDE_H > 2.2
+    assert GUIDE_ROLLER_Z > ON_RAIL.lift_max + ON_RAIL.load_above
+
+
+def test_guide_roller_carries_a_snagged_plant_or_a_leaning_person_within_its_rating():
+    top = assess(ON_RAIL.lift_max, ON_RAIL.rated_load, ON_RAIL)
+    lean = lean_in_guide_deg()
+    assert guide_force(0, 0, lean, top.mass, top.cg_z) < 5
+    assert guide_force(100, 2.4, lean, top.mass, top.cg_z) < GUIDE_RATED_N
+    assert guide_force(200, 1.5, lean, top.mass, top.cg_z) < GUIDE_RATED_N
+    # a push low down loads the guide less than the same push high up
+    assert guide_force(100, 0.5) < guide_force(100, 2.4) < 100

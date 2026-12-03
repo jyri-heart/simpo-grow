@@ -58,3 +58,8 @@ BAY_ROWS = 5
 BAY_LEN = 12.0  # length of crop row shown in the detailed model
 PATH_W = 3.0  # concrete path across the row ends
 PLANT_SPACING = 0.5
+
+# ---- overhead guide rail above every glasshouse path: nothing on the pipe rail can tip over
+GUIDE_H = 2.9  # underside of the guide channel above the floor: over heads, over the v0 mast
+GUIDE_W = 0.06  # inside width of the channel; the roller on the machine is a little narrower
+GUIDE_HANGER_PITCH = 2.0

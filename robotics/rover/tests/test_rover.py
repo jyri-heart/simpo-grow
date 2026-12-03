@@ -1,14 +1,16 @@
 import math
 from dataclasses import replace
+from pathlib import Path
 
 import pytest
+from simpo_rover import boxtest
 from simpo_rover.__main__ import PATH
 from simpo_rover.geometry import ROVER
 from simpo_rover.handover import MAX_TRIES, OPEN_S, WAIT_S, Lid
 from simpo_rover.rules import violations
 from simpo_rover.sim import DT, Leg, Recipient, Trip
 from simpo_rover.supervisor import STOP_WITHIN_M, Supervisor, speed_for_slope
-from simpo_rover.thermal import COLD_LIMIT, HOT_LIMIT, THERMOBOX
+from simpo_rover.thermal import COLD_LIMIT, HOT_LIMIT, THERMOBOX, WATER_HEAT
 
 
 def test_the_design_is_inside_the_limits_for_a_light_goods_carrier():
@@ -186,3 +188,80 @@ def test_a_lost_link_pauses_the_trip_and_it_carries_on_when_the_link_returns():
     assert broken.run() == "handed over"
     assert broken.paused > 20
     assert broken.time > steady.time + 20
+
+
+def cooling_run(loss, kg=0.5, start=75.0, ambient=-5.0, minutes=40, step=2, noise=0.0):
+    """The text of a run file for water cooling in a box with the given loss, in W/K."""
+    rate = loss / (kg * WATER_HEAT * 1000)
+    lines = [
+        f"# contents_kg: {kg}",
+        f"# ambient_c: {ambient}",
+        "# notes: synthetic",
+        "minutes,temp_c",
+    ]
+    for i, minute in enumerate(range(0, minutes + 1, step)):
+        wobble = noise * (1 if i % 2 else -1)
+        temperature = ambient + (start - ambient) * math.exp(-rate * minute * 60) + wobble
+        lines.append(f"{minute},{temperature:.2f}")
+    return "\n".join(lines)
+
+
+def test_a_measured_run_gives_back_the_loss_that_made_it():
+    run = boxtest.parse(cooling_run(loss=0.9), "one-portion")
+    result = boxtest.analyse(run)
+    assert result.loss == pytest.approx(0.9, rel=0.01)
+    assert result.fit > 0.999
+    assert result.leak_factor == pytest.approx(
+        THERMOBOX.leak_factor * 0.9 / THERMOBOX.loss, rel=0.01
+    )
+    predicted = replace(THERMOBOX, leak_factor=result.leak_factor).hold_minutes(
+        0.5, 75, -5, HOT_LIMIT, ballast_kg=0
+    )
+    # the box model counts food at 3.6 kJ/kg/K and the run was water, hence the ratio
+    assert result.crossed_at_min == pytest.approx(predicted * WATER_HEAT / 3.6, rel=0.03)
+
+
+def test_noisy_readings_still_fit_and_a_run_that_never_crosses_says_so():
+    result = boxtest.analyse(boxtest.parse(cooling_run(loss=1.2, noise=0.3)))
+    assert result.loss == pytest.approx(1.2, rel=0.05)
+    short = boxtest.analyse(boxtest.parse(cooling_run(loss=0.5, kg=4.0, minutes=10)))
+    assert short.crossed_at_min is None
+
+
+def test_chilled_runs_are_judged_against_the_cold_limit():
+    run = boxtest.parse(cooling_run(loss=1.0, start=3.0, ambient=24.0, minutes=20, step=1))
+    result = boxtest.analyse(run)
+    assert result.limit == COLD_LIMIT
+    assert result.loss == pytest.approx(1.0, rel=0.02)
+    assert 0 < result.crossed_at_min < 10
+
+
+def test_run_files_with_mistakes_are_refused_with_the_reason():
+    with pytest.raises(ValueError, match="contents_kg"):
+        boxtest.parse("# ambient_c: 2\nminutes,temp_c\n0,70\n2,68\n4,66")
+    with pytest.raises(ValueError, match="line 4"):
+        boxtest.parse("# contents_kg: 1\n# ambient_c: 2\n0,70\n2,warm\n4,66")
+    with pytest.raises(ValueError, match="increase"):
+        boxtest.parse("# contents_kg: 1\n# ambient_c: 2\n0,70\n2,68\n2,66")
+    with pytest.raises(ValueError, match="did not drift"):
+        boxtest.analyse(boxtest.parse("# contents_kg: 1\n# ambient_c: 2\n0,60\n2,62\n4,64"))
+
+
+def test_outside_temperature_can_be_logged_per_reading_and_the_template_parses():
+    text = "# contents_kg: 0.5\nminutes,temp_c,ambient_c\n0,75,-4\n2,72,-6\n4,69.5,-5"
+    assert boxtest.parse(text).ambient == pytest.approx(-5.0)
+    template = Path(__file__).parents[3] / "hardware/robots/delivery-rover/box-test/template.csv"
+    with pytest.raises(ValueError, match="three readings"):
+        boxtest.load(template)
+
+
+def test_report_flags_a_run_the_one_lump_model_does_not_describe():
+    good = boxtest.parse(cooling_run(loss=1.0), "good")
+    lines = ["# contents_kg: 0.5", "# ambient_c: -5", "minutes,temp_c"]
+    lines += [
+        f"{m},{t}" for m, t in [(0, 75), (2, 60), (4, 58), (6, 57), (8, 56.5), (10, 50), (12, 49)]
+    ]
+    odd = boxtest.parse("\n".join(lines), "odd")
+    text = boxtest.report([good, odd])
+    assert "poor fit in: odd" in text
+    assert "leak_factor=" in text

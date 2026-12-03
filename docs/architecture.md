@@ -67,7 +67,8 @@ flowchart LR
 - **Robots** (`robotics`). ROS 2 (Python). A family of five robot types built from shared
   modules: Carrier, Tender, Lifter, rail trolley and delivery rover. See
   [the robot concept](robots.md). All five have detailed
-  designs and software tested in simulation; nothing is built yet.
+  designs and software tested in simulation; nothing is built yet. `robotics/crane` holds
+  planning estimates for the rack module: floor use and crane trip times.
 - **Operator dashboard.** A web page served by the API: live readings, actuator states and
   24-hour charts for every unit. Plain JavaScript with no build step.
 - **Resident app.** A phone-first web page served by the API at `/app/`: credit balance,
