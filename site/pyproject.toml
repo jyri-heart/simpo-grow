@@ -1,0 +1,16 @@
+[project]
+name = "simpo-site"
+version = "0.1.0"
+description = "A coarse year-long simulation of a whole site: weather, heat, crops, kitchen, orders and delivery"
+requires-python = ">=3.12"
+dependencies = ["simpo-crane"]
+
+[project.scripts]
+simpo-site-sim = "simpo_site.__main__:main"
+
+[tool.uv.sources]
+simpo-crane = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
