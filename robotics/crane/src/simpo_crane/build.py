@@ -13,25 +13,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 
+from simpo_crane.cassette import Frame
 from simpo_crane.crane import Crane, slots, station, times
 from simpo_crane.layout import BASE, Module
-
-
-@dataclass(frozen=True)
-class Cassette:
-    """One level of one rack position, as a part the crane can carry."""
-
-    frame_kg: float = 14.0  # two folded steel side rails and three cross members
-    lamp_kg_per_m2: float = 2.5  # LED bars and their driver, per square metre lit
-    gutter_kg: float = 4.0  # drain gutter, feed pipe, valve
-    plugs_kg: float = 1.5  # one water coupling pair and one power and data plug
-
-    def mass(self, module: Module = BASE) -> float:
-        lamps = self.lamp_kg_per_m2 * module.tray_l * module.tray_d
-        return self.frame_kg + lamps + self.gutter_kg + self.plugs_kg
-
-
-TRAY_FULL_KG = 90.0  # a planted tray with water, our assumption: what the crane must carry
 
 
 @dataclass(frozen=True)
@@ -101,7 +85,7 @@ def plan(
     module: Module = BASE,
     crane: Crane | None = None,
     build: Build | None = None,
-    cassette: Cassette | None = None,
+    cassette: Frame | None = None,
 ) -> Plan:
     crane, b = crane or Crane(), build or Build()
     # Lamps hang under the cassette above, so the top tray needs one more cassette over it.
@@ -123,7 +107,7 @@ def plan(
     return Plan(
         cassettes=cassettes,
         trays=module.trays,
-        cassette_kg=(cassette or Cassette()).mass(module),
+        cassette_kg=(cassette or Frame()).mass(module),
         crane_s_per_cassette=per_cassette,
         crane_h=cassette_h + tray_h,
         supply_h=supply_h,

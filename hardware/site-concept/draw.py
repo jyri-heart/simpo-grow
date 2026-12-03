@@ -692,7 +692,7 @@ def level_cassette():
         130,
         [
             (1, "Side rails", "The tray stands on them. Same pockets underneath as a tray."),
-            (2, "Lamp bars", "Hang under the cassette and light the tray below."),
+            (2, "Lamp bars", "Light the tray below. In the 3D model they sit inside the frame."),
             (3, "Gutter and feed", "Water in at the back, drain out the same way."),
             (4, "Hooks in tapered pockets", "The cassette centres itself as it is lowered."),
             (5, "Water coupling", "Closes on both sides when apart. Mates on the way down."),

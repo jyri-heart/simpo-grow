@@ -2,7 +2,8 @@
 
 Prints how long the crane takes and whether one crane and one work cell keep up.
 With `--space` it compares the floor use of different module shapes instead, and with
-`--build` it estimates how long the crane would take to fit out its own module.
+`--build` it estimates how long the crane would take to fit out its own module. With
+`--cassette` it sizes the frame of the level cassette.
 """
 
 from __future__ import annotations
@@ -10,7 +11,9 @@ from __future__ import annotations
 import sys
 from dataclasses import replace
 
-from simpo_crane.build import TRAY_FULL_KG, Build, plan, upright_frames
+from simpo_crane.build import Build, plan, upright_frames
+from simpo_crane.cassette import TRAY_FULL_KG, Frame, check
+from simpo_crane.cassette import table as cassette_table
 from simpo_crane.crane import Crane, day, times
 from simpo_crane.layout import BASE, VARIANTS, table
 
@@ -84,7 +87,29 @@ def print_build() -> None:
     )
 
 
+def print_cassette() -> None:
+    c = check()
+    span = BASE.tray_l + BASE.position_gap
+    print(f"level cassette under a {TRAY_FULL_KG:.0f} kg tray, hooks {span} m apart")
+    print(cassette_table())
+    print()
+    f = Frame()
+    print(
+        f"chosen: two {c.beam.name} beams; frame {f.frame_kg():.0f} kg, "
+        f"cassette {c.cassette_kg:.0f} kg with lamps, gutter and plugs"
+    )
+    print(
+        f"sag {c.sag_mm:.1f} mm in the middle, {c.end_slope_mm_per_m:.1f} mm per metre at the "
+        f"hooks; {c.stress_mpa:.0f} MPa when a tray is set down, {c.safety:.1f} times below yield"
+    )
+    heavy = check(tray_kg=150)
+    print(f"with a 150 kg tray: sag {heavy.sag_mm:.1f} mm, {heavy.safety:.1f} times below yield")
+
+
 def main() -> None:
+    if "--cassette" in sys.argv:
+        print_cassette()
+        return
     if "--build" in sys.argv:
         print_build()
         return

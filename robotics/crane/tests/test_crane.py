@@ -132,9 +132,36 @@ def test_fit_out_needs_one_cassette_more_than_trays_in_every_column():
 
 
 def test_a_cassette_is_lighter_than_a_full_tray():
-    from simpo_crane.build import TRAY_FULL_KG, Cassette
+    from simpo_crane.cassette import TRAY_FULL_KG, Frame
 
-    assert 15 < Cassette().mass(BASE) < TRAY_FULL_KG / 2
+    assert 20 < Frame().mass(BASE) < TRAY_FULL_KG / 2
+
+
+def test_tube_section_values_match_hand_calculation():
+    from simpo_crane.cassette import Tube
+
+    tube = Tube(60, 40, 2)
+    assert tube.area == pytest.approx(384)
+    assert tube.inertia == pytest.approx((40 * 60**3 - 36 * 56**3) / 12)
+    assert tube.kg_per_m == pytest.approx(3.01, abs=0.01)
+
+
+def test_the_chosen_frame_is_stiff_and_strong_enough():
+    from simpo_crane.cassette import check
+
+    c = check()
+    assert c.ok()
+    assert c.sag_mm < 5 and c.safety > 3
+    assert check(tray_kg=150).sag_mm > c.sag_mm
+
+
+def test_a_deeper_beam_sags_less_and_aluminium_more_than_steel():
+    from simpo_crane.cassette import ALUMINIUM, Frame, Tube, check
+
+    assert check(Frame(beam=Tube(80, 40, 2))).sag_mm < check(Frame(beam=Tube(60, 40, 2))).sag_mm
+    soft = check(Frame(beam=Tube(60, 40, 2, ALUMINIUM)))
+    assert soft.sag_mm > 2.5 * check().sag_mm
+    assert not check(Frame(beam=Tube(40, 40, 2))).ok()
 
 
 def test_the_crane_saves_hand_work_but_people_still_build_the_frame():
