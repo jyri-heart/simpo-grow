@@ -33,7 +33,7 @@ class DataCentre:
 
 @dataclass(frozen=True)
 class Glasshouse:
-    floor_m2: float = 3500.0
+    floor_m2: float = 3000.0
     cover_ratio: float = 1.25  # glass area per floor area, walls and roof slopes included
     u_day: float = 6.0  # W per m2 of glass per degree, single glass
     u_night: float = 3.5  # with the energy screen closed

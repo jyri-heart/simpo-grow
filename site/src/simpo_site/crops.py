@@ -27,6 +27,7 @@ class Crop:
     protein_g_per_kg: float
     keeps_days: int  # how long the harvest keeps in cold storage
     visits: float = 3.0  # rack crops: times a tray comes to the work cell per cycle
+    levels: int = 1  # rack levels of height the crop takes: tall crops take two
 
     @property
     def yearly_kg_per_m2(self) -> float:
@@ -53,14 +54,31 @@ def crop(name: str) -> Crop:
 
 
 _LIST = (
-    # name, space, light, lit h, g/mol, cycle, kcal/kg, protein g/kg, keeps, visits
-    Crop("lettuce", "rack", 14, 16, 16.0, 35, 150, 13, 7),
-    Crop("leafy greens", "rack", 14, 16, 12.0, 30, 250, 28, 6),
-    Crop("herbs", "rack", 16, 16, 9.0, 35, 230, 30, 7),
-    Crop("dwarf beans", "rack", 20, 16, 3.0, 65, 310, 18, 6, 4.0),
-    Crop("potato", "rack", 22, 16, 9.0, 95, 770, 20, 120, 2.0),
+    # name, space, light, lit h, g/mol, cycle, kcal/kg, protein g/kg, keeps, visits, levels
+    Crop("lettuce", "rack", 15, 16, 12.0, 30, 150, 14, 7),
+    Crop("leafy greens", "rack", 17, 16, 4.5, 30, 230, 29, 6),  # spinach; kale and pak choi
+    Crop("herbs", "rack", 16, 16, 6.0, 35, 230, 32, 7),  # basil; the rate is our guess
+    Crop("bush beans", "rack", 24, 16, 5.0, 80, 310, 18, 6, 4.0, 2),
+    Crop("potato", "rack", 28, 16, 3.7, 120, 770, 20, 120, 2.0, 2),
     Crop("tomato", "glasshouse", 25, 18, 8.5, 60, 180, 9, 10),
-    Crop("cucumber", "glasshouse", 25, 18, 14.0, 30, 120, 7, 10),
-    Crop("sweet pepper", "glasshouse", 25, 18, 4.0, 75, 270, 10, 14),
+    Crop("cucumber", "glasshouse", 25, 18, 14.0, 30, 150, 7, 10),
+    Crop("sweet pepper", "glasshouse", 25, 18, 4.0, 85, 280, 10, 14),
 )
 CROPS = {c.name: c for c in _LIST}
+
+
+@dataclass(frozen=True)
+class Mushroom:
+    """Grown in the dark on bought-in compost or straw. No light, so no rate per mole."""
+
+    name: str = "mushrooms"
+    kg_per_shelf_m2_year: float = 115.0  # Finnish growers' average
+    kcal_per_kg: float = 220.0
+    protein_g_per_kg: float = 31.0
+    keeps_days: int = 6
+    cycle_days: int = 45  # filling a room to the first flush
+    kwh_per_kg: float = 2.2  # one grower's figure, not verified
+    substrate_kg_per_kg: float = 4.0  # our guess: no figure found
+
+
+MUSHROOM = Mushroom()

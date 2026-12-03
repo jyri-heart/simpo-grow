@@ -13,7 +13,13 @@ from dataclasses import dataclass, field, replace
 from simpo_crane.crane import times
 from simpo_crane.layout import BASE, Module
 
-from simpo_site.crops import LAMP_REACHES_CROP, LED_MOL_PER_KWH, SUN_MOL_PER_KWH, crop
+from simpo_site.crops import (
+    LAMP_REACHES_CROP,
+    LED_MOL_PER_KWH,
+    MUSHROOM,
+    SUN_MOL_PER_KWH,
+    crop,
+)
 from simpo_site.heat import DataCentre, Glasshouse, HallCooling
 from simpo_site.kitchen import Kitchen
 from simpo_site.weather import Hour, year
@@ -29,19 +35,20 @@ class Site:
     cooling: HallCooling = field(default_factory=HallCooling)
     kitchen: Kitchen = field(default_factory=Kitchen)
     # ---- growing
-    modules: int = 8
+    modules: int = 2
     module: Module = BASE
     rack_plan: tuple[tuple[str, float], ...] = (
-        ("lettuce", 0.35),
+        ("lettuce", 0.45),
         ("leafy greens", 0.30),
         ("herbs", 0.05),
-        ("potato", 0.30),
+        ("potato", 0.20),
     )
     glass_plan: tuple[tuple[str, float], ...] = (
-        ("tomato", 0.5),
-        ("cucumber", 0.3),
-        ("sweet pepper", 0.2),
+        ("cucumber", 0.45),
+        ("tomato", 0.40),
+        ("sweet pepper", 0.15),
     )
+    mushroom_shelf_m2: float = 300.0  # shelves in a dark room
     glass_crop_share: float = 0.9  # the rest of the glasshouse floor is paths and headers
     glass_lamp_kw_per_m2: float = 0.10  # installed lamp power over the crop
     hall_heat_to_glasshouse: bool = False  # pipe the rack halls' spare heat to the glasshouse
@@ -51,12 +58,12 @@ class Site:
     work_minutes: float = 10.0
     work_hours: float = 20.0
     # ---- kitchen and orders
-    residents: int = 2000
+    residents: int = 2500
     meals_per_resident: float = 1.0  # meals ordered per resident per day
     produce_g_per_meal: float = 350.0  # our own produce in one meal
     meal_kcal: float = 700.0
     # ---- delivery
-    rovers: int = 40
+    rovers: int = 80
     trip_m: float = 600.0  # one way, on average
     rover_kmh: float = 5.0
     handover_min: float = 4.0
@@ -67,6 +74,11 @@ class Site:
     @property
     def canopy_m2(self) -> float:
         return self.modules * self.module.canopy
+
+    @property
+    def rack_areas(self) -> list:
+        """Each rack crop and its canopy. A crop that takes two levels gets half the area."""
+        return [(crop(n), self.canopy_m2 * share / crop(n).levels) for n, share in self.rack_plan]
 
     @property
     def glass_crop_m2(self) -> float:
@@ -82,10 +94,7 @@ class Site:
     @property
     def trays_wanted_per_day(self) -> float:
         tray_m2 = self.module.tray_l * self.module.tray_d
-        return sum(
-            self.canopy_m2 * share / tray_m2 * crop(name).visits / crop(name).cycle_days
-            for name, share in self.rack_plan
-        )
+        return sum(area / tray_m2 * c.visits / c.cycle_days for c, area in self.rack_areas)
 
     @property
     def trip_minutes(self) -> float:
@@ -176,7 +185,7 @@ def simulate(
     site = site or Site()
     hours = hours or year()
     g, dc = site.glasshouse, site.data_centre
-    racks = [(crop(name), site.canopy_m2 * share) for name, share in site.rack_plan]
+    racks = site.rack_areas
     glass = [(crop(name), site.glass_crop_m2 * share) for name, share in site.glass_plan]
     handling = min(1.0, site.trays_handled_per_day / max(site.trays_wanted_per_day, 1e-9))
     lamp_mol_per_h = site.glass_lamp_kw_per_m2 * LED_MOL_PER_KWH * LAMP_REACHES_CROP
@@ -241,6 +250,12 @@ def simulate(
         for name, kg in d.harvest_kg.items():
             c = crop(name)
             stock.append([count + c.keeps_days, kg, c.kcal_per_kg, c.protein_g_per_kg])
+        m = MUSHROOM
+        if site.mushroom_shelf_m2 and age >= m.cycle_days:
+            kg = site.mushroom_shelf_m2 * m.kg_per_shelf_m2_year / 365
+            d.harvest_kg[m.name] = kg
+            d.kwh["mushroom rooms"] = kg * m.kwh_per_kg
+            stock.append([count + m.keeps_days, kg, m.kcal_per_kg, m.protein_g_per_kg])
 
         # ---- kitchen, orders and delivery
         weekend = d.day % 7 >= 5
