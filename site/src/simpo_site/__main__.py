@@ -8,6 +8,7 @@ from __future__ import annotations
 import sys
 from dataclasses import replace
 
+from simpo_site.costs import costs
 from simpo_site.crops import CROPS
 from simpo_site.site import (
     Result,
@@ -94,9 +95,37 @@ def print_year(r: Result) -> None:
         print("days held back by: " + ", ".join(f"{k} {v}" for k, v in limits.most_common()))
 
 
+def print_costs(r: Result) -> None:
+    c = costs(r)
+
+    def row(x, low, high):
+        print(f"  {x.name:<40}{low / 1e6:>7.2f}{high / 1e6:>8.2f}{'   guess' if x.guess else ''}")
+
+    print(f"{'million euros':<42}{'low':>7}{'high':>8}")
+    print("to build")
+    for x in c.building:
+        row(x, x.low, x.high)
+    print(f"  {'total':<40}{c.build[0] / 1e6:>7.2f}{c.build[1] / 1e6:>8.2f}")
+    print("a year")
+    for x in [*c.running, c.upkeep]:
+        row(x, x.low, x.high)
+    print(f"  {'total to run':<40}{c.run[0] / 1e6:>7.2f}{c.run[1] / 1e6:>8.2f}")
+    print(
+        f"  {'payments on the building':<40}{c.payments[0] / 1e6:>7.2f}{c.payments[1] / 1e6:>8.2f}"
+    )
+    print(f"meals a year: {c.meals:,.0f}")
+    low, high = c.per_meal_running_only
+    print(f"euros per meal, running only: {low:.2f} to {high:.2f}")
+    low, high = c.per_meal
+    print(f"euros per meal, with the building paid off over its life: {low:.2f} to {high:.2f}")
+
+
 def main() -> None:
     if "--crops" in sys.argv:
         print_crops()
+        return
+    if "--costs" in sys.argv:
+        print_costs(simulate(Site()))
         return
     site = Site()
     print_year(simulate(site))

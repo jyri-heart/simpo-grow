@@ -92,7 +92,10 @@ Plants are grown in automated grow units, harvested and prepared into meals by r
 waste is recycled into nutrients. Residents order with their meal credits and delivery robots bring
 the food home. The main language is Python. Architecture and roadmap:
 [docs/architecture.md](docs/architecture.md). How a full-size site beside a data centre could
-look: [docs/site-concept.md](docs/site-concept.md).
+look: [docs/site-concept.md](docs/site-concept.md). A first coarse run of a
+whole site through a year, with the crop study, the kitchen plan and rough costs:
+[docs/site-simulation.md](docs/site-simulation.md), [docs/crops.md](docs/crops.md),
+[docs/kitchen.md](docs/kitchen.md), [docs/costs.md](docs/costs.md).
 
 ## Layout
 
@@ -105,6 +108,7 @@ look: [docs/site-concept.md](docs/site-concept.md).
 | `dev/` | Whole system in one process for local development (`simpo_dev`) | First version |
 | `services/ledger/` | Meal credit ledger (`simpo_ledger`) | First version |
 | `services/orders/` | Residents, menu and food orders (`simpo_orders`) | First version |
+| `site/` | One coarse year of a whole site: heat, light, crops, kitchen, delivery and first costs (`simpo_site`) | Rough estimates only |
 | `firmware/` | Grow unit firmware (MicroPython, ESP32) | First version, untested on hardware |
 | `robotics/` | Robot software: drive logic for the Carrier base, lift logic and tipping estimates for the Lifter, arm reach and pot handling for the Tender, rail driving and crop scanning for the rail trolley, rule checks, heat estimates and handover for the delivery rover, each with a simulator; and floor-use and crane-time estimates for the rack module | Started, simulation only |
 | `hardware/` | Prototype shelf: parts list, drawings, wiring and 3D model | Started |

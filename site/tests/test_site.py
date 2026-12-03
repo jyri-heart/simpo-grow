@@ -138,3 +138,29 @@ def test_rovers_needed_carries_the_meals():
     n = rovers_needed(site, 3000)
     assert replace(site, rovers=n).deliveries_per_day >= 3000
     assert replace(site, rovers=n - 1).deliveries_per_day < 3000
+
+
+def test_costs_have_a_low_below_a_high_on_every_line(base):
+    from simpo_site.costs import costs
+
+    c = costs(base)
+    for line in [*c.building, *c.running, c.upkeep]:
+        assert 0 <= line.low <= line.high, line.name
+    assert c.build[0] < c.build[1]
+    assert c.per_meal_running_only[0] < c.per_meal[0] < c.per_meal[1]
+
+
+def test_a_capital_line_is_paid_off_with_interest():
+    from simpo_site.costs import Line
+
+    low, high = Line("x", 100.0, 200.0, life_years=10).yearly
+    assert 10 < low < 20 and high == pytest.approx(2 * low)
+
+
+def test_dearer_electricity_raises_only_the_electricity_line(base):
+    from simpo_site.costs import Prices, running
+
+    a = {x.name: x.high for x in running(base)}
+    b = {x.name: x.high for x in running(base, Prices(electricity_per_mwh=(55.0, 184.0)))}
+    assert b["electricity"] == pytest.approx(2 * a["electricity"])
+    assert all(b[k] == a[k] for k in a if k != "electricity")
