@@ -32,10 +32,19 @@ LEG_INNER_W = 0.60  # clear width between the legs: a Carrier or a tray fits bet
 LEG_CASTER_D = 0.05
 LIFTER_TRAY_L, LIFTER_TRAY_W = 0.50, 0.38
 
-# ---- rail trolley, as in the glasshouse model
-TROLLEY_L = 1.10
-TROLLEY_LIFT = 1.9
+# ---- rail trolley: a long chassis on the glasshouse pipe rail, with the Lifter's mast
+TROLLEY_L, TROLLEY_W = 1.10, 0.36
+TROLLEY_MAST_H = 2.5
+TROLLEY_TOOL_MIN, TROLLEY_TOOL_MAX = 0.50, 2.30  # tool plate above the floor, off the rail
+PIPE_D, PIPE_GAUGE, PIPE_H = 0.051, 0.55, 0.12  # as in site-concept/dimensions.py
+RAIL_DRUM_D, RAIL_ROLLER_D = 0.10, 0.08  # drums beside the drive tyres, rollers at the front
+RAIL_RISE = PIPE_H + PIPE_D / 2 + RAIL_DRUM_D / 2 - WHEEL_D / 2  # lift when it drives on
+TROLLEY_AXLE_X, TROLLEY_ROLLER_X = -0.40, 0.40
 
 # ---- delivery rover
-ROVER_L, ROVER_H = 0.70, 0.45
-ROVER_WHEEL_D = 0.20
+ROVER_L, ROVER_W, ROVER_H = 0.72, 0.64, 0.57  # inside the Finnish limits of 0.80, 0.65, 0.80
+ROVER_WHEEL_D, ROVER_CASTER_D = 0.254, 0.16  # 10 inch hub motors in front, casters behind
+ROVER_DRIVE_X, ROVER_CASTER_X = 0.20, -0.24
+ROVER_RAIL_Z = 0.19  # underside of the frame
+ROVER_BOX = (0.60, 0.40, 0.32)  # a catering box of expanded polypropylene, with its lid
+ROVER_FLAG_H = 1.30

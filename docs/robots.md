@@ -35,14 +35,16 @@ and orange for printed structure.
 | **Carrier** | Moves trays, crates, tools and printed parts between stations | Drive base with a flat load deck |
 | **Tender** | Plants and collects seedlings and inspects with a camera; harvesting and assembly need a stronger arm | Drive base, a lift column and a small printed arm on its carriage |
 | **Lifter** | Puts trays into and takes them out of rack positions up to about 1.6 m | Drive base on two legs that reach under the load, a mast of aluminium profile and forks |
-| **Rail trolley** | Tends and harvests tall crops in the glasshouse | Its own long chassis on the pipe rails, a scissor lift and an arm stronger than the Tender's |
-| **Delivery rover** | Carries meals from the dispatch dock to homes | Its own six-wheeled chassis and an insulated box |
+| **Rail trolley** | Photographs tall crops in the glasshouse, row by row; tending and harvesting them need an arm that does not exist yet | Its own long chassis that drives on the floor and on the pipe rails, the Lifter's mast, and a camera head |
+| **Delivery rover** | Carries one order from the dispatch dock to a door, on a known route with a person watching | Its own outdoor chassis on two driven wheels and two casters, and a bought insulated box with a locking lid |
 
 Carrier and Tender are one machine with two tools. The Lifter is the same base with legs and
 a mast bolted to its frame: working out its [detailed design](../hardware/robots/lifter/README.md)
 showed that a mast standing on the tool interface would tip over. The rail trolley and the rover
-need their own chassis because of where they drive, but they reuse the battery, the computer,
-the motor controller and, on the trolley, the arm.
+need their own chassis because of where they drive, but they reuse the battery, the computer
+and the motor controller. The trolley also reuses the hub motors and the Lifter's mast; its
+[detailed design](../hardware/robots/rail-trolley/README.md) replaced the scissor lift of the
+first sketch, and left out the arm, because no arm chosen so far can reach or carry the crop.
 
 At a full-size site the tall rack halls use an industrial stacker crane, as described in the
 [site concept](site-concept.md). The Lifter is its small, self-built counterpart for the
@@ -54,8 +56,8 @@ prototype and for a first tray bay.
   <img src="../hardware/robots/images/model-lifter.png" alt="Lifter: a drive base on two legs with a mast and forks holding a tray" width="21%">
 </p>
 <p>
-  <img src="../hardware/robots/images/model-rail-trolley.png" alt="Rail trolley on pipe rails with its scissor lift raised" width="34%">
-  <img src="../hardware/robots/images/model-delivery-rover.png" alt="Delivery rover with six wheels and an insulated box" width="34%">
+  <img src="../hardware/robots/images/model-rail-trolley.png" alt="Rail trolley on pipe rails with its mast and camera head" width="34%">
+  <img src="../hardware/robots/images/model-delivery-rover.png" alt="Delivery rover: an insulated box in a frame on two large wheels and two casters" width="34%">
 </p>
 
 Top row: Carrier, Tender and Lifter, all built on the same drive base. It is drawn without side
@@ -89,9 +91,12 @@ an open motor controller are a common base for home-built mobile robots.
 - **For the last few centimetres**, at a rack, a charger or a work cell, it lines up on a
   printed visual marker with a camera, because map-based positioning is not exact enough to
   dock.
-- **On rails**, the trolley only needs to know how far along the row it is.
+- **On rails**, the trolley only needs to know how far along the row it is. It counts wheel
+  turns and corrects the count at markers along the rail.
 - **Outdoors**, the rover uses satellite positioning, cameras and a map of permitted paths. This
-  is the hardest of the four and the most regulated.
+  is the hardest of the four and the most regulated. None of it is designed: the rover's
+  [detailed design](../hardware/robots/delivery-rover/README.md) covers the machine, the rules
+  it must fit and how long it keeps food hot, not finding its way.
 - **A fleet manager** hands out jobs, keeps robots from blocking each other and sends them to
   charge. It takes its work from the tray scheduler and the orders service.
 
@@ -161,7 +166,17 @@ uv run --group cad python hardware/robots/model.py
 4. **Lifter and a tray bay.** Move a tray between a rack position and the Carrier. Started: a
    [detailed design](../hardware/robots/lifter/README.md) with a parts list, printable parts,
    tipping estimates and lift software tested in simulation. The tray bay is not designed.
-5. **A printer cell.** Robots unload printers and deliver parts, the first piece of stage 3.
+5. **Rail trolley on a test rail.** Run a chassis back and forth on two metres of pipe, then
+   add the mast and photograph a row. Started: a
+   [detailed design](../hardware/robots/rail-trolley/README.md) with a parts list, printable
+   parts, tipping estimates and rail and scanning software tested in simulation. It sees the
+   crop up to 2.7 m, not to the top, and does not harvest.
+6. **Delivery rover, starting with its box.** Measure how long a catering box keeps one meal
+   hot outdoors; then build the chassis and try it on private ground. Started: a
+   [detailed design](../hardware/robots/delivery-rover/README.md) sized to the Finnish rules for
+   light automated goods carriers, with printable parts, slope and heat estimates and handover
+   software tested in simulation. It has no outdoor navigation and does not go out on ice.
+7. **A printer cell.** Robots unload printers and deliver parts, the first piece of stage 3.
 
 ## Open questions
 

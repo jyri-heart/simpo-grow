@@ -21,7 +21,7 @@ PRINTED = "#e8590c"  # printed structure specific to one robot
 BODY = "#e3e7ec"
 FONT = 'font-family="Helvetica Neue,Helvetica,Arial,sans-serif"'
 S = 150  # pixels per metre
-FLOOR = 470
+FLOOR = 560
 
 
 class Canvas:
@@ -145,48 +145,49 @@ def lifter(c):
 
 
 def trolley(c):
-    rail_z = 0.14
-    c.line([(-0.1, rail_z - 0.025), (d.TROLLEY_L + 0.1, rail_z - 0.025)], "#d9480f", 5)
-    for x in (0.2, d.TROLLEY_L - 0.2):
-        r = 0.07 * S
-        c.add(
-            f'<circle cx="{x * S:.1f}" cy="{FLOOR - (rail_z + 0.07) * S:.1f}" r="{r:.1f}" fill="{INK}"/>'
-        )
-    c.box(0, rail_z + 0.06, d.TROLLEY_L, 0.2, DRIVE, 6)
-    c.box(0.38, rail_z + 0.09, 0.2, 0.13, POWER)
-    c.box(0.66, rail_z + 0.1, 0.11, 0.1, BRAIN)
-    deck = rail_z + 0.26 + d.TROLLEY_LIFT * 0.55
-    low = rail_z + 0.26
-    mid = (low + deck) / 2
-    for a, b in (
-        ((0.1, low), (1.0, mid)),
-        ((1.0, low), (0.1, mid)),
-        ((0.1, mid), (1.0, deck)),
-        ((1.0, mid), (0.1, deck)),
+    rise = d.RAIL_RISE  # it is drawn standing on the pipe rail
+    pipe_top = d.PIPE_H + d.PIPE_D / 2
+    c.box(-0.12, pipe_top - d.PIPE_D, d.TROLLEY_L + 0.24, d.PIPE_D, "#d9480f", 3, "#d9480f")
+    mid = d.TROLLEY_L / 2
+    axle, roller = mid + d.TROLLEY_AXLE_X, mid + d.TROLLEY_ROLLER_X
+    low, deck = d.GROUND_CLEARANCE + rise, d.DECK_H + rise
+    c.box(0, low, d.TROLLEY_L, d.BASE_H, MUTED, 3)
+    c.box(0.16, low + 0.02, 0.26, 0.11, POWER)
+    c.box(0.9, low + 0.03, 0.1, 0.07, BRAIN)
+    for x, diameter, fill in (
+        (axle, d.WHEEL_D, INK),
+        (axle, d.RAIL_DRUM_D, PRINTED),
+        (roller, d.RAIL_ROLLER_D, PRINTED),
     ):
-        c.line([a, b], PRINTED, 5)
-    c.box(0.05, deck, 1.0, 0.04, PRINTED, 2)
-    c.box(0.45, deck + 0.04, 0.24, 0.025, TOOL, 2)
-    shoulder = (0.57, deck + 0.3)
-    c.box(0.53, deck + 0.065, 0.08, 0.24, PRINTED, 2)
-    elbow = (shoulder[0] + 0.1, shoulder[1] + 0.33)
-    wrist = (elbow[0] + 0.3, elbow[1] - 0.1)
-    c.line([shoulder, elbow, wrist], PRINTED, 8)
-    for point in (shoulder, elbow, wrist):
-        c.joint(*point, 0.03)
-    c.box(0.1, deck + 0.04, 0.3, 0.16, "#ffffff", 2)  # harvest crate
+        r = diameter / 2 * S
+        z = pipe_top + d.RAIL_DRUM_D / 2 if diameter != d.RAIL_ROLLER_D else pipe_top + diameter / 2
+        c.add(f'<circle cx="{x * S:.1f}" cy="{FLOOR - z * S:.1f}" r="{r:.1f}" fill="{fill}"/>')
+    for end in (0.03, d.TROLLEY_L - 0.03):
+        c.line([(end, deck), (mid, deck + 1.07)], MUTED, 4)  # braces
+    c.box(mid - 0.02, deck, 0.04, d.TROLLEY_MAST_H, MUTED, 1)  # mast
+    c.box(mid - 0.06, deck + 0.02, 0.07, 0.16, DRIVE, 2)  # lift motor, kept low
+    plate = 1.75 + rise
+    c.box(mid - 0.035, plate - 0.2, 0.125, 0.215, PRINTED, 2)  # carriage
+    c.box(mid + 0.085, plate - 0.012, 0.18, 0.012, TOOL, 1)
+    c.box(mid + 0.165, plate, 0.02, 0.15, MUTED, 1)
+    c.box(mid + 0.15, plate + 0.15, 0.05, 0.05, BRAIN, 2)  # cameras, one facing each row
 
 
 def rover(c):
-    for x in (0.1, 0.35, 0.6):
-        c.wheel(x, d.ROVER_WHEEL_D)
-    c.box(0, 0.12, d.ROVER_L, 0.1, DRIVE, 6)
-    c.box(0.04, 0.22, d.ROVER_L - 0.08, d.ROVER_H - 0.1, "#ffffff", 10)
-    c.box(0.04, 0.22 + d.ROVER_H - 0.16, d.ROVER_L - 0.08, 0.06, PRINTED, 6)
-    c.box(0.22, 0.15, 0.2, 0.06, POWER, 2)
-    c.box(d.ROVER_L - 0.14, 0.3, 0.1, 0.07, BRAIN, 2)
-    c.line([(0.1, 0.22 + d.ROVER_H - 0.1), (0.1, 0.22 + d.ROVER_H + 0.25)], INK, 2)
-    c.box(0.1, 0.22 + d.ROVER_H + 0.16, 0.1, 0.07, PRINTED, 1)  # flag
+    mid = d.ROVER_L / 2
+    low, deck = d.ROVER_RAIL_Z, d.ROVER_RAIL_Z + 0.03
+    c.box(mid - 0.01, deck, 0.02, d.ROVER_FLAG_H - deck, MUTED, 1)
+    c.box(0.03, low, 0.66, 0.23, MUTED, 3)  # frame
+    c.box(0.06, deck, d.ROVER_BOX[0], d.ROVER_BOX[2], "#ffffff", 6)  # insulated box
+    c.box(0.04, deck + d.ROVER_BOX[2], 0.64, 0.02, PRINTED, 2)  # lid frame and latch
+    c.box(mid + 0.08, 0.105, 0.22, 0.08, POWER)
+    c.box(mid - 0.09, 0.125, 0.12, 0.06, BRAIN)
+    c.box(d.ROVER_L - 0.03, low + 0.15, 0.03, 0.1, BRAIN, 2)  # keypad and camera
+    c.box(0, low - 0.01, 0.03, 0.05, DRIVE, 2)
+    c.box(d.ROVER_L - 0.03, low - 0.01, 0.03, 0.05, DRIVE, 2)
+    c.wheel(mid + d.ROVER_DRIVE_X, d.ROVER_WHEEL_D)
+    c.wheel(mid + d.ROVER_CASTER_X - 0.03, d.ROVER_CASTER_D, GREY)
+    c.box(mid - 0.01, d.ROVER_FLAG_H - 0.09, 0.12, 0.08, PRINTED, 1)  # flag
 
 
 def person(c):
@@ -201,7 +202,7 @@ ROBOTS = [
     ("Carrier", "moves trays and crates", carrier, 60, d.BASE_L),
     ("Tender", "plants, harvests, assembles", tender, 260, d.BASE_L),
     ("Lifter", "reaches trays up to 1.6 m", lifter, 450, d.BASE_L + d.LEG_L),
-    ("Rail trolley", "works tall crops from the pipe rails", trolley, 690, d.TROLLEY_L),
+    ("Rail trolley", "photographs tall crops from the pipe rails", trolley, 690, d.TROLLEY_L),
     ("Delivery rover", "takes meals to homes, outdoors", rover, 950, d.ROVER_L),
 ]
 
@@ -209,7 +210,7 @@ ROBOTS = [
 def family():
     c = Canvas(
         1200,
-        690,
+        780,
         "Robot family",
         "Side views of five robot types built from shared modules, with a person for scale.",
     )
@@ -217,7 +218,7 @@ def family():
     c.text(
         40,
         68,
-        "Carrier and Tender are the same drive base with a different tool on top; the Lifter adds legs and a mast to it. A rough concept, not a design.",
+        "Carrier and Tender share one drive base; the Lifter adds legs and a mast, and the rail trolley borrows that mast. A rough concept, not a design.",
         14,
         fill=GREY,
     )

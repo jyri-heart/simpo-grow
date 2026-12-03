@@ -91,7 +91,7 @@ look: [docs/site-concept.md](docs/site-concept.md).
 | `services/ledger/` | Meal credit ledger (`simpo_ledger`) | First version |
 | `services/orders/` | Residents, menu and food orders (`simpo_orders`) | First version |
 | `firmware/` | Grow unit firmware (MicroPython, ESP32) | First version, untested on hardware |
-| `robotics/` | Robot software: drive logic for the Carrier base, lift logic and tipping estimates for the Lifter, arm reach and pot handling for the Tender, each with a simulator | Started, simulation only |
+| `robotics/` | Robot software: drive logic for the Carrier base, lift logic and tipping estimates for the Lifter, arm reach and pot handling for the Tender, rail driving and crop scanning for the rail trolley, rule checks, heat estimates and handover for the delivery rover, each with a simulator | Started, simulation only |
 | `hardware/` | Prototype shelf: parts list, drawings, wiring and 3D model | Started |
 | `infra/` | MQTT broker for development; deployment is planned | Started |
 
