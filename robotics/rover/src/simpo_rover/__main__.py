@@ -1,12 +1,15 @@
 """Run a simulated delivery: `uv run simpo-rover-sim`.
 
 With `--rules`, `--slopes` or `--heat` it prints that table of estimates instead.
+With `--fit run.csv [more.csv ...]` it analyses measured runs of the box; see
+hardware/robots/delivery-rover/box-test/README.md.
 """
 
 from __future__ import annotations
 
 import sys
 
+from simpo_rover import boxtest
 from simpo_rover.geometry import ROVER
 from simpo_rover.rules import violations
 from simpo_rover.sim import Leg, Trip
@@ -69,6 +72,11 @@ def main() -> None:
         return print_slopes()
     if "--heat" in sys.argv:
         return print_heat()
+    if "--fit" in sys.argv:
+        paths = sys.argv[sys.argv.index("--fit") + 1 :]
+        if not paths:
+            sys.exit("give at least one CSV file after --fit")
+        return print(boxtest.report([boxtest.load(path) for path in paths]))
     trip = Trip(path=PATH)
     trip.run()
     print(

@@ -277,8 +277,8 @@ messages to recipients, the connection to the orders service, and all firmware.
 ## First steps
 
 1. **The box alone.** One meal, a thermometer, a cold evening, with and without a hot water
-   bottle. Put the measured figures into `thermal.py`. This decides whether the rest is
-   worth building as drawn.
+   bottle. The steps, the file to fill in and the tool that reads it are in
+   [box-test](box-test/README.md). This decides whether the rest is worth building as drawn.
 2. **One brake on one wheel on the bench.** Does it hold the wheel against a known pull,
    wet and dry? Does the solenoid release it every time?
 3. **Chassis without the box,** indoors: drive, stop, brakes on at power-off.

@@ -1,0 +1,15 @@
+# EXAMPLE ONLY. These readings are made up to show the layout. They are not a measurement.
+# contents_kg: 0.5
+# heat_capacity_kj_per_kg_k: 4.19
+# ambient_c: -5
+# notes: made-up numbers, one 0.5 kg jar of water
+minutes,temp_c
+0,75.0
+2,71.9
+4,69.2
+6,66.4
+8,63.9
+10,61.3
+12,59.0
+14,56.7
+16,54.6
