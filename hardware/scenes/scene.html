@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Simpo Grow · scene</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #111; overflow: hidden; }
+      #vignette { position: fixed; inset: 0; pointer-events: none;
+        background: radial-gradient(ellipse at 50% 55%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.38) 100%); }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="vignette"></div>
+    <script type="module">
+      // Concept scenes for the front page: the robot models from ../robots/models placed in
+      // surroundings that are built here in code. Serve the hardware directory over HTTP and
+      // open scenes/scene.html?scene=hall, glasshouse or doorstep. See README.md.
+      //
+      // Everything is laid out in metres with z up, like the CAD models; the `world` group
+      // turns that into three.js's y-up.
+      import * as THREE from "three";
+      import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+      import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+      import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+      import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+      import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
+      import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+      import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+      import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+
+      const query = new URLSearchParams(location.search);
+      const which = query.get("scene") ?? "hall";
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1);
+      renderer.setSize(innerWidth, innerHeight);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      document.body.prepend(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      
+      scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+      const world = new THREE.Group();
+      world.rotation.x = -Math.PI / 2;
+      scene.add(world);
+      const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.05, 400);
+
+      // ---- small helpers
+      let seed = 7;
+      function rnd(a = 0, b = 1) {
+        seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+        let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return a + (b - a) * (((t ^ (t >>> 14)) >>> 0) / 4294967296);
+      }
+      const mat = (color, roughness = 0.7, metalness = 0, more = {}) =>
+        new THREE.MeshStandardMaterial({ color, roughness, metalness, ...more });
+      function add(mesh, shadows = true) {
+        mesh.castShadow = shadows; mesh.receiveShadow = true;
+        world.add(mesh);
+        return mesh;
+      }
+      /** A box with its lowest corner at (x, y, z). */
+      function box(x, y, z, w, d, h, material, shadows = true) {
+        const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, d, h), material);
+        mesh.position.set(x + w / 2, y + d / 2, z + h / 2);
+        return add(mesh, shadows);
+      }
+      /** A cylinder between two points. */
+      function rod(a, b, diameter, material, shadows = true) {
+        const from = new THREE.Vector3(...a), to = new THREE.Vector3(...b);
+        const mesh = new THREE.Mesh(new THREE.CylinderGeometry(diameter / 2, diameter / 2, from.distanceTo(to), 14), material);
+        mesh.position.copy(from).add(to).multiplyScalar(0.5);
+        mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), to.clone().sub(from).normalize());
+        return add(mesh, shadows);
+      }
+      function canvasTexture(size, paint, repeat = 1) {
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = size;
+        paint(canvas.getContext("2d"), size);
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+        texture.repeat.set(repeat, repeat);
+        texture.colorSpace = THREE.SRGBColorSpace;
+        texture.anisotropy = 8;
+        return texture;
+      }
+      /** A mottled surface: base colour with soft darker and lighter blotches and fine grain. */
+      function mottled(base, spread, repeat, lines = 0) {
+        return canvasTexture(1024, (c, s) => {
+          c.fillStyle = base; c.fillRect(0, 0, s, s);
+          for (let i = 0; i < 900; i++) {
+            const r = rnd(8, 90), shade = rnd() < 0.5 ? 0 : 255;
+            c.fillStyle = `rgba(${shade},${shade},${shade},${rnd(0.004, spread)})`;
+            c.beginPath(); c.arc(rnd(0, s), rnd(0, s), r, 0, 7); c.fill();
+          }
+          for (let i = 0; i < 26000; i++) {
+            const shade = rnd() < 0.5 ? 0 : 255;
+            c.fillStyle = `rgba(${shade},${shade},${shade},${rnd(0.02, 0.09)})`;
+            c.fillRect(rnd(0, s), rnd(0, s), 1.5, 1.5);
+          }
+          c.strokeStyle = "rgba(0,0,0,0.28)"; c.lineWidth = 2;
+          for (let i = 0; i < lines; i++) {
+            const p = (i + 0.5) * s / lines;
+            c.beginPath(); c.moveTo(p, 0); c.lineTo(p, s); c.moveTo(0, p); c.lineTo(s, p); c.stroke();
+          }
+        }, repeat);
+      }
+      function ground(size, texture, roughness, centre = [0, 0], z = 0) {
+        const mesh = new THREE.Mesh(new THREE.PlaneGeometry(size, size), mat(0xffffff, roughness, 0, { map: texture }));
+        mesh.position.set(centre[0], centre[1], z);
+        return add(mesh, false);
+      }
+      function sky(top, middle, bottom, horizon = 0.5) {
+        scene.background = canvasTexture(512, (c, s) => {
+          const g = c.createLinearGradient(0, 0, 0, s);
+          g.addColorStop(0, top); g.addColorStop(horizon, middle); g.addColorStop(1, bottom);
+          c.fillStyle = g; c.fillRect(0, 0, s, s);
+        });
+      }
+      function sun(position, target, color, intensity, reach = 12) {
+        const light = new THREE.DirectionalLight(color, intensity);
+        light.position.set(...position); light.target.position.set(...target);
+        light.castShadow = true;
+        light.shadow.mapSize.set(4096, 4096);
+        light.shadow.bias = -0.0004; light.shadow.normalBias = 0.02;
+        Object.assign(light.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 0.5, far: 80 });
+        world.add(light, light.target);
+        return light;
+      }
+      function lamp(position, color, intensity, distance, shadows = false) {
+        const light = new THREE.PointLight(color, intensity, distance, 1.6);
+        light.position.set(...position);
+        light.castShadow = shadows;
+        if (shadows) { light.shadow.mapSize.set(1024, 1024); light.shadow.bias = -0.004; light.shadow.normalBias = 0.06; }
+        world.add(light);
+        return light;
+      }
+      function look(from, at, fov) {
+        // z-up world coordinates to three.js: (x, y, z) -> (x, z, -y)
+        camera.fov = fov; camera.position.set(from[0], from[2], -from[1]);
+        camera.lookAt(at[0], at[2], -at[1]);
+        camera.updateProjectionMatrix();
+      }
+
+      // ---- robots
+      const ROBOT_MATERIALS = {
+        frame: () => mat(0xc3c8cf, 0.36, 0.9),
+        drive: () => mat(0x16191e, 0.82, 0.0),
+        printed: () => mat(0xe8590c, 0.48, 0.0),
+        power: () => mat(0x1f7a35, 0.5, 0.0),
+        brain: () => mat(0x1d5fae, 0.38, 0.0),
+        tool: () => mat(0xe6ad1a, 0.4, 0.4),
+        body: () => mat(0xf3f3ef, 0.55, 0.0),
+        stop: () => mat(0xc41616, 0.4, 0.0),
+        rail: () => mat(0xe9e9e4, 0.4, 0.3),
+        crop: () => mat(0x3f9142, 0.8, 0.0),
+      };
+      const loader = new GLTFLoader();
+      /** Load a robot and stand it at (x, y) turned by `yaw` degrees. Resolves to {group, parts}. */
+      async function robot(name, x, y, yaw = 0, z = 0) {
+        const gltf = await loader.loadAsync(`../robots/models/${name}.glb`);
+        const inner = gltf.scene;
+        inner.scale.setScalar(0.001); inner.rotation.x = Math.PI / 2;
+        const group = new THREE.Group();
+        group.add(inner);
+        group.position.set(x, y, z); group.rotation.z = THREE.MathUtils.degToRad(yaw);
+        const parts = {};
+        inner.traverse((node) => {
+          if (!node.isMesh) return;
+          let owner = node;
+          while (owner && !/_[a-z]+$/.test(owner.name)) owner = owner.parent;
+          const kind = (owner?.name ?? "").split("_").pop();
+          parts[kind] = node;
+          node.material = (ROBOT_MATERIALS[kind] ?? ROBOT_MATERIALS.frame)();
+          node.castShadow = node.receiveShadow = true;
+        });
+        world.add(group);
+        group.updateWorldMatrix(true, true);
+        return { group, parts };
+      }
+      /** The box around one part of a robot, in world (z-up) coordinates. */
+      function extent(node) {
+        const b = new THREE.Box3().setFromObject(node);
+        return { x0: b.min.x, x1: b.max.x, y0: -b.max.z, y1: -b.min.z, z0: b.min.y, z1: b.max.y };
+      }
+
+      // ---- plants
+      function leafGeometry(width, length, cup, droop, ruffle) {
+        const g = new THREE.PlaneGeometry(width, length, 4, 5);
+        g.translate(0, length / 2, 0);
+        const p = g.attributes.position;
+        for (let i = 0; i < p.count; i++) {
+          const u = p.getX(i) / (width / 2), v = p.getY(i) / length;
+          const taper = Math.sin(Math.PI * Math.min(1, 0.12 + v * 0.95)) ** 0.6;
+          p.setX(i, p.getX(i) * taper);
+          p.setZ(i, cup * u * u * width + droop * v * v * length + ruffle * Math.sin(v * 9 + u * 4) * width * Math.abs(u));
+        }
+        g.computeVertexNormals();
+        return g;
+      }
+      function lettuceGeometry() {
+        const leaves = [];
+        const rings = [[5, 80, 0.55], [7, 62, 0.8], [8, 42, 1.0], [9, 24, 1.1]];
+        rings.forEach(([count, tilt, size], ring) => {
+          for (let i = 0; i < count; i++) {
+            const leaf = leafGeometry(0.085 * size, 0.1 * size, 0.5, -0.25, 0.12);
+            leaf.rotateX(THREE.MathUtils.degToRad(tilt + rnd(-8, 8)));
+            leaf.rotateZ((i / count) * Math.PI * 2 + ring * 0.7 + rnd(-0.2, 0.2));
+            const shade = 0.72 + 0.28 * (1 - ring / 3) + rnd(-0.05, 0.05);
+            const colours = new Float32Array(leaf.attributes.position.count * 3);
+            for (let k = 0; k < colours.length; k += 3) {
+              const v = leaf.attributes.position.getZ(k / 3) > 0.03 ? 1.08 : 0.92;
+              colours[k] = 0.55 * shade * v; colours[k + 1] = 1.0 * shade * v; colours[k + 2] = 0.38 * shade * v;
+            }
+            leaf.setAttribute("color", new THREE.BufferAttribute(colours, 3));
+            leaves.push(leaf);
+          }
+        });
+        return mergeGeometries(leaves);
+      }
+      let lettuceShape;
+      const leafMaterial = (color) => mat(color, 0.62, 0, { vertexColors: true, side: THREE.DoubleSide });
+      /** Lettuce heads at the given [x, y, z, size] places. */
+      function lettuces(places, color = 0x8fd45a) {
+        lettuceShape ??= lettuceGeometry();
+        const mesh = new THREE.InstancedMesh(lettuceShape, leafMaterial(color), places.length);
+        const m = new THREE.Matrix4(), q = new THREE.Quaternion(), tint = new THREE.Color();
+        places.forEach(([x, y, z, size = 1], i) => {
+          q.setFromAxisAngle(new THREE.Vector3(0, 0, 1), rnd(0, 6.3));
+          const s = size * rnd(0.88, 1.12);
+          m.compose(new THREE.Vector3(x, y, z), q, new THREE.Vector3(s, s, s * rnd(0.9, 1.15)));
+          mesh.setMatrixAt(i, m);
+          mesh.setColorAt(i, tint.setHSL(rnd(0.24, 0.3), rnd(0.55, 0.75), rnd(0.42, 0.52)));
+        });
+        mesh.castShadow = mesh.receiveShadow = true;
+        world.add(mesh);
+        return mesh;
+      }
+      /** A grid of lettuce heads filling a rectangle, standing on height z. */
+      function lettuceBed(x0, y0, x1, y1, z, pitch = 0.17, size = 1) {
+        const places = [];
+        const nx = Math.max(1, Math.round((x1 - x0) / pitch)), ny = Math.max(1, Math.round((y1 - y0) / pitch));
+        for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++)
+          places.push([x0 + (i + 0.5) * (x1 - x0) / nx, y0 + (j + 0.5) * (y1 - y0) / ny, z, size]);
+        return places;
+      }
+
+      // ---- scene: a grow hall with racks of leafy crops
+      async function hall() {
+        scene.background = new THREE.Color(0x0d1418);
+        scene.fog = new THREE.Fog(0x0d1418, 9, 30);
+        scene.environmentIntensity = 0.35;
+        ground(60, mottled("#6c7175", 0.035, 10, 4), 0.42, [8, 0]);
+        const steel = mat(0xb9bfc7, 0.4, 0.85), white = mat(0xf2f2ee, 0.5), dark = mat(0x1b2126, 0.8);
+        const led = mat(0xffffff, 0.3, 0, { emissive: 0xffdff0, emissiveIntensity: 1.7 });
+        const places = [];
+        const LEVELS = [0.42, 0.9, 1.38, 1.86, 2.34];
+        function rack(x0, y0, bays, side) {
+          const depth = 0.62, bay = 1.25;
+          for (let b = 0; b <= bays; b++) for (const y of [y0, y0 + depth - 0.04])
+            box(x0 + b * bay - 0.02, y, 0, 0.04, 0.04, 2.85, steel);
+          for (const z of LEVELS) {
+            for (const y of [y0, y0 + depth - 0.03]) box(x0, y, z - 0.035, bays * bay, 0.03, 0.03, steel);
+            for (let b = 0; b < bays; b++) {
+              const x = x0 + b * bay + 0.06;
+              box(x, y0 + 0.05, z, bay - 0.12, depth - 0.1, 0.055, white);
+              places.push(...lettuceBed(x + 0.03, y0 + 0.08, x + bay - 0.15, y0 + depth - 0.08, z + 0.055, 0.175));
+              for (const y of [y0 + 0.17, y0 + depth - 0.2])
+                box(x, y, z + 0.39, bay - 0.12, 0.035, 0.012, led, false);
+            }
+            // one real light per level and a few bays, so the floor and the robots pick up the glow
+            for (let b = 1; b < bays; b += 3)
+              lamp([x0 + b * bay, y0 + depth / 2 - side * 0.5, z + 0.3], 0xffe3f1, 0.4, 4.5);
+          }
+        }
+        rack(-3.5, 1.55, 16, 1);
+        rack(-3.5, -2.17, 16, -1);
+        rack(-3.5, 4.4, 16, 1);
+        lettuces(places);
+        // ceiling: dark, with service runs that catch a little light
+        box(-6, -6, 3.6, 30, 14, 0.1, dark, false);
+        for (let x = -3; x < 20; x += 2.5) box(x, -6, 3.45, 0.08, 14, 0.15, steel, false);
+        rod([-6, 0.6, 3.3], [22, 0.6, 3.3], 0.11, mat(0xc2410c, 0.5, 0.2), false);
+        rod([-6, 0.85, 3.3], [22, 0.85, 3.3], 0.11, mat(0x2f7fd6, 0.5, 0.2), false);
+        box(17.2, -6, 0, 0.2, 14, 3.6, mat(0x26303a, 0.9), false);
+        // floor markings for the robot lane
+        const paint = mat(0xe6ad1a, 0.6);
+        for (const y of [-0.95, 0.95]) box(-6, y, 0.001, 26, 0.05, 0.002, paint, false);
+
+        const key = sun([-4, -3, 9], [3, 0, 0], 0xdfe9ff, 1.3, 9);
+        key.shadow.radius = 6;
+        world.add(new THREE.HemisphereLight(0xcfe0ff, 0x30363c, 0.55));
+        lamp([-2.5, -0.4, 2.6], 0xfff1e0, 6, 9, true);
+
+        const lifter = await robot("lifter", 2.3, -0.42, -90);
+        const tray = extent(lifter.parts.crop);
+        lifter.parts.crop.visible = false;
+        lettuces(lettuceBed(tray.x0 + 0.02, tray.y0 + 0.02, tray.x1 - 0.02, tray.y1 - 0.02, tray.z0 - 0.01, 0.17));
+        const carrier = await robot("carrier", 4.6, 0.3, 168);
+        const load = extent(carrier.parts.crop);
+        carrier.parts.crop.visible = false;
+        lettuces(lettuceBed(load.x0 + 0.02, load.y0 + 0.02, load.x1 - 0.02, load.y1 - 0.02, load.z0 - 0.01, 0.16));
+        const tender = await robot("tender", 0.15, 1.2, 0);
+        tender.parts.crop.material = mat(0x79c653, 0.6);
+        look([-2.1, -0.35, 1.05], [3.0, 0.2, 0.9], 46);
+        return { bloom: 0.3, exposure: 0.98 };
+      }
+
+      // ---- scene: a glasshouse row of high-wire tomatoes
+      async function glasshouse() {
+        sky("#bcd8ec", "#e9f3f1", "#f6f7ef", 0.45);
+        scene.fog = new THREE.Fog(0xeaf2ec, 10, 42);
+        scene.environmentIntensity = 0.9;
+        ground(90, mottled("#b4b8b0", 0.03, 30), 0.6, [14, 0]);
+        const steel = mat(0xc4c9cf, 0.4, 0.8), white = mat(0xf4f4f0, 0.45, 0.1), slab = mat(0xdedbd0, 0.9);
+        const pipe = mat(0xeeeeea, 0.35, 0.35);
+        const X0 = -7, X1 = 34;
+        for (const path of [0, -1.6, 1.6]) for (const side of [-1, 1]) {
+          rod([X0, path + side * 0.275, 0.12], [X1, path + side * 0.275, 0.12], 0.051, pipe);
+        }
+        for (let x = X0 + 0.4; x < X1; x += 1.5) for (const path of [0, -1.6, 1.6]) {
+          if (Math.abs(x - 1.3) < 1.2 && path === 0) continue; // the trolley model brings its own
+          box(x, path - 0.33, 0, 0.04, 0.66, 0.095, steel);
+        }
+        // crop rows: a gutter with slabs, then plants trained up strings to the wire
+        const stem = mat(0x5f8f3a, 0.8), string = mat(0xf5f5f5, 0.9);
+        const leafShape = leafGeometry(0.15, 0.34, 0.15, -0.55, 0.05);
+        const leaves = [], fruits = [];
+        for (const row of [-0.8, 0.8, -2.4, 2.4]) {
+          box(X0, row - 0.11, 0.93, X1 - X0, 0.22, 0.07, white);
+          box(X0, row - 0.08, 1.0, X1 - X0, 0.16, 0.075, slab);
+          for (let x = X0 + 1; x < X1; x += 3) box(x, row - 0.02, 0, 0.04, 0.04, 0.93, steel);
+          rod([X0, row, 4.5], [X1, row, 4.5], 0.006, steel, false);
+          for (let x = X0 + 0.2; x < X1; x += 0.42) {
+            const lean = rnd(-0.04, 0.04);
+            rod([x, row, 1.07], [x + lean, row + rnd(-0.03, 0.03), 4.5], 0.014, stem);
+            for (let z = 1.25; z < 4.45; z += rnd(0.075, 0.12)) {
+              leaves.push([x + lean * (z - 1) / 3.5, row, z, rnd(0, 6.3), rnd(0.75, 1.2)]);
+            }
+            for (let z = rnd(1.12, 1.3); z < 2.6; z += rnd(0.3, 0.42)) {
+              const turn = rnd(0, 6.3), ripe = (2.3 - z) / 0.9;
+              const cx = x + Math.cos(turn) * 0.09, cy = row + Math.sin(turn) * 0.09;
+              for (let k = 0; k < 6; k++) {
+                fruits.push([cx + rnd(-0.045, 0.045), cy + rnd(-0.045, 0.045), z - k * 0.022 + rnd(-0.015, 0.015), ripe + rnd(-0.25, 0.25)]);
+              }
+            }
+          }
+        }
+        const leafMesh = new THREE.InstancedMesh(leafShape, mat(0xffffff, 0.6, 0, { side: THREE.DoubleSide }), leaves.length);
+        const m = new THREE.Matrix4(), tint = new THREE.Color(), e = new THREE.Euler();
+        leaves.forEach(([x, y, z, turn, size], i) => {
+          e.set(THREE.MathUtils.degToRad(rnd(55, 95)), 0, turn, "ZYX");
+          m.compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(e), new THREE.Vector3(size, size, size));
+          leafMesh.setMatrixAt(i, m);
+          leafMesh.setColorAt(i, tint.setHSL(rnd(0.28, 0.34), rnd(0.55, 0.72), rnd(0.13, 0.25)));
+        });
+        leafMesh.castShadow = leafMesh.receiveShadow = true;
+        world.add(leafMesh);
+        const fruitMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.029, 14, 10), mat(0xffffff, 0.28), fruits.length);
+        fruits.forEach(([x, y, z, ripe], i) => {
+          m.compose(new THREE.Vector3(x, y, z), new THREE.Quaternion(), new THREE.Vector3(1, 1, 0.9));
+          fruitMesh.setMatrixAt(i, m);
+          const r = THREE.MathUtils.clamp(ripe, 0, 1);
+          fruitMesh.setColorAt(i, tint.setHSL(0.005 + (1 - r) * (1 - r) * 0.27, 0.85, 0.36));
+        });
+        fruitMesh.castShadow = true;
+        world.add(fruitMesh);
+        // roof: glazing bars against the sky, and gutters over every other row
+        const bar = mat(0xdfe3e6, 0.5, 0.6);
+        for (let x = X0; x < X1; x += 1.1) for (const y0 of [-4.8, -1.6, 1.6]) {
+          rod([x, y0, 5.3], [x, y0 + 1.6, 6.3], 0.035, bar, false);
+          rod([x, y0 + 1.6, 6.3], [x, y0 + 3.2, 5.3], 0.035, bar, false);
+        }
+        for (const y of [-4.8, -1.6, 1.6, 4.8]) box(X0, y - 0.08, 5.25, X1 - X0, 0.16, 0.12, bar, false);
+        for (let x = X0 + 2; x < X1; x += 4) for (const y of [-1.6, 1.6]) box(x - 0.05, y - 0.05, 0, 0.1, 0.1, 5.25, bar);
+
+        const light = sun([-6, -5, 14], [4, 0, 1], 0xfff3dc, 3.4, 13);
+        light.shadow.radius = 3;
+        world.add(new THREE.HemisphereLight(0xe8f4ff, 0xb9c2ad, 0.85));
+
+        const trolley = await robot("rail-trolley", 1.3, 0, 180);
+        trolley.parts.rail.visible = false;
+        look([-1.9, 0.27, 1.5], [1.3, -0.06, 1.12], 50);
+        return { bloom: 0.1, exposure: 0.92 };
+      }
+
+      // ---- scene: a delivery at a door, at dusk
+      async function doorstep() {
+        scene.background = canvasTexture(512, (c, size) => {
+          const g = c.createLinearGradient(0, 0, 0, size);
+          [[0, "#16233f"], [0.3, "#39477a"], [0.47, "#8a7a9c"], [0.56, "#f2a56b"], [0.62, "#f7c48a"], [1, "#f7c48a"]].forEach(([at, colour]) => g.addColorStop(at, colour));
+          c.fillStyle = g; c.fillRect(0, 0, size, size);
+        });
+        scene.fog = new THREE.Fog(0x6b6486, 30, 260);
+        scene.environmentIntensity = 0.22;
+        ground(300, mottled("#3a4636", 0.018, 90), 0.95, [40, 0]);
+        function paved(x0, y0, w, d, z, base, roughness) {
+          const texture = mottled(base, 0.02, 1);
+          texture.repeat.set(w / 3, d / 3);
+          const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat(0xffffff, roughness, 0, { map: texture }));
+          mesh.position.set(x0 + w / 2, y0 + d / 2, z);
+          return add(mesh, false);
+        }
+        paved(-30, -1.6, 180, 2.7, 0.012, "#4d4f54", 0.8);  // the path along the houses
+        paved(0.2, 1.1, 1.5, 2.2, 0.02, "#8d8a84", 0.8);  // path to the door
+        const kerb = mat(0x9a9a96, 0.8);
+        box(-30, 1.08, 0, 180, 0.08, 0.05, kerb);
+        // house: cladding, door, window, steps, porch lamp
+        const cladding = mat(0xffffff, 0.75, 0, { map: canvasTexture(512, (c, s) => {
+          c.fillStyle = "#d9cdb8"; c.fillRect(0, 0, s, s);
+          for (let i = 0; i < 8; i++) { c.fillStyle = `rgba(0,0,0,${0.03 + (i % 2) * 0.03})`; c.fillRect(0, i * s / 8, s, s / 8 - 3); c.fillStyle = "rgba(0,0,0,0.35)"; c.fillRect(0, (i + 1) * s / 8 - 3, s, 3); }
+        }, 6) });
+        const wallY = 3.3;
+        box(-5.5, wallY, 0, 11, 0.3, 3.1, cladding);
+        box(-5.5, wallY, 0, 11, 0.32, 0.35, mat(0x6b6b68, 0.9));
+        const roof = new THREE.Mesh(new THREE.BoxGeometry(11.8, 5, 0.14), mat(0x2b2d33, 0.8));
+        roof.position.set(0, wallY + 1.7, 3.75); roof.rotation.x = THREE.MathUtils.degToRad(24);
+        add(roof);
+        const trim = mat(0xf4f1ea, 0.6), glow = mat(0xffd9a0, 0.4, 0, { emissive: 0xffb866, emissiveIntensity: 1.3 });
+        box(0.42, wallY - 0.06, 0.34, 1.06, 0.08, 2.2, trim);  // door frame
+        box(0.5, wallY - 0.08, 0.36, 0.9, 0.06, 2.08, mat(0x2f5d50, 0.5));  // door
+        box(0.62, wallY - 0.095, 1.55, 0.3, 0.02, 0.7, glow, false);  // door glass
+        rod([1.3, wallY - 0.13, 1.35], [1.3, wallY - 0.09, 1.35], 0.05, mat(0xc9ccd0, 0.3, 0.9));
+        for (const x of [-3.9, 2.6]) {
+          box(x - 0.06, wallY - 0.06, 0.95, 1.52, 0.08, 1.42, trim);
+          box(x, wallY - 0.075, 1.01, 1.4, 0.04, 1.3, glow, false);
+          box(x + 0.68, wallY - 0.085, 1.01, 0.04, 0.03, 1.3, trim, false);
+        }
+        box(0.25, wallY - 0.75, 0, 1.4, 0.75, 0.17, mat(0xa9a69f, 0.8));
+        box(0.25, wallY - 0.4, 0.17, 1.4, 0.4, 0.17, mat(0xa9a69f, 0.8));
+        box(1.62, wallY - 0.12, 2.25, 0.12, 0.12, 0.2, glow, false);
+        lamp([1.68, wallY - 0.45, 2.3], 0xffc27a, 3.2, 11, true);
+        lamp([-3.2, wallY - 0.6, 1.6], 0xffc27a, 0.8, 6);
+        lamp([3.3, wallY - 0.6, 1.6], 0xffc27a, 0.8, 6);
+        // a hedge and trees for depth
+        const hedge = mat(0x2a3f2a, 0.95);
+        box(2.6, 1.3, 0, 30, 0.5, 0.7, hedge);
+        const foliage = mat(0x1d2c22, 1);
+        for (const [x, y, s] of [[10.5, 7.5, 1.1], [-9, 5, 1.2], [16, -6, 1.1], [38, -7, 1], [60, -6, 1.3], [44, 30, 1.6], [-14, -6, 1.2]]) {
+          rod([x, y, 0], [x, y, 2.4 * s], 0.25, mat(0x2a221c, 1));
+          const crown = new THREE.Mesh(new THREE.IcosahedronGeometry(1.7 * s, 4), foliage);
+          crown.position.set(x, y, 3.3 * s); crown.scale.set(1, 1, 1.25); add(crown);
+        }
+        for (const x of [-9, 14, 37, 60]) {
+          rod([x, -1.5, 0], [x, -1.5, 4.2], 0.09, mat(0x3a3d42, 0.6, 0.6));
+          box(x - 0.1, -1.55, 4.2, 0.5, 0.14, 0.06, mat(0xfff2d6, 0.4, 0, { emissive: 0xffe2b0, emissiveIntensity: 3 }), false);
+          lamp([x + 0.15, -1.45, 4.0], 0xffdcae, 5, 16);
+        }
+        // far away: the glasshouses glowing, and the data centre behind them
+        const far = new THREE.Group();
+        far.position.set(104, 36, 0); far.rotation.z = THREE.MathUtils.degToRad(-52);
+        world.add(far);
+        const grow = mat(0xfff0c8, 0.5, 0, { emissive: 0xffe08a, emissiveIntensity: 1.5, fog: false });
+        const put = (mesh, x, y, z) => { mesh.position.set(x, y, z); far.add(mesh); return mesh; };
+        for (let i = -6; i <= 6; i++) {
+          put(new THREE.Mesh(new THREE.BoxGeometry(7.6, 26, 5), grow), i * 8, 0, 2.5);
+          const ridge = put(new THREE.Mesh(new THREE.CylinderGeometry(4.4, 4.4, 26, 3), grow), i * 8, 0, 5.3);
+          ridge.scale.set(1, 1, 0.45); ridge.rotation.y = Math.PI / 6;
+          put(new THREE.Mesh(new THREE.BoxGeometry(0.4, 26.2, 5.2), mat(0x3a4048, 0.8)), i * 8 + 4, 0, 2.6);
+        }
+        put(new THREE.Mesh(new THREE.BoxGeometry(70, 30, 17), mat(0x141a26, 0.9, 0, { fog: false })), 0, 34, 8.5);
+        const blue = mat(0x7fb6ff, 0.4, 0, { emissive: 0x5fa0ff, emissiveIntensity: 3, fog: false });
+        for (let i = -3; i <= 3; i++) put(new THREE.Mesh(new THREE.BoxGeometry(6, 0.2, 0.3), blue), i * 9.5, 18.9, 14);
+
+        const rover = await robot("delivery-rover", 0.95, 1.55, 90);
+        rover.parts.stop.material = mat(0xff3020, 0.4, 0, { emissive: 0xff2a1a, emissiveIntensity: 1.8 });
+        const beam = new THREE.SpotLight(0xf3f7ff, 5, 7, 0.75, 0.7, 1.4);
+        beam.position.set(0.95, 1.95, 0.45); beam.target.position.set(0.95, 4, 0.3);
+        world.add(beam, beam.target);
+        box(0.87, 1.905, 0.43, 0.16, 0.014, 0.022, mat(0xffffff, 0.3, 0, { emissive: 0xffffff, emissiveIntensity: 3 }), false);
+
+        const dusk = sun([-30, -14, 9], [0, 1, 0], 0xff9a62, 0.55, 14);
+        dusk.shadow.radius = 5;
+        world.add(new THREE.HemisphereLight(0x6f7fb5, 0x2a2622, 0.75));
+        look([-1.3, -0.9, 0.72], [1.9, 1.9, 0.95], 42);
+        return { bloom: 0.3, exposure: 1.15, ao: false };
+      }
+
+      const settings = await { hall, glasshouse, doorstep }[which]();
+      if (query.has("from")) {
+        // camera override for composing a shot: from=x,y,z&at=x,y,z&fov=degrees
+        const numbers = (key) => query.get(key).split(",").map(Number);
+        look(numbers("from"), numbers("at"), Number(query.get("fov") ?? camera.fov));
+      }
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = settings.exposure;
+      const composer = new EffectComposer(renderer);
+      composer.setSize(innerWidth, innerHeight);
+      composer.addPass(new RenderPass(scene, camera));
+      const ao = new GTAOPass(scene, camera, innerWidth, innerHeight);
+      ao.updateGtaoMaterial({ radius: 0.3, distanceExponent: 1.4, thickness: 1.2, scale: 1.25, samples: 16 });
+      // The occlusion pass draws a stray dark panel in the dusk scene, so that scene goes without.
+      if (settings.ao !== false) composer.addPass(ao);
+      composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), settings.bloom, 0.7, 0.85));
+      composer.addPass(new OutputPass());
+      if (query.get("post") === "0") renderer.render(scene, camera);
+      else { composer.render(); composer.render(); }
+      document.title = "ready";
+    </script>
+  </body>
+</html>
