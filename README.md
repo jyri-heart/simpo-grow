@@ -95,7 +95,8 @@ the food home. The main language is Python. Architecture and roadmap:
 look: [docs/site-concept.md](docs/site-concept.md). A first coarse run of a
 whole site through a year, with the crop study, the kitchen plan and rough costs:
 [docs/site-simulation.md](docs/site-simulation.md), [docs/crops.md](docs/crops.md),
-[docs/kitchen.md](docs/kitchen.md), [docs/costs.md](docs/costs.md).
+[docs/kitchen.md](docs/kitchen.md), [docs/costs.md](docs/costs.md). How much of the system the robots
+could put together themselves: [docs/self-assembly.md](docs/self-assembly.md).
 
 ## Layout
 

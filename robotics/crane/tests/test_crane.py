@@ -121,3 +121,44 @@ def test_module_properties_stay_consistent_for_any_shape():
         assert 0 < m.growing_share < 1
         assert m.sites == m.trays * m.tray_sites
         assert m.sites_per_volume > 0
+
+
+def test_fit_out_needs_one_cassette_more_than_trays_in_every_column():
+    from simpo_crane.build import plan
+
+    p = plan(BASE)
+    assert p.trays == BASE.trays
+    assert p.cassettes == BASE.trays + 2 * BASE.positions
+
+
+def test_a_cassette_is_lighter_than_a_full_tray():
+    from simpo_crane.build import TRAY_FULL_KG, Cassette
+
+    assert 15 < Cassette().mass(BASE) < TRAY_FULL_KG / 2
+
+
+def test_the_crane_saves_hand_work_but_people_still_build_the_frame():
+    from simpo_crane.build import plan
+
+    p = plan(BASE)
+    assert 0 < p.hand_h < p.all_by_hand_h
+    assert 0.2 < p.robot_share < 0.8
+    assert p.saved_h == pytest.approx(p.all_by_hand_h - p.hand_h)
+
+
+def test_slower_placing_and_a_taller_rack_take_the_crane_longer():
+    from dataclasses import replace
+
+    from simpo_crane.build import Build, plan
+
+    base = plan(BASE)
+    assert plan(BASE, build=Build(set_s=90)).crane_h > base.crane_h
+    assert plan(replace(BASE, levels=16)).crane_h > base.crane_h
+
+
+def test_too_few_carrier_loads_make_supply_the_limit():
+    from simpo_crane.build import Build, plan
+
+    slow = plan(BASE, build=Build(stack=1, carrier_trip_s=900))
+    assert slow.supply_h > slow.crane_h
+    assert slow.days > plan(BASE).days

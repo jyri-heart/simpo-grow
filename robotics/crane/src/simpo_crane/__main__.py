@@ -1,13 +1,16 @@
 """Estimates for the rack module: `uv run simpo-crane-sim`.
 
 Prints how long the crane takes and whether one crane and one work cell keep up.
-With `--space` it compares the floor use of different module shapes instead.
+With `--space` it compares the floor use of different module shapes instead, and with
+`--build` it estimates how long the crane would take to fit out its own module.
 """
 
 from __future__ import annotations
 
 import sys
+from dataclasses import replace
 
+from simpo_crane.build import TRAY_FULL_KG, Build, plan, upright_frames
 from simpo_crane.crane import Crane, day, times
 from simpo_crane.layout import BASE, VARIANTS, table
 
@@ -44,7 +47,47 @@ def print_crane() -> None:
         )
 
 
+def print_build() -> None:
+    b = Build()
+    print("fitting out one rack module with its own crane (all times are assumptions)")
+    print(
+        f"{'layout':<36}{'cassettes':>10}{'crane':>8}{'days':>6}{'by hand':>9}{'all by hand':>13}"
+    )
+    for m in (BASE, *VARIANTS[2:5]):
+        p = plan(m, build=b)
+        print(
+            f"{m.name:<36}{p.cassettes:>10}{p.crane_h:>6.0f} h{p.days:>6.1f}"
+            f"{p.hand_h:>7.0f} h{p.all_by_hand_h:>11.0f} h"
+        )
+    p = plan(BASE, build=b)
+    print()
+    print(
+        f"one cassette weighs about {p.cassette_kg:.0f} kg, "
+        f"a full tray about {TRAY_FULL_KG:.0f} kg: the crane that carries trays can carry it"
+    )
+    print(
+        f"the crane needs {p.crane_s_per_cassette:.0f} s for a cassette on average; "
+        f"bringing them all takes one carrier {p.supply_h:.0f} h"
+    )
+    print(
+        f"people still put up {upright_frames(BASE)} upright frames, the rails and the crane: "
+        f"{p.hand_h:.0f} hours of work"
+    )
+    print(
+        f"the crane takes over {p.saved_h:.0f} of {p.all_by_hand_h:.0f} hours, "
+        f"{100 * p.robot_share:.0f} % of the work inside the hall"
+    )
+    twice = plan(BASE, build=replace(b, set_s=2 * b.set_s, retry_share=0.2))
+    print(
+        f"if setting down takes twice as long and one in five needs a second go: "
+        f"{twice.crane_h:.0f} h, {twice.days:.1f} days"
+    )
+
+
 def main() -> None:
+    if "--build" in sys.argv:
+        print_build()
+        return
     if "--space" in sys.argv:
         print(table())
         return

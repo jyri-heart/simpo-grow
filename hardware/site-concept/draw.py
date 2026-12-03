@@ -600,10 +600,125 @@ def glasshouse():
     c.save("glasshouse.svg")
 
 
+def level_cassette():
+    c = Canvas(
+        1200,
+        760,
+        "Level cassette",
+        "Cross-section of one side of a rack: the crane's forks set a level cassette with lamps and a gutter down onto hooks on the uprights, where it plugs into water and power.",
+    )
+    c.text(40, 44, "Level cassette: the crane fits out its own rack", 24, 600)
+    c.text(
+        40,
+        68,
+        "Tray supports, lamps and gutter are one part the size of a tray. The crane carries it like a tray and sets it on hooks.",
+        14,
+        fill=GREY,
+    )
+    s, left, floor = 260, 340, 690
+    base = 3.0  # height of the lowest level shown, in metres
+
+    def x(m):
+        return left + m * s
+
+    def y(m):
+        return floor - (m - base) * s
+
+    front, back = 0.0, d.RACK_D - 0.06
+    for post in (front, back):
+        c.rect(x(post), y(base + 1.75), 0.06 * s, 1.75 * s, "#e3e7ec", STEEL, 1)
+    riser = back + 0.13
+    c.line([(x(riser), y(base + 1.75)), (x(riser), y(base))], WATER, 5)
+    c.line([(x(riser + 0.05), y(base + 1.75)), (x(riser + 0.05), y(base))], LIGHT, 5)
+
+    def cassette(z, dx=0.0, seated=True, tray=True):
+        """A cassette whose tray supports are at height z, shifted dx towards the aisle."""
+        x0 = 0.06 + dx
+        w = d.RACK_D - 0.12
+        c.rect(x(x0), y(z), w * s, 0.05 * s, "#cfd6df", INK, 1.2)  # side rail
+        c.rect(x(x0 + 0.05), y(z - 0.05), (w - 0.25) * s, 0.03 * s, LIGHT, "none", 0)  # lamps
+        c.rect(x(x0 + w - 0.16), y(z - 0.05), 0.12 * s, 0.07 * s, "#fff", WATER, 2)  # gutter
+        for hook in (x0 - 0.03, x0 + w - 0.03):
+            c.rect(x(hook), y(z + 0.03), 0.06 * s, 0.03 * s, INK, "none", 0)
+            c.rect(
+                x(hook + 0.035 if hook > x0 else hook),
+                y(z + 0.03),
+                0.025 * s,
+                0.09 * s,
+                INK,
+                "none",
+                0,
+            )
+        plug = x0 + w + 0.03
+        c.rect(x(plug - 0.03), y(z - 0.01), 0.06 * s, 0.035 * s, WATER, "none", 0)
+        if seated:
+            c.line([(x(plug + 0.03), y(z - 0.027)), (x(riser), y(z - 0.027))], WATER, 3)
+        if tray:
+            tx = x0 + (w - d.TRAY_D) / 2
+            c.rect(x(tx), y(z + 0.07), d.TRAY_D * s, 0.07 * s, "#fff", INK, 1)
+            plants(c, x(tx), y(z + 0.07), d.TRAY_D * s, s, 6)
+
+    low, mid, high = base + 0.25, base + 0.75, base + 1.25
+    for z in (low, mid, high):  # the pockets on the uprights, at every level
+        for post in (front, back):
+            c.rect(x(post + 0.012), y(z + 0.0), 0.036 * s, 0.04 * s, "#fff", INK, 1)
+    cassette(low)
+    cassette(mid + 0.5, dx=0.0, tray=False)
+    # the cassette on the forks, on its way in to the middle level
+    dx = -0.75
+    cassette(mid + 0.09, dx=dx, seated=False, tray=False)
+    c.rect(x(dx - 0.25), y(mid - 0.035), 1.45 * s, 0.045 * s, MACHINE, "none", 0)
+    c.rect(x(dx - 0.33), y(base + 1.7), 0.09 * s, 1.7 * s, MACHINE, "none", 0)
+    c.line(
+        [(x(dx + 0.55), y(mid + 0.2)), (x(dx + 0.95), y(mid + 0.2))],
+        INK,
+        1.6,
+        'marker-end="url(#ink)"',
+    )
+    c.line([(x(0.6), y(mid + 0.2)), (x(0.6), y(mid + 0.08))], INK, 1.6, 'marker-end="url(#ink)"')
+    c.dim((x(-1.2), y(low)), (x(-1.2), y(mid)), f"{d.LEVEL_PITCH} m", vertical=True)
+    c.dim((x(0.0), y(base) + 26), (x(d.RACK_D), y(base) + 26), f"rack {d.RACK_D} m")
+
+    c.tag(1, x(0.6), y(mid + 0.5) - 26)
+    c.tag(2, x(0.5), y(mid + 0.5) + 22)
+    c.tag(3, x(back - 0.13), y(mid + 0.5) + 40)
+    c.tag(4, x(back + 0.03), y(low + 0.1))
+    c.tag(5, x(riser + 0.2), y(low - 0.027))
+    c.tag(6, x(riser + 0.2), y(base + 1.6))
+    c.tag(7, x(dx + 0.2), y(mid - 0.035) + 34)
+    c.tag(8, x(0.6), y(low + 0.14) - 40)
+    c.legend(
+        800,
+        130,
+        [
+            (1, "Side rails", "The tray stands on them. Same pockets underneath as a tray."),
+            (2, "Lamp bars", "Hang under the cassette and light the tray below."),
+            (3, "Gutter and feed", "Water in at the back, drain out the same way."),
+            (4, "Hooks in tapered pockets", "The cassette centres itself as it is lowered."),
+            (5, "Water coupling", "Closes on both sides when apart. Mates on the way down."),
+            (6, "Risers on the upright", "Water and power, fitted at the factory."),
+            (7, "Crane forks", "In at 9 cm above the hooks, then down."),
+            (8, "Tray", "Put in by the same crane afterwards."),
+        ],
+        row=44,
+    )
+    for i, line in enumerate(
+        [
+            "Not designed in detail and not tested. Open points: a water",
+            "coupling that seals after thousands of matings, how the crane",
+            "sees that all four hooks are home, and a locking pawl that a",
+            "robot can release again for repairs.",
+        ]
+    ):
+        c.text(800, 540 + i * 20, line, 13)
+    c.save("level-cassette.svg")
+
+
 if __name__ == "__main__":
     site_plan()
     rack_module()
     glasshouse()
+    level_cassette()
     print(f"module: {d.MODULE_W:.1f} x {d.MODULE_L:.0f} m, {d.MODULE_FLOOR:.0f} m2 floor")
     print(f"trays {d.MODULE_TRAYS}, sites {d.MODULE_SITES}, canopy {d.MODULE_CANOPY:.0f} m2")
     print(f"lighting at 100-200 W/m2: {d.MODULE_CANOPY * 0.1:.0f}-{d.MODULE_CANOPY * 0.2:.0f} kW")
