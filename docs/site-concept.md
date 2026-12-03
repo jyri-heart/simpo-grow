@@ -114,8 +114,9 @@ Why move the trays instead of sending robots up to the plants:
 - **Robots stay somewhere dry, bright and easy to service.** Robot arms and cameras are the
   costly and delicate part. On the ground they can be reached, cleaned and repaired without
   working at height.
-- **The growing space can be packed tight.** The aisle only has to fit the crane, not a
-  person or a mobile robot with its own batteries and lift.
+- **The growing space can be packed tight.** The aisle is 1.5 m wide, just enough for a tray
+  1.2 m deep to pass. It only has to fit the crane, not a person or a mobile robot with its
+  own batteries and lift, and nothing else ever drives in it.
 - **A tray rarely needs to move.** A plant is touched a handful of times in its life, so one
   crane has ample time to serve a whole aisle.
 - **Plants are safe if the crane stops.** Water and light are fixed to the rack, so crops keep
@@ -128,7 +129,7 @@ hour than plants need.
 
 ### 2. In the glasshouse: the heating pipes are the rails
 
-![Cross-section of glasshouse rows with heating pipes used as rails by a robot trolley](../hardware/site-concept/images/glasshouse.svg)
+![Cross-section of glasshouse rows with heating pipes used as rails by a robot trolley, and an overhead guide rail above each path](../hardware/site-concept/images/glasshouse.svg)
 
 Tall crops cannot travel on trays, so here the robot goes to the plant. Between every two
 rows, a pair of heating pipes lies just above the floor. Trolleys ride on them, with a lift to
@@ -138,6 +139,17 @@ glasshouses, where people use it today on harvest trolleys.
 It fits this project unusually well: the pipes that carry the data centre's warm water
 through the crop are the same pipes the robots drive on. To change rows, a trolley rolls off
 the pipes onto a concrete path at the end and drives to the next row on its own wheels.
+
+**A guide rail overhead.** A tall machine on a rail 0.55 m wide is easy to tip: a plant that
+catches it or a person who leans on it can be enough. So every path also has a light steel
+channel 2.9 m above the floor, open downwards and hung from the roof structure, and every
+machine that rides the pipes carries a post with a roller that runs inside it. The channel
+carries no weight. It holds the top of the machine, as the guide rail above a rack aisle
+holds the crane, so the machine cannot fall over while it is on the pipes. The price is one
+more length of steel per path and a thin shadow on the crop. The channel begins where a
+trolley has finished climbing onto the pipes; how its roller is led into the mouth of the
+channel is not designed. On the concrete path there is no guide, so a trolley crosses it with
+everything lowered.
 
 ![3D model of a glasshouse bay with crop rows, pipe rails and two trolley robots](../hardware/site-concept/images/model-glasshouse-bay.png)
 
@@ -152,8 +164,9 @@ can drive across them.
 </p>
 
 Left, a trolley at work: flanged wheels on the two pipes, a scissor lift raising the platform,
-and on it an arm, a camera mast and a crate for the harvest. Right, a trolley with its lift
-lowered, crossing the concrete to the next row.
+and on it an arm, a camera mast and a crate for the harvest; the dark post behind the
+platform reaches the guide channel overhead. Right, a trolley with its lift lowered, crossing
+the concrete to the next row.
 
 These site models show the first sketch of the trolley. Its
 [detailed design](../hardware/robots/rail-trolley/README.md) has a mast instead of a scissor

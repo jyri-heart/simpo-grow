@@ -508,6 +508,21 @@ def rail_trolley(tool_height=1.6):
         p.add("rail", rod((-half_l - 0.4, y, d.PIPE_H), (half_l + 0.4, y, d.PIPE_H), d.PIPE_D))
     for x in (-0.75, 0, 0.75):
         p.add("frame", cbox(x, 0, 0, 0.04, d.PIPE_GAUGE + 0.16, d.PIPE_H - d.PIPE_D / 2))
+
+    # Overhead guide: a channel hung above the path, open downwards, and a roller on a post
+    # on the mast top that runs inside it. It carries no weight; it stops the trolley tipping.
+    top = mast_top + d.RAIL_RISE
+    wall, lip = 0.003, 0.05
+    p.add("frame", cbox(0, 0, top, 0.03, 0.03, d.GUIDE_H - top))  # roller post
+    p.add(
+        "printed", rod((0, 0, d.GUIDE_H - 0.005), (0, 0, d.GUIDE_H + lip - 0.01), d.GUIDE_ROLLER_D)
+    )
+    for side in (-1, 1):
+        y = side * (d.GUIDE_W / 2 + wall / 2)
+        p.add("rail", cbox(0, y, d.GUIDE_H, d.TROLLEY_L + 0.8, wall, lip))
+    p.add("rail", cbox(0, 0, d.GUIDE_H + lip, d.TROLLEY_L + 0.8, d.GUIDE_W + 2 * wall, wall))
+    for x in (-0.7, 0.7):  # hangers to the glasshouse structure, cut short here
+        p.add("frame", rod((x, 0, d.GUIDE_H + lip), (x, 0, d.GUIDE_H + lip + 0.25), 0.012))
     return p
 
 

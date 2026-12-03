@@ -255,65 +255,106 @@
         return places;
       }
 
-      // ---- scene: a grow hall with racks of leafy crops
+      // ---- scene: a rack module of the site concept, seen from its work cell.
+      // Dimensions follow hardware/site-concept/dimensions.py: racks 1.3 m deep and 12 levels
+      // high on both sides of a 1.5 m aisle, where the only machine is a crane on a floor
+      // rail, held upright by a guide rail overhead. Floor robots stay in the work cell.
       async function hall() {
+        const LEVELS = 12, PITCH = 0.5, FIRST = 0.8, POSITION = 2.5, RACK_D = 1.3, AISLE = 1.5;
+        const HALL_H = 7.5, SHOWN = 7, TRAY_L = 2.4, TRAY_D = 1.2;
         scene.background = new THREE.Color(0x0d1418);
-        scene.fog = new THREE.Fog(0x0d1418, 9, 30);
+        scene.fog = new THREE.Fog(0x0d1418, 14, 40);
         scene.environmentIntensity = 0.35;
-        ground(60, mottled("#6c7175", 0.035, 10, 4), 0.42, [8, 0]);
+        ground(80, mottled("#6c7175", 0.035, 12, 4), 0.42, [8, 0]);
         const steel = mat(0xb9bfc7, 0.4, 0.85), white = mat(0xf2f2ee, 0.5), dark = mat(0x1b2126, 0.8);
+        const machine = mat(0xe8590c, 0.45, 0.3), rail = mat(0x8a929b, 0.3, 0.9);
         const led = mat(0xffffff, 0.3, 0, { emissive: 0xffdff0, emissiveIntensity: 1.7 });
         const places = [];
-        const LEVELS = [0.42, 0.9, 1.38, 1.86, 2.34];
-        function rack(x0, y0, bays, side) {
-          const depth = 0.62, bay = 1.25;
-          for (let b = 0; b <= bays; b++) for (const y of [y0, y0 + depth - 0.04])
-            box(x0 + b * bay - 0.02, y, 0, 0.04, 0.04, 2.85, steel);
-          for (const z of LEVELS) {
-            for (const y of [y0, y0 + depth - 0.03]) box(x0, y, z - 0.035, bays * bay, 0.03, 0.03, steel);
-            for (let b = 0; b < bays; b++) {
-              const x = x0 + b * bay + 0.06;
-              box(x, y0 + 0.05, z, bay - 0.12, depth - 0.1, 0.055, white);
-              places.push(...lettuceBed(x + 0.03, y0 + 0.08, x + bay - 0.15, y0 + depth - 0.08, z + 0.055, 0.175));
-              for (const y of [y0 + 0.17, y0 + depth - 0.2])
-                box(x, y, z + 0.39, bay - 0.12, 0.035, 0.012, led, false);
+        const top = FIRST + LEVELS * PITCH + 0.1;
+        function tray(x, y, z) {
+          box(x, y, z, TRAY_L, TRAY_D, 0.05, white);
+          places.push(...lettuceBed(x + 0.1, y + 0.1, x + TRAY_L - 0.05, y + TRAY_D - 0.05, z + 0.05, 0.25, 1.35));
+        }
+        // y0 is the face of the rack on the aisle; side is +1 if the rack extends towards +y
+        function rack(y0, side, positions, lit) {
+          const ya = Math.min(y0, y0 + side * RACK_D);
+          for (let b = 0; b <= positions; b++) for (const y of [ya, ya + RACK_D - 0.06])
+            box(b * POSITION - 0.03, y, 0, 0.06, 0.06, top, steel);
+          for (let level = 0; level < LEVELS; level++) {
+            const z = FIRST + level * PITCH;
+            for (const y of [ya, ya + RACK_D - 0.04]) box(0, y, z - 0.05, positions * POSITION, 0.04, 0.05, steel);
+            for (let b = 0; b < positions; b++) {
+              tray(b * POSITION + 0.05, ya + 0.05, z);
+              for (const y of [ya + 0.35, ya + RACK_D - 0.4])
+                box(b * POSITION + 0.1, y, z + 0.4, TRAY_L - 0.1, 0.04, 0.012, led, false);
             }
-            // one real light per level and a few bays, so the floor and the robots pick up the glow
-            for (let b = 1; b < bays; b += 3)
-              lamp([x0 + b * bay, y0 + depth / 2 - side * 0.5, z + 0.3], 0xffe3f1, 0.4, 4.5);
+            if (lit && level % 4 === 1)
+              for (let b = 0; b < positions; b += 3)
+                lamp([b * POSITION + 1.2, y0 - side * 0.5, z + 0.3], 0xffe3f1, 0.5, 5);
           }
         }
-        rack(-3.5, 1.55, 16, 1);
-        rack(-3.5, -2.17, 16, -1);
-        rack(-3.5, 4.4, 16, 1);
-        lettuces(places);
-        // ceiling: dark, with service runs that catch a little light
-        box(-6, -6, 3.6, 30, 14, 0.1, dark, false);
-        for (let x = -3; x < 20; x += 2.5) box(x, -6, 3.45, 0.08, 14, 0.15, steel, false);
-        rod([-6, 0.6, 3.3], [22, 0.6, 3.3], 0.11, mat(0xc2410c, 0.5, 0.2), false);
-        rod([-6, 0.85, 3.3], [22, 0.85, 3.3], 0.11, mat(0x2f7fd6, 0.5, 0.2), false);
-        box(17.2, -6, 0, 0.2, 14, 3.6, mat(0x26303a, 0.9), false);
-        // floor markings for the robot lane
+        rack(AISLE / 2, 1, SHOWN, true);
+        rack(-AISLE / 2, -1, SHOWN, true);
+        // the next modules stand back to back with this one, each with its own aisle and crane
+        const moduleW = 2 * RACK_D + AISLE;
+        for (const side of [-1, 1]) {
+          rack(side * (moduleW - AISLE / 2), -side, 3, false);
+          rack(side * (moduleW + AISLE / 2), side, 2, false);
+          box(-3.4, side * moduleW - 0.045, 0, SHOWN * POSITION + 4.4, 0.09, 0.06, rail);
+        }
+        lettuces(places.splice(0));
+
+        // ceiling and far wall
+        box(-12, -10, HALL_H, 40, 20, 0.1, dark, false);
+        for (let x = -9; x < 26; x += 2.5) box(x, -10, HALL_H - 0.2, 0.1, 20, 0.2, steel, false);
+        const wall = mat(0x3a4650, 0.9);
+        box(SHOWN * POSITION + 1.5, -10, 0, 0.2, 20, HALL_H, wall, false);
+        for (const y of [-8.2, 8]) box(-12, y, 0, 32, 0.2, HALL_H, wall, false);
+
+        // the crane: floor rail, overhead guide rail, two masts and a carriage with forks
+        const railEnd = -3.4;
+        box(railEnd, -0.045, 0, SHOWN * POSITION + 1 - railEnd, 0.09, 0.06, rail);
+        const guideZ = HALL_H - 0.45;
+        box(railEnd, -0.06, guideZ, SHOWN * POSITION + 1 - railEnd, 0.12, 0.1, rail, false);
+        for (let x = railEnd + 0.5; x < SHOWN * POSITION; x += 2.5) box(x - 0.03, -0.03, guideZ + 0.1, 0.06, 0.06, 0.35, steel, false);
+        const cx = 2.5 + 0.05 + TRAY_L / 2, level = 5, cz = FIRST + level * PITCH;
+        box(cx - 1.75, -0.3, 0.06, 3.5, 0.6, 0.28, machine);
+        for (const x of [cx - 1.45, cx + 1.45]) {
+          box(x - 0.09, -0.11, 0.34, 0.18, 0.22, guideZ - 0.4, machine);
+          box(x - 0.14, -0.2, guideZ - 0.12, 0.28, 0.4, 0.1, dark);
+          for (const y of [-0.115, 0.115]) rod([x, y, guideZ - 0.02], [x, y, guideZ + 0.08], 0.09, dark);
+        }
+        box(cx - 1.45, -0.08, guideZ - 0.2, 2.9, 0.16, 0.14, machine);
+        box(cx - 1.34, -0.62, cz - 0.16, 2.68, 1.24, 0.1, dark);
+        for (const x of [cx - 0.8, cx + 0.62]) box(x, -0.66, cz - 0.06, 0.18, 1.32, 0.04, steel);
+        tray(cx - TRAY_L / 2, -TRAY_D / 2, cz);
+        lettuces(places.splice(0));
+        box(cx - 0.2, -0.28, 0.34, 0.4, 0.56, 0.5, dark);
+
+        // work cell: the crane sets a tray on a station at the aisle end, where robots work
+        const sx = -2.95, sy = AISLE / 2 + 0.05;
+        for (const x of [sx + 0.05, sx + TRAY_L - 0.11]) for (const y of [sy + 0.05, sy + TRAY_D - 0.11])
+          box(x, y, 0, 0.06, 0.06, FIRST - 0.04, steel);
+        box(sx, sy, FIRST - 0.04, TRAY_L, TRAY_D, 0.04, steel);
+        tray(sx, sy, FIRST);
+        lettuces(places.splice(0));
         const paint = mat(0xe6ad1a, 0.6);
-        for (const y of [-0.95, 0.95]) box(-6, y, 0.001, 26, 0.05, 0.002, paint, false);
+        for (const x of [-3.5, -0.25]) box(x, -9, 0.001, 0.06, 18, 0.002, paint, false);
 
-        const key = sun([-4, -3, 9], [3, 0, 0], 0xdfe9ff, 1.3, 9);
+        const key = sun([-9, -6, 11], [2, 0, 1], 0xdfe9ff, 1.3, 12);
         key.shadow.radius = 6;
-        world.add(new THREE.HemisphereLight(0xcfe0ff, 0x30363c, 0.55));
-        lamp([-2.5, -0.4, 2.6], 0xfff1e0, 6, 9, true);
+        world.add(new THREE.HemisphereLight(0xcfe0ff, 0x30363c, 0.95));
+        lamp([-4.5, -0.5, 3.4], 0xfff1e0, 14, 14, true);
+        lamp([cx, 0, cz + 1.2], 0xffe3f1, 2, 6);
 
-        const lifter = await robot("lifter", 2.3, -0.42, -90);
-        const tray = extent(lifter.parts.crop);
-        lifter.parts.crop.visible = false;
-        lettuces(lettuceBed(tray.x0 + 0.02, tray.y0 + 0.02, tray.x1 - 0.02, tray.y1 - 0.02, tray.z0 - 0.01, 0.17));
-        const carrier = await robot("carrier", 4.6, 0.3, 168);
+        const tender = await robot("tender", sx - 0.75, sy + 0.6, 0);
+        tender.parts.crop.material = mat(0x79c653, 0.6);
+        const carrier = await robot("carrier", -4.2, -1.9, 80);
         const load = extent(carrier.parts.crop);
         carrier.parts.crop.visible = false;
         lettuces(lettuceBed(load.x0 + 0.02, load.y0 + 0.02, load.x1 - 0.02, load.y1 - 0.02, load.z0 - 0.01, 0.16));
-        const tender = await robot("tender", 0.15, 1.2, 0);
-        tender.parts.crop.material = mat(0x79c653, 0.6);
-        look([-2.1, -0.35, 1.05], [3.0, 0.2, 0.9], 46);
-        return { bloom: 0.3, exposure: 0.98 };
+        look([-11.5, -0.7, 3.3], [5, 0.15, 2.4], 50);
+        return { bloom: 0.3, exposure: 1.1 };
       }
 
       // ---- scene: a glasshouse row of high-wire tomatoes
@@ -388,9 +429,15 @@
         light.shadow.radius = 3;
         world.add(new THREE.HemisphereLight(0xe8f4ff, 0xb9c2ad, 0.85));
 
+        // overhead guide rail above every path: a channel the roller on the mast top runs in
+        for (const path of [0, -1.6, 1.6]) {
+          for (const side of [-1, 1]) box(X0, path + side * 0.0315 - 0.0015, 2.9, X1 - X0, 0.003, 0.05, steel);
+          box(X0, path - 0.033, 2.95, X1 - X0, 0.066, 0.003, steel);
+          for (let x = X0 + 0.5; x < X1; x += 2) rod([x, path, 2.95], [x, path, 5.25], 0.012, steel, false);
+        }
         const trolley = await robot("rail-trolley", 1.3, 0, 180);
         trolley.parts.rail.visible = false;
-        look([-1.9, 0.27, 1.5], [1.3, -0.06, 1.12], 50);
+        look([-2.3, 0.3, 1.2], [1.3, -0.02, 1.85], 57);
         return { bloom: 0.1, exposure: 0.92 };
       }
 

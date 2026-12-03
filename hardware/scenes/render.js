@@ -19,7 +19,7 @@ const EXTRA = process.argv[4] ?? ""; // e.g. "&from=0,-8,6&at=0,2,1" to try a ca
     await page.waitForFunction(() => document.title === "ready", null, { timeout: 300000 });
     await page.waitForTimeout(500);
     const file = path.join(OUT, `scene-${name}.jpg`);
-    await page.screenshot({ path: file, type: "jpeg", quality: 88 });
+    await page.screenshot({ path: file, type: "jpeg", quality: 88, timeout: 180000 });
     await page.close();
     console.log("wrote", file);
   }

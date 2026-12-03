@@ -66,6 +66,11 @@ only 550 mm wide, which is the hard part and is not attempted here.
   a strip light at each end.
 - **End switches.** A limit switch with a long lever at each end of the chassis, which meets
   a stop plate at the end of the rail.
+- **Guide roller.** A short post on the mast's top bar with a 50 mm roller on a vertical
+  axle. On the rail it runs inside the **overhead guide rail**: a steel channel 60 mm wide,
+  open downwards, hung 2.9 m above the floor over the middle of every path. See
+  [the site concept](../../../docs/site-concept.md). The roller carries no weight; it stops
+  the trolley tipping over.
 
 The drums are smaller than the tyres, so on the rail the trolley moves 0.61 times as far per
 turn of the motor as on the floor. The software is told which it is standing on.
@@ -80,6 +85,12 @@ reach the ramps, take over from the tyres and pull the rear up.
 The ramps are **not designed**, and neither is how the trolley lines up with them. On the
 ramp it tilts about 8° nose up, so the mast must be all the way down.
 
+The overhead guide begins after the ramps, where the trolley stands level on the pipes. While
+it climbs, the mast top is lower and swings about 0.4 m, so the roller cannot be in the
+channel yet. It has to enter through a flared mouth once the trolley is up. That mouth is
+**not designed** either, and until the roller is inside, the trolley is as easy to tip as
+the table below says.
+
 ## Will it tip over?
 
 The same estimate as for the [Lifter](../lifter/README.md), from
@@ -93,8 +104,20 @@ The same estimate as for the [Lifter](../lifter/README.md), from
 | Rail | 2.41 m | 0.76 m | 0.28 m | 20° | 0.97 m/s | 0.24 m/s |
 
 - **Sideways is the weak direction,** because the rail is narrow. With the mast up, the
-  trolley tips if it leans 20°. Nothing but its own weight holds it on the pipes: the
+  trolley tips if it leans 20°. On the pipes alone, nothing but its own weight holds it: the
   flanges stop it sliding off, not lifting off.
+- **So the plan adds an overhead guide rail.** With the roller in the channel, the mast top
+  has 5 mm of play and the trolley can lean 0.1° at most, so it cannot tip sideways while it
+  is on the rail. The estimate for the roller, for a trolley balancing on one pipe:
+
+  | What pushes it | Force on the guide roller |
+  |---|---|
+  | Its own lean only | under 1 N |
+  | A plant catches the tool plate: 100 N at 2.4 m | 81 N |
+  | A person leans on the mast: 200 N at 1.5 m | 97 N |
+
+  The post, the channel and its hangers are meant to take 300 N sideways. None of them is
+  designed in detail or tested, and the guide does nothing on the floor or on the ramp.
 - **On the floor it is worse,** because the casters stand closer together than the pipes.
   The rule is: **mast down on the floor, always.** The software does not drive on the
   floor yet; when it does, it must refuse to raise the mast there.
@@ -123,7 +146,8 @@ electronics, and instead of its frame.
 | Aluminium plate 180 × 180 × 5 mm | 1 | Tool plate, drilled as the tool interface |
 | Metal angle brackets and pivot joints | About 16 | Mast foot, braces. Do not print these |
 | Swivel caster, 75 mm wheel | 2 | As on the Carrier, with its caster plates |
-| Bearing 608 | 4 | Front rollers |
+| Bearing 608 | 6 | Front rollers, and two in the guide roller |
+| Profile 20 × 20 mm, 150 mm, and a bolt M8 × 80 mm | 1 | Guide roller post and axle. The roller itself is not designed yet |
 | Bolt M8 × 120 mm with nuts and washers | 2 | Roller axles |
 | Screws M4 × 40 mm | 12 | Drums to the hub motors. Measure the motor first |
 | T-nuts and bolts, M5 and M6 | About 80 | |
@@ -233,8 +257,9 @@ firmware, driving on the floor between paths, and getting onto the rail.
 
 - A harvesting arm, and a mast that reaches the top of the crop.
 - The ramps onto the rail, and how the trolley finds them.
-- Something that holds the trolley down on the pipes. Until that exists, nobody walks
-  beside it while the mast is up.
+- The overhead guide rail in detail: the channel, its hangers, the roller and the mouth that
+  leads the roller in. Until it exists and is tested, nobody walks beside the trolley while
+  the mast is up.
 - What catches the carriage if the belt breaks.
 - The position markers and the sensor that reads them.
 - The stop plates at the rail ends.

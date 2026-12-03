@@ -13,14 +13,14 @@ nothing, because the system quietly tops up your meal credits for you.
 That is Simpo Grow, and we are building it in the open.
 
 <p align="center">
-  <img src="docs/images/scene-hall.jpg" alt="A grow hall with tall racks of lettuce under white lights; one robot reaches into a rack with a small arm, another lifts a tray on forks, and a third carries a tray down the aisle" width="100%">
+  <img src="docs/images/scene-hall.jpg" alt="A grow hall packed with racks of lettuce twelve levels high under white lights. In the narrow aisle between two racks an orange crane on a floor rail, held by a guide rail under the ceiling, carries a tray. In front, a small robot with an arm tends a tray on a table and another carries a crate of lettuce" width="100%">
 </p>
 <p align="center">
-  <img src="docs/images/scene-glasshouse.jpg" alt="A robot trolley on pipe rails between two tall rows of tomato plants, raising cameras on a mast" width="49%">
+  <img src="docs/images/scene-glasshouse.jpg" alt="A robot trolley on pipe rails between two tall rows of tomato plants, raising cameras on a mast whose top runs in a guide rail overhead" width="49%">
   <img src="docs/images/scene-doorstep.jpg" alt="A small delivery robot with an insulated box waiting at a front door at dusk, with glowing glasshouses and a data centre in the distance" width="49%">
 </p>
 
-<p align="center"><em>How it is meant to look: robots tending racks of salad, a trolley checking
+<p align="center"><em>How it is meant to look: a crane bringing trays of salad down to the robots, a trolley checking
 tomatoes, dinner arriving at the door. These are concept pictures made from our
 <a href="docs/robots.md">robot designs</a>. Nothing in them has been built yet.</em></p>
 

@@ -9,6 +9,7 @@ hardware/site-concept/dimensions.py.
 
 from __future__ import annotations
 
+import math
 from dataclasses import replace
 
 from simpo_lifter.geometry import LiftGeometry, Mass
@@ -61,6 +62,37 @@ ON_RAIL = replace(
     lift_max=ON_FLOOR.lift_max + RAIL_RISE,
     travel_height=ON_FLOOR.travel_height + RAIL_RISE,
 )
+
+
+GUIDE_H = 2.9  # underside of the overhead guide channel above the floor
+GUIDE_W, GUIDE_ROLLER_D = 0.06, 0.05
+GUIDE_ROLLER_Z = GUIDE_H + 0.03  # the roller's middle: it reaches 30 mm up into the channel
+GUIDE_RATED_N = 300.0  # sideways force the roller post and the hangers are meant to take
+
+
+def guide_play() -> float:
+    """How far the mast top can move sideways before the roller touches the channel."""
+    return (GUIDE_W - GUIDE_ROLLER_D) / 2
+
+
+def lean_in_guide_deg() -> float:
+    """The most the trolley can lean sideways while its roller is in the channel."""
+    return math.degrees(math.atan2(guide_play(), GUIDE_ROLLER_Z - PIPE_TOP))
+
+
+def guide_force(
+    push_n: float, push_height: float, lean_deg: float = 0.0, mass: float = 0.0, cg_z: float = 0.0
+) -> float:
+    """Sideways force on the guide roller, in newtons, when it alone keeps the trolley up.
+
+    The worst case: the trolley balances on one pipe, so its own weight gives no help.
+    `push_n` acts sideways at `push_height` above the floor; a trolley of `mass` whose
+    centre of mass is at `cg_z` and which leans `lean_deg` adds its own overturning moment.
+    """
+    arm = GUIDE_ROLLER_Z - PIPE_TOP
+    moment = push_n * (push_height - PIPE_TOP)
+    moment += mass * 9.81 * (cg_z - PIPE_TOP) * math.sin(math.radians(lean_deg))
+    return moment / arm
 
 
 def tyre_clearance_over_supports() -> float:

@@ -476,7 +476,7 @@ def glasshouse():
         1200,
         600,
         "Glasshouse with pipe rails",
-        "Cross-section of glasshouse crop rows with heating pipes on the floor that double as rails for a robot trolley.",
+        "Cross-section of glasshouse crop rows with heating pipes on the floor that double as rails for a robot trolley, and an overhead guide rail above each path.",
     )
     c.text(40, 44, "Glasshouse: the heating pipes are the rails", 24, 600)
     c.text(
@@ -547,13 +547,19 @@ def glasshouse():
         3,
     )
     c.rect(x(rx - 0.3), y(2.32), 0.6 * s, 0.1 * s, DARK, "none", 0, 2)
-    c.line([(x(rx), y(2.32)), (x(rx), y(2.9)), (x(rx - 0.42), y(3.1))], MACHINE, 4)
+    c.line([(x(rx - 0.18), y(2.32)), (x(rx - 0.18), y(2.75)), (x(rx - 0.5), y(3.05))], MACHINE, 4)
+    c.line([(x(rx), y(0.36)), (x(rx), y(d.GUIDE_H + 0.03))], DARK, 2.5)  # guide post
+    for row in range(rows - 1):  # overhead guide channel above every path, hung from the roof
+        gx = x(0.4 + (row + 0.5) * d.ROW_PITCH)
+        c.line([(gx, y(d.GUIDE_H + 0.06)), (gx, y(d.WIRE_H))], STEEL, 1)
+        c.rect(gx - 0.05 * s, y(d.GUIDE_H + 0.06), 0.1 * s, 0.06 * s, "none", INK, 1.6)
     c.person(x(-0.65), floor, s)
 
     c.tag(1, x(0.4 + 0.5 * d.ROW_PITCH), y(0.1) - 22)
     c.tag(2, x(rx) + 44, y(1.3))
     c.tag(3, x(0.4 + 3 * d.ROW_PITCH) + 30, y(3.2))
     c.tag(4, x(0.4 + 3 * d.ROW_PITCH) + 30, y(d.WIRE_H + 0.5))
+    c.tag(5, x(0.4 + 2.5 * d.ROW_PITCH) + 20, y(d.GUIDE_H + 0.03))
     c.dim(
         (x(0.4 + 2 * d.ROW_PITCH), floor + 22),
         (x(0.4 + 3 * d.ROW_PITCH), floor + 22),
@@ -570,11 +576,12 @@ def glasshouse():
             (2, "Robot trolley with a lift", "Rides the pipes and reaches the whole plant"),
             (3, "High-wire crop", "Grows from a hanging gutter up to a wire"),
             (4, "Lamps", "For the dark season"),
+            (5, "Overhead guide rail", f"At {d.GUIDE_H} m. A roller on the trolley runs in it"),
         ],
         "Parts",
         row=44,
     )
-    c.add(f'<path d="M770 330H1160" stroke="{MUTED}"/>')
+    c.add(f'<path d="M770 364H1160" stroke="{MUTED}"/>')
     for i, line in enumerate(
         [
             "Pipe rails are the standard way to heat and work a",
@@ -583,9 +590,13 @@ def glasshouse():
             "",
             "A trolley changes row on a flat concrete path at the",
             "end of the rows, where it drives on its own wheels.",
+            "",
+            "The guide rail carries no weight. It holds the top of",
+            "the trolley, so a tall machine on a narrow rail cannot",
+            "tip over.",
         ]
     ):
-        c.text(770, 362 + i * 20, line, 13)
+        c.text(770, 392 + i * 20, line, 13)
     c.save("glasshouse.svg")
 
 

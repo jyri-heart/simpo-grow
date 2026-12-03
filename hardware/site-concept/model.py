@@ -268,6 +268,11 @@ def trolley(lift):
         for i in range(4)
         for j in range(4)
     ]
+    # Guide post: a fixed post at the back with a roller that runs in the overhead guide
+    # channel. Its height is given above the floor, so take off what the rail adds.
+    post_top = d.GUIDE_H - RAIL_TOP
+    body.append(box(-0.025, -0.6, 0.27, 0.05, 0.05, post_top - 0.27))
+    body.append(rod((0, -0.575, post_top - 0.005), (0, -0.575, post_top + 0.04), 0.05))
     return {"robot": body, "crane": lift_parts, "white": arm, "service": crate, "fruit": fruit}
 
 
@@ -342,7 +347,7 @@ def glasshouse_bay():
 
     # Pipe rails: in each path a supply pipe and a return pipe, joined at the far end, fed
     # from headers sunk into the edge of the concrete path so trolleys can drive across.
-    supply, back, supports = [], [], []
+    supply, back, supports, guides = [], [], [], []
     for path_x in paths:
         left, right = path_x - d.PIPE_GAUGE / 2, path_x + d.PIPE_GAUGE / 2
         supply.append(rod((left, row_start, d.PIPE_H), (left, row_end, d.PIPE_H), d.PIPE_D))
@@ -364,6 +369,39 @@ def glasshouse_bay():
                 )
             )
             support_y += 1.6
+        # Overhead guide: a channel open downwards above the middle of the path, hung from
+        # the roof structure. It starts where a trolley has finished climbing onto the pipes:
+        # before that its top is lower and tilted, and would not meet the channel.
+        guide_start = row_start
+        for side in (-1, 1):
+            guides.append(
+                box(
+                    path_x + side * (d.GUIDE_W / 2 + 0.002) - 0.002,
+                    guide_start,
+                    d.GUIDE_H,
+                    0.004,
+                    row_end - guide_start,
+                    0.05,
+                )
+            )
+        guides.append(
+            box(
+                path_x - d.GUIDE_W / 2 - 0.004,
+                guide_start,
+                d.GUIDE_H + 0.05,
+                d.GUIDE_W + 0.008,
+                row_end - guide_start,
+                0.004,
+            )
+        )
+        hanger_y = guide_start + 0.3
+        while hanger_y < row_end:
+            guides.append(
+                rod(
+                    (path_x, hanger_y, d.GUIDE_H + 0.05), (path_x, hanger_y, d.EAVE_H - 0.15), 0.012
+                )
+            )
+            hanger_y += d.GUIDE_HANGER_PITCH
     supply.append(rod((-1.4, 0.3, -0.02), (BAY_W + 0.4, 0.3, -0.02), 0.11))
     back.append(rod((-1.4, 0.1, -0.02), (BAY_W + 0.4, 0.1, -0.02), 0.11))
 
@@ -388,6 +426,7 @@ def glasshouse_bay():
             "lights": (lights, "lights"),
             "pipe_rail_supply": (supply, "heat"),
             "pipe_rail_return": (back, "heat_return"),
+            "guide_rail": (guides, "steel"),
             "trolley_chassis": (robots["robot"], "robot"),
             "trolley_lift": (robots["crane"], "crane"),
             "trolley_arm": (robots["white"], "white"),
