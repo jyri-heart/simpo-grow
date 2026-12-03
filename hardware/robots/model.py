@@ -512,60 +512,107 @@ def rail_trolley(tool_height=1.6):
 
 
 def delivery_rover():
+    """The delivery rover. See hardware/robots/delivery-rover/README.md for the design."""
     p = Parts()
-    half_l, half_w = d.ROVER_L / 2, 0.24
+    frame_l, frame_w = 0.66, 0.46
+    half_l, half_w = frame_l / 2, frame_w / 2
+    low = d.ROVER_RAIL_Z
+    deck = low + PROFILE
+    box_l, box_w, box_h = d.ROVER_BOX
+    top = deck + 0.20  # the upper frame holds the box at about two thirds of its height
+    for z in (low, top):
+        for y in (-half_w, half_w - PROFILE):
+            p.add("frame", box(-half_l, y, z, frame_l, PROFILE, PROFILE))
+        for x in (-half_l, half_l - PROFILE):
+            p.add("frame", box(x, -half_w, z, PROFILE, frame_w, PROFILE))
+    for x in (-half_l, half_l - PROFILE):
+        for y in (-half_w, half_w - PROFILE):
+            p.add("frame", box(x, y, low, PROFILE, PROFILE, top - low))
+    p.add("frame", cbox(0, 0, deck, frame_l - 0.06, frame_w - 0.06, 0.004))
+
     for side in (-1, 1):
-        for x in (-0.25, 0, 0.25):
-            tyre, hub = wheel(x, side * (half_w + 0.035), d.ROVER_WHEEL_D, 0.06)
-            p.add("drive", tyre)
-            p.add("frame", hub)
-            p.add("printed", cbox(x, side * (half_w - 0.01), 0.07, 0.06, 0.03, 0.08))  # wheel arm
-    p.add("frame", cbox(0, 0, 0.12, d.ROVER_L, 2 * half_w - 0.04, 0.08))  # chassis tub
-    p.add("power", cbox(-0.1, 0, 0.2, 0.22, 0.16, 0.02))  # battery, seen from below the box
-    box_z = 0.2
-    body = (
-        cq.Workplane("XY")
-        .box(
-            (d.ROVER_L - 0.06) * MM,
-            (2 * half_w - 0.06) * MM,
-            (d.ROVER_H - 0.1) * MM,
-            centered=(True, True, False),
+        # Front: a driven wheel on a post that drops from the frame, and its parking brake.
+        x, y = d.ROVER_DRIVE_X, side * 0.28
+        tyre, hub = wheel(x, y, d.ROVER_WHEEL_D, 0.065)
+        p.add("drive", tyre)
+        p.add("frame", hub)
+        post_y = side * (half_w - PROFILE / 2)
+        p.add(
+            "frame",
+            cbox(
+                x,
+                post_y,
+                d.ROVER_WHEEL_D / 2 - 0.02,
+                PROFILE,
+                PROFILE,
+                low - d.ROVER_WHEEL_D / 2 + 0.02,
+            ),
         )
-        .edges("|Z")
-        .fillet(0.06 * MM)
-        .translate((0, 0, box_z * MM))
-    )
-    p.add("body", body.val())
-    lid_z = box_z + d.ROVER_H - 0.1
-    lid = (
-        cq.Workplane("XY")
-        .box(
-            (d.ROVER_L - 0.04) * MM,
-            (2 * half_w - 0.04) * MM,
-            0.035 * MM,
-            centered=(True, True, False),
+        p.add(
+            "printed", cbox(x, post_y, d.ROVER_WHEEL_D / 2 - 0.035, 0.07, 0.034, 0.04)
+        )  # axle clamp
+        p.add("printed", cbox(x - 0.15, y, 0.15, 0.03, 0.06, 0.05))  # brake shoe
+        p.add("drive", rod((x - 0.165, y, 0.175), (x - 0.215, post_y, 0.2), 0.03))  # brake solenoid
+        # Rear: a swivel caster.
+        x, y = d.ROVER_CASTER_X, side * 0.19
+        tyre, hub = wheel(x - 0.03, y, d.ROVER_CASTER_D, 0.045)
+        p.add("drive", tyre)
+        p.add("frame", hub)
+        p.add(
+            "frame", cbox(x, y, d.ROVER_CASTER_D - 0.01, 0.09, 0.07, low - d.ROVER_CASTER_D + 0.01)
         )
-        .edges("|Z")
-        .fillet(0.06 * MM)
-        .translate((0, 0, lid_z * MM))
-    )
-    p.add("printed", lid.val())
-    p.add("brain", box(half_l - 0.035, -0.12, box_z + 0.14, 0.02, 0.24, 0.05))  # camera bar
+    p.add("frame", box(d.ROVER_CASTER_X - PROFILE / 2, -half_w, low, PROFILE, frame_w, PROFILE))
+
+    p.add("power", cbox(0.19, 0, 0.105, 0.22, 0.16, 0.08))  # battery, slung under the deck
+    p.add("brain", cbox(-0.03, 0.07, 0.125, 0.12, 0.09, 0.06))
+    p.add("brain", cbox(-0.03, -0.07, 0.125, 0.10, 0.07, 0.06))
+
+    # The insulated box, its lid, and the hinged frame that locks the lid down.
+    p.add("body", cbox(0, 0, deck + 0.004, box_l, box_w, box_h - 0.06))
+    lid_z = deck + 0.004 + box_h - 0.06
+    p.add("body", cbox(0, 0, lid_z + 0.004, box_l, box_w, 0.056))
+    lid_top = lid_z + 0.06
+    for y in (-0.14, 0.14):
+        p.add("frame", box(-half_l + 0.01, y - 0.01, lid_top, frame_l - 0.02, 0.02, 0.02))
+    for side in (-1, 1):
+        p.add(
+            "printed",
+            cbox(
+                -half_l + 0.01,
+                side * 0.14,
+                top + PROFILE,
+                0.04,
+                0.05,
+                lid_top - top - PROFILE + 0.02,
+            ),
+        )  # hinge
     p.add(
-        "brain", rod((half_l - 0.1, 0, lid_z + 0.035), (half_l - 0.1, 0, lid_z + 0.075), 0.07)
-    )  # lidar
-    p.add(
-        "drive", box(half_l - 0.03, -half_w + 0.04, 0.13, 0.015, 2 * half_w - 0.08, 0.05)
-    )  # bumper
+        "printed",
+        cbox(half_l - 0.01, 0, top + PROFILE, 0.045, 0.09, lid_top - top - PROFILE + 0.02),
+    )  # latch
+    p.add("brain", cbox(half_l + 0.02, 0.13, top - 0.02, 0.02, 0.08, 0.11))  # keypad
+    p.add("brain", cbox(half_l + 0.012, -0.1, top, 0.024, 0.1, 0.03))  # camera
     p.add(
         "stop",
-        rod((-half_l + 0.08, 0.12, lid_z + 0.035), (-half_l + 0.08, 0.12, lid_z + 0.06), 0.04),
+        rod((-half_l + 0.06, 0.16, lid_top + 0.02), (-half_l + 0.06, 0.16, lid_top + 0.05), 0.04),
     )
+
+    for end in (-1, 1):  # bumpers, lights and reflectors
+        x = end * (half_l + 0.015)
+        p.add("drive", cbox(x, 0, low - 0.01, 0.03, frame_w, 0.05))
+        p.add(
+            "body" if end > 0 else "stop",
+            cbox(end * (half_l + 0.005), 0, top + 0.005, 0.012, 0.16, 0.02),
+        )
+    for y in (-half_w - 0.002, half_w + 0.002):
+        p.add("tool", cbox(-0.12, y, top + 0.005, 0.1, 0.004, 0.02))  # side reflectors
+    rod_x, rod_y = -half_l + 0.015, -half_w + 0.015
+    p.add("printed", cbox(rod_x, rod_y, top + PROFILE, 0.03, 0.03, 0.04))
+    p.add("frame", rod((rod_x, rod_y, top + PROFILE), (rod_x, rod_y, d.ROVER_FLAG_H), 0.008))
+    p.add("printed", box(rod_x, rod_y - 0.002, d.ROVER_FLAG_H - 0.09, 0.12, 0.004, 0.08))  # flag
     p.add(
-        "frame",
-        rod((-half_l + 0.06, -0.15, lid_z + 0.035), (-half_l + 0.06, -0.15, lid_z + 0.5), 0.008),
-    )
-    p.add("printed", box(-half_l + 0.06, -0.152, lid_z + 0.41, 0.1, 0.004, 0.08))  # flag
+        "stop", rod((rod_x, rod_y, d.ROVER_FLAG_H), (rod_x, rod_y, d.ROVER_FLAG_H + 0.03), 0.03)
+    )  # lamp
     return p
 
 

@@ -1,0 +1,13 @@
+[project]
+name = "simpo-rover"
+version = "0.1.0"
+description = "Rule check, slope and heat estimates, handover logic and simulator for the delivery rover"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+simpo-rover-sim = "simpo_rover.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

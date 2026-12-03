@@ -42,5 +42,9 @@ RAIL_RISE = PIPE_H + PIPE_D / 2 + RAIL_DRUM_D / 2 - WHEEL_D / 2  # lift when it 
 TROLLEY_AXLE_X, TROLLEY_ROLLER_X = -0.40, 0.40
 
 # ---- delivery rover
-ROVER_L, ROVER_H = 0.70, 0.45
-ROVER_WHEEL_D = 0.20
+ROVER_L, ROVER_W, ROVER_H = 0.72, 0.64, 0.57  # inside the Finnish limits of 0.80, 0.65, 0.80
+ROVER_WHEEL_D, ROVER_CASTER_D = 0.254, 0.16  # 10 inch hub motors in front, casters behind
+ROVER_DRIVE_X, ROVER_CASTER_X = 0.20, -0.24
+ROVER_RAIL_Z = 0.19  # underside of the frame
+ROVER_BOX = (0.60, 0.40, 0.32)  # a catering box of expanded polypropylene, with its lid
+ROVER_FLAG_H = 1.30

@@ -15,6 +15,7 @@ dependencies = [
     "simpo-lifter",
     "simpo-tender",
     "simpo-trolley",
+    "simpo-rover",
 ]
 
 [dependency-groups]
@@ -25,7 +26,7 @@ cad = ["cadquery>=2.5"]  # only for hardware/**/model.py; not installed by defau
 package = false
 
 [tool.uv.workspace]
-members = ["core", "services/*", "sim", "dev", "robotics/carrier", "robotics/lifter", "robotics/tender", "robotics/trolley"]
+members = ["core", "services/*", "sim", "dev", "robotics/carrier", "robotics/lifter", "robotics/tender", "robotics/trolley", "robotics/rover"]
 
 [tool.uv.sources]
 simpo-core = { workspace = true }
@@ -39,9 +40,10 @@ simpo-carrier = { workspace = true }
 simpo-lifter = { workspace = true }
 simpo-tender = { workspace = true }
 simpo-trolley = { workspace = true }
+simpo-rover = { workspace = true }
 
 [tool.pytest.ini_options]
-testpaths = ["core/tests", "services", "sim/tests", "dev/tests", "firmware/tests", "robotics/carrier/tests", "robotics/lifter/tests", "robotics/tender/tests", "robotics/trolley/tests"]
+testpaths = ["core/tests", "services", "sim/tests", "dev/tests", "firmware/tests", "robotics/carrier/tests", "robotics/lifter/tests", "robotics/tender/tests", "robotics/trolley/tests", "robotics/rover/tests"]
 addopts = "--import-mode=importlib"
 
 [tool.ruff]

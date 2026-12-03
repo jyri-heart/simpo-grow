@@ -174,15 +174,20 @@ def trolley(c):
 
 
 def rover(c):
-    for x in (0.1, 0.35, 0.6):
-        c.wheel(x, d.ROVER_WHEEL_D)
-    c.box(0, 0.12, d.ROVER_L, 0.1, DRIVE, 6)
-    c.box(0.04, 0.22, d.ROVER_L - 0.08, d.ROVER_H - 0.1, "#ffffff", 10)
-    c.box(0.04, 0.22 + d.ROVER_H - 0.16, d.ROVER_L - 0.08, 0.06, PRINTED, 6)
-    c.box(0.22, 0.15, 0.2, 0.06, POWER, 2)
-    c.box(d.ROVER_L - 0.14, 0.3, 0.1, 0.07, BRAIN, 2)
-    c.line([(0.1, 0.22 + d.ROVER_H - 0.1), (0.1, 0.22 + d.ROVER_H + 0.25)], INK, 2)
-    c.box(0.1, 0.22 + d.ROVER_H + 0.16, 0.1, 0.07, PRINTED, 1)  # flag
+    mid = d.ROVER_L / 2
+    low, deck = d.ROVER_RAIL_Z, d.ROVER_RAIL_Z + 0.03
+    c.box(mid - 0.01, deck, 0.02, d.ROVER_FLAG_H - deck, MUTED, 1)
+    c.box(0.03, low, 0.66, 0.23, MUTED, 3)  # frame
+    c.box(0.06, deck, d.ROVER_BOX[0], d.ROVER_BOX[2], "#ffffff", 6)  # insulated box
+    c.box(0.04, deck + d.ROVER_BOX[2], 0.64, 0.02, PRINTED, 2)  # lid frame and latch
+    c.box(mid + 0.08, 0.105, 0.22, 0.08, POWER)
+    c.box(mid - 0.09, 0.125, 0.12, 0.06, BRAIN)
+    c.box(d.ROVER_L - 0.03, low + 0.15, 0.03, 0.1, BRAIN, 2)  # keypad and camera
+    c.box(0, low - 0.01, 0.03, 0.05, DRIVE, 2)
+    c.box(d.ROVER_L - 0.03, low - 0.01, 0.03, 0.05, DRIVE, 2)
+    c.wheel(mid + d.ROVER_DRIVE_X, d.ROVER_WHEEL_D)
+    c.wheel(mid + d.ROVER_CASTER_X - 0.03, d.ROVER_CASTER_D, GREY)
+    c.box(mid - 0.01, d.ROVER_FLAG_H - 0.09, 0.12, 0.08, PRINTED, 1)  # flag
 
 
 def person(c):

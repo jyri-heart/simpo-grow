@@ -36,7 +36,7 @@ and orange for printed structure.
 | **Tender** | Plants and collects seedlings and inspects with a camera; harvesting and assembly need a stronger arm | Drive base, a lift column and a small printed arm on its carriage |
 | **Lifter** | Puts trays into and takes them out of rack positions up to about 1.6 m | Drive base on two legs that reach under the load, a mast of aluminium profile and forks |
 | **Rail trolley** | Photographs tall crops in the glasshouse, row by row; tending and harvesting them need an arm that does not exist yet | Its own long chassis that drives on the floor and on the pipe rails, the Lifter's mast, and a camera head |
-| **Delivery rover** | Carries meals from the dispatch dock to homes | Its own six-wheeled chassis and an insulated box |
+| **Delivery rover** | Carries one order from the dispatch dock to a door, on a known route with a person watching | Its own outdoor chassis on two driven wheels and two casters, and a bought insulated box with a locking lid |
 
 Carrier and Tender are one machine with two tools. The Lifter is the same base with legs and
 a mast bolted to its frame: working out its [detailed design](../hardware/robots/lifter/README.md)
@@ -57,7 +57,7 @@ prototype and for a first tray bay.
 </p>
 <p>
   <img src="../hardware/robots/images/model-rail-trolley.png" alt="Rail trolley on pipe rails with its mast and camera head" width="34%">
-  <img src="../hardware/robots/images/model-delivery-rover.png" alt="Delivery rover with six wheels and an insulated box" width="34%">
+  <img src="../hardware/robots/images/model-delivery-rover.png" alt="Delivery rover: an insulated box in a frame on two large wheels and two casters" width="34%">
 </p>
 
 Top row: Carrier, Tender and Lifter, all built on the same drive base. It is drawn without side
@@ -94,7 +94,9 @@ an open motor controller are a common base for home-built mobile robots.
 - **On rails**, the trolley only needs to know how far along the row it is. It counts wheel
   turns and corrects the count at markers along the rail.
 - **Outdoors**, the rover uses satellite positioning, cameras and a map of permitted paths. This
-  is the hardest of the four and the most regulated.
+  is the hardest of the four and the most regulated. None of it is designed: the rover's
+  [detailed design](../hardware/robots/delivery-rover/README.md) covers the machine, the rules
+  it must fit and how long it keeps food hot, not finding its way.
 - **A fleet manager** hands out jobs, keeps robots from blocking each other and sends them to
   charge. It takes its work from the tray scheduler and the orders service.
 
@@ -169,7 +171,12 @@ uv run --group cad python hardware/robots/model.py
    [detailed design](../hardware/robots/rail-trolley/README.md) with a parts list, printable
    parts, tipping estimates and rail and scanning software tested in simulation. It sees the
    crop up to 2.7 m, not to the top, and does not harvest.
-6. **A printer cell.** Robots unload printers and deliver parts, the first piece of stage 3.
+6. **Delivery rover, starting with its box.** Measure how long a catering box keeps one meal
+   hot outdoors; then build the chassis and try it on private ground. Started: a
+   [detailed design](../hardware/robots/delivery-rover/README.md) sized to the Finnish rules for
+   light automated goods carriers, with printable parts, slope and heat estimates and handover
+   software tested in simulation. It has no outdoor navigation and does not go out on ice.
+7. **A printer cell.** Robots unload printers and deliver parts, the first piece of stage 3.
 
 ## Open questions
 
