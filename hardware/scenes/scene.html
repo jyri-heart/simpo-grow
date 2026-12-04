@@ -298,10 +298,10 @@
         rack(-AISLE / 2, -1, SHOWN, true);
         // the next modules stand back to back with this one, each with its own aisle and crane
         const moduleW = 2 * RACK_D + AISLE;
+        const NEXT = 3; // positions of the neighbouring modules that are drawn
         for (const side of [-1, 1]) {
-          rack(side * (moduleW - AISLE / 2), -side, 3, false);
-          rack(side * (moduleW + AISLE / 2), side, 2, false);
-          box(-3.4, side * moduleW - 0.045, 0, SHOWN * POSITION + 4.4, 0.09, 0.06, rail);
+          rack(side * (moduleW - AISLE / 2), -side, NEXT, false);
+          rack(side * (moduleW + AISLE / 2), side, NEXT, false);
         }
         lettuces(places.splice(0));
 
@@ -312,25 +312,32 @@
         box(SHOWN * POSITION + 1.5, -10, 0, 0.2, 20, HALL_H, wall, false);
         for (const y of [-8.2, 8]) box(-12, y, 0, 32, 0.2, HALL_H, wall, false);
 
-        // the crane: floor rail, overhead guide rail, two masts and a carriage with forks
-        const railEnd = -3.4;
-        box(railEnd, -0.045, 0, SHOWN * POSITION + 1 - railEnd, 0.09, 0.06, rail);
-        const guideZ = HALL_H - 0.45;
-        box(railEnd, -0.06, guideZ, SHOWN * POSITION + 1 - railEnd, 0.12, 0.1, rail, false);
-        for (let x = railEnd + 0.5; x < SHOWN * POSITION; x += 2.5) box(x - 0.03, -0.03, guideZ + 0.1, 0.06, 0.06, 0.35, steel, false);
-        const cx = (close ? 0 : 2.5) + 0.05 + TRAY_L / 2, level = close ? 2 : 5, cz = FIRST + level * PITCH;
-        box(cx - 1.75, -0.3, 0.06, 3.5, 0.6, 0.28, machine);
-        for (const x of [cx - 1.45, cx + 1.45]) {
-          box(x - 0.09, -0.11, 0.34, 0.18, 0.22, guideZ - 0.4, machine);
-          box(x - 0.14, -0.2, guideZ - 0.12, 0.28, 0.4, 0.1, dark);
-          for (const y of [-0.115, 0.115]) rod([x, y, guideZ - 0.02], [x, y, guideZ + 0.08], 0.09, dark);
+        // every pair of racks has its own aisle and its own crane: floor rail, overhead guide
+        // rail, two masts and a carriage with forks
+        const railEnd = -3.4, guideZ = HALL_H - 0.45;
+        function crane(y, cx, level, length) {
+          const cz = FIRST + level * PITCH;
+          box(railEnd, y - 0.045, 0, length - railEnd, 0.09, 0.06, rail);
+          box(railEnd, y - 0.06, guideZ, length - railEnd, 0.12, 0.1, rail, false);
+          for (let x = railEnd + 0.5; x < length - 1; x += 2.5) box(x - 0.03, y - 0.03, guideZ + 0.1, 0.06, 0.06, 0.35, steel, false);
+          box(cx - 1.75, y - 0.3, 0.06, 3.5, 0.6, 0.28, machine);
+          for (const x of [cx - 1.45, cx + 1.45]) {
+            box(x - 0.09, y - 0.11, 0.34, 0.18, 0.22, guideZ - 0.4, machine);
+            box(x - 0.14, y - 0.2, guideZ - 0.12, 0.28, 0.4, 0.1, dark);
+            for (const dy of [-0.115, 0.115]) rod([x, y + dy, guideZ - 0.02], [x, y + dy, guideZ + 0.08], 0.09, dark);
+          }
+          box(cx - 1.45, y - 0.08, guideZ - 0.2, 2.9, 0.16, 0.14, machine);
+          box(cx - 1.34, y - 0.62, cz - 0.16, 2.68, 1.24, 0.1, dark);
+          for (const x of [cx - 0.8, cx + 0.62]) box(x, y - 0.66, cz - 0.06, 0.18, 1.32, 0.04, steel);
+          tray(cx - TRAY_L / 2, y - TRAY_D / 2, cz);
+          box(cx - 0.2, y - 0.28, 0.34, 0.4, 0.56, 0.5, dark);
+          return cz;
         }
-        box(cx - 1.45, -0.08, guideZ - 0.2, 2.9, 0.16, 0.14, machine);
-        box(cx - 1.34, -0.62, cz - 0.16, 2.68, 1.24, 0.1, dark);
-        for (const x of [cx - 0.8, cx + 0.62]) box(x, -0.66, cz - 0.06, 0.18, 1.32, 0.04, steel);
-        tray(cx - TRAY_L / 2, -TRAY_D / 2, cz);
+        const cx = (close ? 0 : 2.5) + 0.05 + TRAY_L / 2;
+        const cz = crane(0, cx, close ? 2 : 5, SHOWN * POSITION + 1);
+        crane(-moduleW, 0.05 + TRAY_L / 2, 8, NEXT * POSITION + 1);
+        crane(moduleW, 2.5 + 0.05 + TRAY_L / 2, 3, NEXT * POSITION + 1);
         lettuces(places.splice(0));
-        box(cx - 0.2, -0.28, 0.34, 0.4, 0.56, 0.5, dark);
 
         // work cell: the crane sets a tray on a station at the aisle end, where robots work
         const sx = -2.95, sy = AISLE / 2 + 0.05;
@@ -355,7 +362,7 @@
         carrier.parts.crop.visible = false;
         lettuces(lettuceBed(load.x0 + 0.02, load.y0 + 0.02, load.x1 - 0.02, load.y1 - 0.02, load.z0 - 0.01, 0.16));
         if (close) look([-7.3, -2.1, 1.5], [-1.6, 0.8, 1.2], 46);
-        else look([-11.5, -0.7, 3.3], [5, 0.15, 2.4], 50);
+        else look([-12.3, -0.7, 3.2], [5, 0.1, 2.9], 56);
         return { bloom: 0.3, exposure: 1.1 };
       }
 
