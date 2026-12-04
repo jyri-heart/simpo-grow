@@ -37,6 +37,12 @@ KITCHEN = (100, 30, 40, 20)
 RECOVERY = (140, 30, 30, 20)
 MODULES_PER_HALL = 4
 
+# ---- transfer car: one crane serves several aisles
+TRANSFER_LANE_W = 4.4  # lane across the back ends of the aisles, as wide as a crane is long
+CRANE_L = 3.5  # the crane's base along the aisle, between its two masts and beyond
+CRANES_PER_HALL = 2  # for four aisles: either crane can reach every aisle
+CAR_GAUGE = 3.0  # between the two rails the car runs on
+
 # ---- glasshouse bay with high-wire crops
 ROW_PITCH = 1.6
 WIRE_H = 4.5

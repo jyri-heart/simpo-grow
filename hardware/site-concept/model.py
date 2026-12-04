@@ -6,6 +6,7 @@ Writes two models to the `models/` directory next to this file, each as GLB (col
 web and 3D viewers) and STEP (for CAD programs):
 
 - `rack-module`: one rack module in detail, with its crane and work cell
+- `rack-hall`: four modules sharing two cranes by a transfer car across the aisle ends
 - `glasshouse-bay`: a few glasshouse rows in detail, with pipe rails and trolley robots
 - `site`: the whole example site as simple building volumes
 
@@ -202,6 +203,119 @@ def rack_module():
             "work_cell": (robot, "robot"),
             "guard": (guard, "lights"),
             "person": (person(-0.9, cell_y + 2.0), "person"),
+        },
+    )
+
+
+# ---- rack hall with a transfer car (X across the aisles, Y along them, Z up)
+
+GUIDE_Z = d.HALL_H - 0.3  # underside of the top guide rails
+
+
+def stacker(x, y, level, parts):
+    """A two-mast crane centred at (x, y) on its aisle rail, with a tray at the given level."""
+    half = d.CRANE_L / 2
+    parts["crane"] += [
+        box(x - 0.3, y - half, 0.06, 0.6, d.CRANE_L, 0.28),
+        box(x - 0.08, y - half + 0.2, GUIDE_Z - 0.2, 0.16, d.CRANE_L - 0.4, 0.14),
+        box(x - 0.62, y - 1.34, level_z(level) - 0.16, 1.24, 2.68, 0.1),
+    ]
+    for mast_y in (y - half + 0.2, y + half - 0.38):
+        parts["crane"].append(box(x - 0.11, mast_y, 0.34, 0.22, 0.18, GUIDE_Z - 0.5))
+    body, leaves = tray(x - d.TRAY_D / 2, y - d.TRAY_L / 2, level_z(level) - 0.06)
+    parts["trays"].append(body)
+    parts["crop"].append(leaves)
+
+
+def transfer_car(x, parts):
+    """The car at aisle centre x: a low frame on two rails, with a portal that holds the
+    top of the crane, and stubs of aisle rail and guide rail for the crane to drive onto."""
+    lane = d.TRANSFER_LANE_W
+    y0, y1 = -lane + 0.3, -0.12  # the car fills the lane but for a gap to the rack ends
+    mid = (y0 + y1) / 2
+    for rail_y in (mid - d.CAR_GAUGE / 2, mid + d.CAR_GAUGE / 2):
+        for wheel_x in (x - 0.55, x + 0.55):
+            parts["car"].append(
+                rod((wheel_x, rail_y - 0.06, 0.14), (wheel_x, rail_y + 0.06, 0.14), 0.2)
+            )
+    parts["car"] += [
+        box(x - 0.75, y0, 0.1, 1.5, y1 - y0, 0.1),  # deck, level with the aisle floor rail
+        box(x - 0.75, y0, 0.2, 0.1, 0.1, GUIDE_Z + 0.1),  # portal: two legs on the far end
+        box(x + 0.65, y0, 0.2, 0.1, 0.1, GUIDE_Z + 0.1),
+        box(x - 0.75, y0, GUIDE_Z + 0.2, 1.5, 0.1, 0.12),
+        box(x - 0.05, y0, GUIDE_Z + 0.08, 0.1, y1 - y0, 0.12),  # arm that carries the guide stub
+        box(x - 0.2, mid - 0.25, 0.2, 0.4, 0.5, 0.35),  # drive
+    ]
+    parts["rails"] += [
+        box(x - 0.05, y0, 0.2, 0.1, y1 - y0, 0.06),  # stub of aisle rail on the deck
+        box(x - 0.05, y0, GUIDE_Z, 0.1, y1 - y0, 0.08),  # stub of guide rail under the arm
+    ]
+
+
+def rack_hall():
+    aisles = d.MODULES_PER_HALL
+    width = aisles * d.MODULE_W
+    lane = d.TRANSFER_LANE_W
+    parts = {k: [] for k in ("steel", "trays", "crop", "lights", "rails", "crane", "car", "cell")}
+    for module in range(aisles):
+        x0 = module * d.MODULE_W
+        mid = x0 + AISLE_MID
+        for rack_x in (x0 + side for side in RACK_SIDES):
+            for position in range(d.POSITIONS + 1):
+                y = position * d.POSITION_PITCH - POST / 2
+                for x in (rack_x, rack_x + d.RACK_D - POST):
+                    parts["steel"].append(box(x, y, 0, POST, POST, RACK_TOP))
+            for level in range(d.LEVELS):  # one long slab of trays and one of crop per level
+                z = level_z(level)
+                parts["trays"].append(box(rack_x + 0.05, 0.05, z, d.TRAY_D, d.RACK_L - 0.1, 0.07))
+                parts["crop"].append(
+                    box(rack_x + 0.1, 0.1, z + 0.07, d.TRAY_D - 0.1, d.RACK_L - 0.2, 0.16)
+                )
+                parts["lights"].append(
+                    box(
+                        rack_x + 0.1,
+                        0.1,
+                        z + d.LEVEL_PITCH - 0.13,
+                        d.RACK_D - 0.2,
+                        d.RACK_L - 0.2,
+                        0.03,
+                    )
+                )
+        parts["rails"] += [
+            box(mid - 0.05, 0, 0.2, 0.1, d.RACK_L + 2.6, 0.06),  # aisle rail, raised to deck height
+            box(mid - 0.05, 0, GUIDE_Z, 0.1, d.RACK_L + 2.6, 0.08),
+        ]
+        table_y = d.RACK_L + 0.5
+        parts["cell"].append(box(mid - 0.7, table_y, 0, 1.4, d.TRAY_L + 0.2, 0.85))
+    # the lane across the back ends of the aisles: two floor rails and a rail for the portal
+    lane_mid = (-lane + 0.3 - 0.12) / 2
+    for rail_y in (lane_mid - d.CAR_GAUGE / 2, lane_mid + d.CAR_GAUGE / 2):
+        parts["rails"].append(box(-0.5, rail_y - 0.04, 0, width + 1.0, 0.08, 0.06))
+    parts["rails"].append(box(-0.5, -lane + 0.25, GUIDE_Z + 0.34, width + 1.0, 0.2, 0.1))
+
+    # two cranes: one at work in the first aisle, one on the car on its way to the third
+    stacker(AISLE_MID, 6 * d.POSITION_PITCH, 7, parts)
+    car_x = 2 * d.MODULE_W + AISLE_MID - 1.4  # between two aisles, moving
+    transfer_car(car_x, parts)
+    stacker(car_x, lane_mid, 2, parts)
+    for solids in parts.values():
+        for i, solid in enumerate(solids):
+            if not isinstance(solid, cq.Shape):
+                solids[i] = solid.val()
+    floor = [box(-1.5, -lane - 0.5, -0.1, width + 3.0, d.MODULE_L + lane + 1.5, 0.1)]
+    return assemble(
+        "rack_hall",
+        {
+            "floor": (floor, "floor"),
+            "racks": (parts["steel"], "steel"),
+            "trays": (parts["trays"], "trays"),
+            "crop": (parts["crop"], "crop"),
+            "lights": (parts["lights"], "lights"),
+            "rails": (parts["rails"], "tanks"),
+            "cranes": (parts["crane"], "crane"),
+            "transfer_car": (parts["car"], "robot"),
+            "work_cells": (parts["cell"], "robot"),
+            "person": (person(-0.9, -1.5), "person"),
         },
     )
 
@@ -590,6 +704,7 @@ def main():
     # name, assembly, and how finely curved surfaces are meshed (mm, radians)
     models = (
         ("rack-module", rack_module(), 2, 0.3),
+        ("rack-hall", rack_hall(), 4, 0.5),
         ("glasshouse-bay", glasshouse_bay(), 6, 0.9),
         ("site", site(), 20, 0.3),
     )

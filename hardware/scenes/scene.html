@@ -312,14 +312,16 @@
         box(SHOWN * POSITION + 1.5, -10, 0, 0.2, 20, HALL_H, wall, false);
         for (const y of [-8.2, 8]) box(-12, y, 0, 32, 0.2, HALL_H, wall, false);
 
-        // every pair of racks has its own aisle and its own crane: floor rail, overhead guide
-        // rail, two masts and a carriage with forks
+        // every pair of racks has its own aisle with a floor rail and an overhead guide rail.
+        // The cranes are shared: a transfer car at the far end of the aisles carries a crane
+        // from one aisle to another, so the hall has fewer cranes than aisles.
         const railEnd = -3.4, guideZ = HALL_H - 0.45;
         function crane(y, cx, level, length) {
           const cz = FIRST + level * PITCH;
           box(railEnd, y - 0.045, 0, length - railEnd, 0.09, 0.06, rail);
           box(railEnd, y - 0.06, guideZ, length - railEnd, 0.12, 0.1, rail, false);
           for (let x = railEnd + 0.5; x < length - 1; x += 2.5) box(x - 0.03, y - 0.03, guideZ + 0.1, 0.06, 0.06, 0.35, steel, false);
+          if (cx === null) return 0; // this aisle's crane is elsewhere
           box(cx - 1.75, y - 0.3, 0.06, 3.5, 0.6, 0.28, machine);
           for (const x of [cx - 1.45, cx + 1.45]) {
             box(x - 0.09, y - 0.11, 0.34, 0.18, 0.22, guideZ - 0.4, machine);
@@ -335,7 +337,7 @@
         }
         const cx = (close ? 0 : 2.5) + 0.05 + TRAY_L / 2;
         const cz = crane(0, cx, close ? 2 : 5, SHOWN * POSITION + 1);
-        crane(-moduleW, 0.05 + TRAY_L / 2, 8, NEXT * POSITION + 1);
+        crane(-moduleW, null, 0, NEXT * POSITION + 1);
         crane(moduleW, 2.5 + 0.05 + TRAY_L / 2, 3, NEXT * POSITION + 1);
         lettuces(places.splice(0));
 

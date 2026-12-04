@@ -104,3 +104,9 @@ cell 10 minutes, which is a guess.
 
 `uv run simpo-crane-sim --build` estimates how long the crane would take to put the levels,
 lamps and gutters into its own rack. See [self-assembly.md](self-assembly.md).
+
+## One crane for several aisles
+
+`uv run simpo-crane-sim --transfer` follows one crane serving several aisles by a transfer
+car. One crane can carry up to eight aisles at six visits per crop; the plan is two cranes
+for a hall of four. See [transfer-car.md](transfer-car.md).

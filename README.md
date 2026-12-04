@@ -13,7 +13,7 @@ nothing, because the system quietly tops up your meal credits for you.
 That is Simpo Grow, and we are building it in the open.
 
 <p align="center">
-  <img src="docs/images/scene-hall.jpg" alt="A grow hall packed with racks of lettuce twelve levels high under white lights. Every pair of racks has its own narrow aisle with an orange crane on a floor rail, held by a guide rail under the ceiling; the middle one carries a tray. In front, a small robot with an arm tends a tray on a table and another carries a crate of lettuce" width="100%">
+  <img src="docs/images/scene-hall.jpg" alt="A grow hall packed with racks of lettuce twelve levels high under white lights. Every pair of racks has its own narrow aisle with a floor rail and a guide rail under the ceiling. Orange cranes stand in two of the three aisles, each carrying a tray; the cranes are shared between aisles. In front, a small robot with an arm tends a tray on a table and another carries a crate of lettuce" width="100%">
 </p>
 <p align="center">
   <img src="docs/images/scene-workcell.jpg" alt="Close view of the work cell in front of the racks: a small wheeled robot reaches with a thin arm over a tray of lettuce on a steel table, another robot carries lettuce away, and behind them the orange crane holds the next tray in the narrow aisle" width="100%">
@@ -96,7 +96,8 @@ look: [docs/site-concept.md](docs/site-concept.md). A first coarse run of a
 whole site through a year, with the crop study, the kitchen plan and rough costs:
 [docs/site-simulation.md](docs/site-simulation.md), [docs/crops.md](docs/crops.md),
 [docs/kitchen.md](docs/kitchen.md), [docs/costs.md](docs/costs.md). How much of the system the robots
-could put together themselves: [docs/self-assembly.md](docs/self-assembly.md).
+could put together themselves: [docs/self-assembly.md](docs/self-assembly.md). How two cranes
+can serve four aisles: [docs/transfer-car.md](docs/transfer-car.md).
 
 ## Layout
 

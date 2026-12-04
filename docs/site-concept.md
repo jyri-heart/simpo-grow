@@ -64,8 +64,10 @@ The prototype's principles carry over. What changes is that plants stop being fi
 ![3D model of a rack module with its crane and work cell](../hardware/site-concept/images/model-rack-module.png)
 
 A rack module is two racks facing one narrow aisle, with a crane in the aisle and a work cell
-at one end. It is the unit a site is built from: each has its own crane, irrigation, lamps
-and controller, and a fault in one does not stop its neighbours.
+at one end. It is the unit a site is built from: each has its own irrigation, lamps and
+controller, and a fault in one does not stop its neighbours. Cranes are shared: a
+[transfer car](transfer-car.md) across the back ends of the aisles carries a crane from one
+aisle to another, and a hall of four modules has two cranes.
 
 | | |
 |---|---|
@@ -100,10 +102,12 @@ Three ways of moving, each matched to its job.
 
 ### 1. In the rack halls: a crane on rails, and the trays come down
 
-Yes, there are rails. Each aisle has a **stacker crane**: a mast that runs along a rail on the
+Yes, there are rails. In each aisle runs a **stacker crane**: a mast that runs along a rail on the
 floor, steadied by a guide rail overhead. A carriage rides up and down the mast and reaches
 into the rack with telescopic forks to take or place a tray. One crane serves every level on
-both sides of its aisle. This is the same machine automated warehouses use.
+both sides of its aisle. This is the same machine automated warehouses use. A crane works
+only an hour or two a day in one aisle, so two cranes serve four aisles, moved between them
+by a [transfer car](transfer-car.md).
 
 The crane carries trays to the **work cell** at the end of the aisle. There, robots at ground
 level do the handling: planting seedlings, checking plants with cameras, harvesting, and

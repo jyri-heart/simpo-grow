@@ -16,7 +16,7 @@ No generated picture exists in this repository yet.
    - the aisle between the racks is wider than one tray;
    - a robot or a person stands in the rack aisle;
    - the crane or the trolley has lost its overhead guide rail;
-   - an aisle between two racks has no crane, or one crane serves more than two racks;
+   - a crane stands anywhere but in an aisle between two racks, on its floor rail;
    - the racks have fewer or more than 12 levels, or the trolley has grown an arm;
    - there are logos, brand names or readable text;
    - there are people. The scenes have none, and invented faces do not belong here.
@@ -36,10 +36,10 @@ No generated picture exists in this repository yet.
 > Interior of a modern indoor vertical farm in a tall industrial hall, 7.5 m high. Steel
 > racks twelve levels high, each level a white tray 2.4 m long full of green lettuce heads
 > under white LED strip lights. The racks stand back to back in pairs with very narrow
-> aisles, 1.5 m wide, between them. Every aisle has its own orange automated stacker crane
-> with two tall masts, running on a single steel rail in the floor and held at the top by a
-> guide rail under the ceiling: three aisles, three cranes, each carriage at a different
-> height holding one tray of lettuce. In the
+> aisles, 1.5 m wide, between them. Every aisle has a single steel rail in the floor and a
+> guide rail under the ceiling. Two of the three aisles have an orange automated stacker
+> crane with two tall masts on those rails, each carriage at a different height holding one
+> tray of lettuce; the third aisle is empty, because the cranes are shared between aisles. In the
 > open area in front of the racks, a steel table holds one tray of lettuce at waist height;
 > beside it a small wheeled robot, knee high, with an aluminium frame and a thin robot arm
 > on a post, tends the plants. A second small wheeled robot carries a crate of lettuce

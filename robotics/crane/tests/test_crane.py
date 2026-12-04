@@ -189,3 +189,44 @@ def test_too_few_carrier_loads_make_supply_the_limit():
     slow = plan(BASE, build=Build(stack=1, carrier_trip_s=900))
     assert slow.supply_h > slow.crane_h
     assert slow.days > plan(BASE).days
+
+
+def test_changing_aisle_takes_longer_the_further_it_is():
+    from simpo_crane.transfer import TransferCar
+
+    car = TransferCar()
+    assert car.change_s(0, BASE, Crane()) == 0
+    assert 60 < car.change_s(1, BASE, Crane()) < car.change_s(3, BASE, Crane()) < 300
+
+
+def test_a_shared_crane_does_every_visit_in_every_aisle():
+    from simpo_crane.transfer import shift
+
+    one, four = shift(1), shift(4)
+    assert four.visits == 4 * one.visits
+    assert one.changes == 0 and four.changes > 0
+    assert four.crane_moving_h == pytest.approx(4 * one.crane_moving_h, rel=0.05)
+    assert four.hours > one.hours
+
+
+def test_one_aisle_alone_matches_the_work_cell_estimate():
+    from simpo_crane.transfer import shift
+
+    s = shift(1)
+    # two stations, ten minutes a tray: the cell needs about four hours and sets the pace
+    assert s.hours == pytest.approx(day(BASE, stations=2).hours, rel=0.1)
+
+
+def test_one_crane_can_serve_a_hall_but_not_daily_inspection():
+    from simpo_crane.transfer import most_aisles
+
+    assert most_aisles() >= 4
+    assert most_aisles(visits_per_cycle=35) <= 2
+    assert most_aisles(visits_per_cycle=35 / 3) < most_aisles()
+
+
+def test_a_slower_car_costs_time():
+    from simpo_crane.transfer import TransferCar, shift
+
+    slow = shift(4, car=TransferCar(speed=0.1, lock_s=60))
+    assert slow.changing_h > shift(4).changing_h

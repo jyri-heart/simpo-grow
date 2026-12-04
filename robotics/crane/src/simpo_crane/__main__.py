@@ -3,7 +3,8 @@
 Prints how long the crane takes and whether one crane and one work cell keep up.
 With `--space` it compares the floor use of different module shapes instead, and with
 `--build` it estimates how long the crane would take to fit out its own module. With
-`--cassette` it sizes the frame of the level cassette.
+`--cassette` it sizes the frame of the level cassette, and with `--transfer` it follows
+one crane serving several aisles by a transfer car.
 """
 
 from __future__ import annotations
@@ -16,6 +17,7 @@ from simpo_crane.cassette import TRAY_FULL_KG, Frame, check
 from simpo_crane.cassette import table as cassette_table
 from simpo_crane.crane import Crane, day, times
 from simpo_crane.layout import BASE, VARIANTS, table
+from simpo_crane.transfer import TransferCar, most_aisles, shift
 
 
 def print_crane() -> None:
@@ -106,7 +108,58 @@ def print_cassette() -> None:
     print(f"with a 150 kg tray: sag {heavy.sag_mm:.1f} mm, {heavy.safety:.1f} times below yield")
 
 
+def print_transfer() -> None:
+    crane, car = Crane(), TransferCar()
+    one, three = (car.change_s(k, BASE, crane) for k in (1, 3))
+    print("one crane, several aisles, a transfer car across the back (times are assumptions)")
+    print(f"changing to the next aisle takes {one:.0f} s, three aisles over {three:.0f} s")
+    print()
+
+    def rows(title, **options):
+        print(title)
+        print(
+            f"{'aisles':>7}{'visits':>8}{'day':>8}{'fetching':>10}{'changing':>10}"
+            f"{'changes':>9}{'crane busy':>12}{'cells idle':>12}"
+        )
+        for n in (1, 2, 3, 4, 6, 8, 10):
+            s = shift(n, crane=crane, car=car, **options)
+            late = "" if s.fits() else "  over 20 h"
+            print(
+                f"{n:>7}{s.visits:>8}{s.hours:>6.1f} h{s.crane_moving_h:>8.1f} h"
+                f"{s.changing_h:>8.1f} h{s.changes:>9}{100 * s.crane_busy_share:>11.0f}%"
+                f"{100 * s.cell_idle_share:>11.0f}%{late}"
+            )
+        print()
+
+    rows("each tray comes to its work cell 6 times per crop; two stations, room for 4 trays")
+    rows("the same with room for only 2 trays at each work cell", buffer=2)
+    rows("every tray every third day", visits_per_cycle=35 / 3)
+    print("most aisles one crane finishes in a 20-hour day:")
+    for name, options in (
+        ("6 visits per crop", {}),
+        (
+            "6 visits per crop, a slower car (0.25 m/s, 30 s to lock)",
+            {"car": TransferCar(speed=0.25, lock_s=30)},
+        ),
+        ("every tray every third day", {"visits_per_cycle": 35 / 3}),
+        ("every tray every day", {"visits_per_cycle": 35}),
+    ):
+        n = most_aisles(**options)
+        note = "" if n else "  (the work cells cannot keep up even with a crane each)"
+        print(f"  {name:<58}{n:>3}{note}")
+    four = shift(4, crane=crane, car=car)
+    two = shift(2, crane=crane, car=car)
+    print()
+    print(
+        f"a hall of four aisles with two cranes: each does its two aisles in {two.hours:.1f} h; "
+        f"if one crane is down, the other does all four in {four.hours:.1f} h"
+    )
+
+
 def main() -> None:
+    if "--transfer" in sys.argv:
+        print_transfer()
+        return
     if "--cassette" in sys.argv:
         print_cassette()
         return
