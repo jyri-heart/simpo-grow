@@ -23,6 +23,7 @@ HALL = "#e6ebf5"
 DARK = "#2a3346"
 SERVICE = "#f3ead8"
 MACHINE = "#e8590c"
+CORRIDOR = "#7d8fb3"
 FONT = 'font-family="Helvetica Neue,Helvetica,Arial,sans-serif"'
 
 
@@ -139,13 +140,14 @@ def site_plan():
     )
     s, ox, oy = 5.0, -250, 40  # pixels per metre and the offset of the plan on the page
 
-    def zone(spec, fill, title, sub, number, text_fill=INK):
+    def zone(spec, fill, title, sub, number, text_fill=INK, centre_tag=False):
         x, y, w, h = spec
         c.rect(ox + x * s, oy + y * s, w * s, h * s, fill)
         cx, cy = ox + (x + w / 2) * s, oy + (y + h / 2) * s
         c.text(cx, cy - 2, title, 14, 600, "middle", text_fill)
         c.text(cx, cy + 16, sub, 11.5, 400, "middle", text_fill if text_fill != INK else GREY)
-        c.tag(number, ox + x * s + 16, oy + y * s + 16)
+        if not centre_tag:
+            c.tag(number, ox + x * s + 16, oy + y * s + 16)
 
     # road and delivery robots
     road_y = oy + 14 * s
@@ -165,8 +167,8 @@ def site_plan():
     zone(d.NURSERY, SERVICE, "Nursery", "seeding, germination", 5)
     zone(d.KITCHEN, SERVICE, "Kitchen and dispatch", "washing, cooking, packing", 6)
     zone(d.RECOVERY, SERVICE, "Nutrient recovery", "composting, water treatment", 7)
-    zone(d.RACK_HALL_WEST, HALL, "", "", 2)
-    zone(d.RACK_HALL_EAST, HALL, "", "", 2)
+    zone(d.RACK_HALL_WEST, HALL, "", "", 2, centre_tag=True)
+    zone(d.RACK_HALL_EAST, HALL, "", "", 2, centre_tag=True)
     zone(d.DATA_CENTRE, DARK, "Data centre", "source of heat, all year", 1, "#fff")
     zone(d.GLASSHOUSE, GLASS, "Glasshouse", "fruiting crops on high wires, daylight plus lamps", 3)
 
@@ -175,11 +177,11 @@ def site_plan():
         gap = (hw - d.MODULES_PER_HALL * d.MODULE_W) / (d.MODULES_PER_HALL + 1)
         for i in range(d.MODULES_PER_HALL):
             mx = hx + gap + i * (d.MODULE_W + gap)
-            my = hy + (hh - d.MODULE_L) / 2
+            my = hy + 0.8  # work cells at the north end, by the corridor
             for side in (0, d.RACK_D + d.AISLE_W):
                 c.rect(
                     ox + (mx + side) * s,
-                    oy + my * s,
+                    oy + (my + d.WORK_CELL_L) * s,
                     d.RACK_D * s,
                     d.RACK_L * s,
                     PLANT,
@@ -190,7 +192,7 @@ def site_plan():
                 )
             c.rect(
                 ox + mx * s,
-                oy + (my + d.RACK_L) * s,
+                oy + my * s,
                 d.MODULE_W * s,
                 d.WORK_CELL_L * s,
                 MACHINE,
@@ -199,15 +201,33 @@ def site_plan():
                 0,
                 'opacity="0.8"',
             )
-        c.text(
-            ox + (hx + hw / 2) * s,
-            oy + (hy + hh) * s - 6,
-            f"{d.MODULES_PER_HALL} rack modules",
-            11.5,
-            400,
-            "middle",
-            GREY,
+        lane_y = hy + 0.8 + d.MODULE_L
+        c.rect(
+            ox + (hx + 1) * s,
+            oy + lane_y * s,
+            (hw - 2) * s,
+            d.TRANSFER_LANE_W * s,
+            "#c9ced6",
+            "none",
+            0,
         )
+        c.tag(2, ox + (hx + hw / 2) * s, oy + (hy + hh / 2) * s)
+
+    # service corridor, drawn over the edges of the buildings it runs through
+    for spec in (d.SPINE, d.SIDE_WEST, d.SIDE_EAST):
+        x, y, w, h = spec
+        c.rect(ox + x * s, oy + y * s, w * s, h * s, CORRIDOR, "none", 0)
+    sx, sy, sw, sh = d.SPINE
+    c.line(
+        [
+            (ox + (sx + 2) * s, oy + (sy + sh / 2) * s),
+            (ox + (sx + sw - 2) * s, oy + (sy + sh / 2) * s),
+        ],
+        "#fff",
+        1.4,
+        'stroke-dasharray="6 5"',
+    )
+    c.tag(8, ox + (sx + sw / 2 + 12) * s, oy + (sy + sh / 2) * s)
 
     # glasshouse rows
     gx, gy, gw, gh = d.GLASSHOUSE
@@ -238,8 +258,8 @@ def site_plan():
     c.tag(4, ox + (dx + dw - 2) * s, oy + (dy + dh + 4) * s)
 
     # dimensions, north arrow, scale bar
-    c.dim((ox + 70 * s, oy + 129 * s), (ox + 170 * s, oy + 129 * s), "100 m")
-    c.dim((ox + 66 * s, oy + 30 * s), (ox + 66 * s, oy + 125 * s), "95 m", vertical=True)
+    c.dim((ox + 67 * s, oy + 129 * s), (ox + 173 * s, oy + 129 * s), "106 m")
+    c.dim((ox + 63 * s, oy + 30 * s), (ox + 63 * s, oy + 125 * s), "95 m", vertical=True)
     nx, ny = ox + 178 * s, oy + 40 * s
     c.line([(nx, ny + 28), (nx, ny)], INK, 1.6, 'marker-end="url(#ink)"')
     c.text(nx, ny - 8, "N", 13, 700, "middle")
@@ -249,15 +269,16 @@ def site_plan():
         130,
         [
             (1, "Data centre", "Waste heat leaves as warm water, all year"),
-            (2, "Rack halls", "Leafy greens and herbs in stacked trays, moved by cranes"),
+            (2, "Rack halls", "Four modules each. Leafy greens in stacked trays, moved by cranes"),
             (3, "Glasshouse", "Tomatoes, cucumbers, peppers, strawberries. On the sunny side"),
             (4, "Heat loop", "Most of the heat goes to the glasshouse"),
             (5, "Nursery", "Seeds become seedlings and are set into trays"),
             (6, "Kitchen and dispatch", "Harvest becomes meals. Delivery robots leave from here"),
             (7, "Nutrient recovery", "Plant and food waste returns as nutrients"),
+            (8, "Service corridor", "Warm and indoors. Carriers take crates to the kitchen"),
         ],
         "Zones",
-        row=44,
+        row=40,
     )
     c.add(f'<path d="M730 480H1160" stroke="{MUTED}"/>')
     c.line([(740, 510), (776, 510)], HEAT, 3, 'marker-end="url(#heat)"')
@@ -266,7 +287,11 @@ def site_plan():
     c.text(790, 544, "Growing racks", 13)
     c.rect(740, 560, 14, 14, MACHINE, "none", 0, 0, 'opacity="0.8"')
     c.text(790, 572, "Work cells, where robots handle trays", 13)
-    c.text(730, 620, "A concept. Nothing here is engineered or costed.", 13, 600, fill=HEAT)
+    c.rect(740, 588, 14, 14, CORRIDOR, "none", 0)
+    c.text(790, 600, "Service corridor", 13)
+    c.rect(740, 616, 14, 14, "#c9ced6", "none", 0)
+    c.text(790, 628, "Transfer lane for the cranes", 13)
+    c.text(730, 668, "A concept. Nothing here is engineered or costed.", 13, 600, fill=HEAT)
     c.save("site-plan.svg")
 
 

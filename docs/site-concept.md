@@ -31,8 +31,9 @@ is a module at this scale, and how do robots reach plants on many levels.
 | Nursery | Seeding, germination, setting seedlings into trays | Next to the rack halls it feeds |
 | Kitchen and dispatch | Washing, cooking, packing, loading delivery robots | On the road side |
 | Nutrient recovery | Composting and water treatment | Next to the kitchen, where most waste appears |
+| Service corridor | Carriers take crates of harvest to the kitchen and seedlings to the halls | Warm and indoors, joining every building; see [logistics.md](logistics.md) |
 
-The example measures about 100 by 95 metres. A real site would follow the data centre's
+The example measures about 106 by 95 metres. A real site would follow the data centre's
 shape, the plot and the sun.
 
 ![3D model of the example site seen from the south](../hardware/site-concept/images/model-site.png)
@@ -109,7 +110,8 @@ both sides of its aisle. This is the same machine automated warehouses use. A cr
 only an hour or two a day in one aisle, so two cranes serve four aisles, moved between them
 by a [transfer car](transfer-car.md).
 
-The crane carries trays to the **work cell** at the end of the aisle. There, robots at ground
+The crane carries trays to the **work cell** at the end of the aisle that opens onto the
+service corridor. There, robots at ground
 level do the handling: planting seedlings, checking plants with cameras, harvesting, and
 sending empty trays to be washed.
 

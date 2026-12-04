@@ -10,6 +10,7 @@ from dataclasses import replace
 
 from simpo_site.costs import costs
 from simpo_site.crops import CROPS
+from simpo_site.logistics import Carrier, fleet
 from simpo_site.site import (
     Result,
     Site,
@@ -120,7 +121,39 @@ def print_costs(r: Result) -> None:
     print(f"euros per meal, with the building paid off over its life: {low:.2f} to {high:.2f}")
 
 
+def print_logistics(r: Result) -> None:
+    f = fleet(r)
+    c = f.carrier
+    print(
+        f"carriers on the service corridor: {c.speed} m/s, {c.crates} crates a trip, "
+        f"{c.load_s:.0f} s to load or unload (assumptions; busiest day of the year)"
+    )
+    print(
+        f"{'what':<26}{'from':<16}{'to':<12}{'way':>6}{'crates':>8}{'trips':>7}"
+        f"{'trip':>8}{'hours':>7}{'carriers':>10}"
+    )
+    for x in f.flows:
+        print(
+            f"{x.what:<26}{x.start:<16}{x.end:<12}{x.metres:>4.0f} m{x.crates_a_day:>8.0f}"
+            f"{x.trips(c):>7}{x.trip_s(c) / 60:>5.1f} min{x.hours(c):>6.1f}{x.carriers(c):>10.2f}"
+        )
+    print(
+        f"together: {f.trips} trips, {f.km:.0f} km and {f.hours:.1f} carrier-hours a day; "
+        f"{f.carriers} carriers with one in reserve"
+    )
+    print(f"a carrier passes on the corridor every {f.busiest_minutes_between_trips:.0f} minutes")
+    for name, other in (
+        ("with four crates a trip", Carrier(crates=4)),
+        ("at half the speed", Carrier(speed=0.4)),
+    ):
+        g = fleet(r, other)
+        print(f"  {name}: {g.trips} trips, {g.hours:.1f} carrier-hours, {g.carriers} carriers")
+
+
 def main() -> None:
+    if "--logistics" in sys.argv:
+        print_logistics(simulate(Site()))
+        return
     if "--crops" in sys.argv:
         print_crops()
         return

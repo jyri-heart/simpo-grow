@@ -29,13 +29,9 @@
 <rect x="100.0" y="290.0" width="100.0" height="200.0" rx="0" fill="#e6ebf5" stroke="#1f2733" stroke-width="1.4" />
 <text x="150.0" y="388.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1f2733"></text>
 <text x="150.0" y="406.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474"></text>
-<circle cx="116.0" cy="306.0" r="10" fill="#1f2733"/>
-<text x="116.0" y="310.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">2</text>
 <rect x="500.0" y="290.0" width="100.0" height="200.0" rx="0" fill="#e6ebf5" stroke="#1f2733" stroke-width="1.4" />
 <text x="550.0" y="388.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1f2733"></text>
 <text x="550.0" y="406.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474"></text>
-<circle cx="516.0" cy="306.0" r="10" fill="#1f2733"/>
-<text x="516.0" y="310.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">2</text>
 <rect x="200.0" y="290.0" width="300.0" height="200.0" rx="0" fill="#2a3346" stroke="#1f2733" stroke-width="1.4" />
 <text x="350.0" y="388.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#fff">Data centre</text>
 <text x="350.0" y="406.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#fff">source of heat, all year</text>
@@ -46,32 +42,42 @@
 <text x="350.0" y="593.5" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474">fruiting crops on high wires, daylight plus lamps</text>
 <circle cx="116.0" cy="506.0" r="10" fill="#1f2733"/>
 <text x="116.0" y="510.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">3</text>
-<rect x="103.6" y="305.0" width="6.5" height="150.0" rx="0" fill="#3f9142" stroke="none" stroke-width="0" opacity="0.75"/>
-<rect x="117.6" y="305.0" width="6.5" height="150.0" rx="0" fill="#3f9142" stroke="none" stroke-width="0" opacity="0.75"/>
-<rect x="103.6" y="455.0" width="20.5" height="20.0" rx="0" fill="#e8590c" stroke="none" stroke-width="0" opacity="0.8"/>
-<rect x="127.7" y="305.0" width="6.5" height="150.0" rx="0" fill="#3f9142" stroke="none" stroke-width="0" opacity="0.75"/>
-<rect x="141.7" y="305.0" width="6.5" height="150.0" rx="0" fill="#3f9142" stroke="none" stroke-width="0" opacity="0.75"/>
-<rect x="127.7" y="455.0" width="20.5" height="20.0" rx="0" fill="#e8590c" stroke="none" stroke-width="0" opacity="0.8"/>
-<rect x="151.8" y="305.0" width="6.5" height="150.0" rx="0" fill="#3f9142" stroke="none" stroke-width="0" opacity="0.75"/>
-<rect x="165.8" y="305.0" width="6.5" height="150.0" rx="0" fill="#3f9142" stroke="none" stroke-width="0" opacity="0.75"/>
-<rect x="151.8" y="455.0" width="20.5" height="20.0" rx="0" fill="#e8590c" stroke="none" stroke-width="0" opacity="0.8"/>
-<rect x="175.9" y="305.0" width="6.5" height="150.0" rx="0" fill="#3f9142" stroke="none" stroke-width="0" opacity="0.75"/>
-<rect x="189.9" y="305.0" width="6.5" height="150.0" rx="0" fill="#3f9142" stroke="none" stroke-width="0" opacity="0.75"/>
-<rect x="175.9" y="455.0" width="20.5" height="20.0" rx="0" fill="#e8590c" stroke="none" stroke-width="0" opacity="0.8"/>
-<text x="150.0" y="484.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474">4 rack modules</text>
-<rect x="503.6" y="305.0" width="6.5" height="150.0" rx="0" fill="#3f9142" stroke="none" stroke-width="0" opacity="0.75"/>
-<rect x="517.6" y="305.0" width="6.5" height="150.0" rx="0" fill="#3f9142" stroke="none" stroke-width="0" opacity="0.75"/>
-<rect x="503.6" y="455.0" width="20.5" height="20.0" rx="0" fill="#e8590c" stroke="none" stroke-width="0" opacity="0.8"/>
-<rect x="527.7" y="305.0" width="6.5" height="150.0" rx="0" fill="#3f9142" stroke="none" stroke-width="0" opacity="0.75"/>
-<rect x="541.7" y="305.0" width="6.5" height="150.0" rx="0" fill="#3f9142" stroke="none" stroke-width="0" opacity="0.75"/>
-<rect x="527.7" y="455.0" width="20.5" height="20.0" rx="0" fill="#e8590c" stroke="none" stroke-width="0" opacity="0.8"/>
-<rect x="551.8" y="305.0" width="6.5" height="150.0" rx="0" fill="#3f9142" stroke="none" stroke-width="0" opacity="0.75"/>
-<rect x="565.8" y="305.0" width="6.5" height="150.0" rx="0" fill="#3f9142" stroke="none" stroke-width="0" opacity="0.75"/>
-<rect x="551.8" y="455.0" width="20.5" height="20.0" rx="0" fill="#e8590c" stroke="none" stroke-width="0" opacity="0.8"/>
-<rect x="575.9" y="305.0" width="6.5" height="150.0" rx="0" fill="#3f9142" stroke="none" stroke-width="0" opacity="0.75"/>
-<rect x="589.9" y="305.0" width="6.5" height="150.0" rx="0" fill="#3f9142" stroke="none" stroke-width="0" opacity="0.75"/>
-<rect x="575.9" y="455.0" width="20.5" height="20.0" rx="0" fill="#e8590c" stroke="none" stroke-width="0" opacity="0.8"/>
-<text x="550.0" y="484.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5b6474">4 rack modules</text>
+<rect x="103.6" y="314.0" width="6.5" height="150.0" rx="0" fill="#3f9142" stroke="none" stroke-width="0" opacity="0.75"/>
+<rect x="117.6" y="314.0" width="6.5" height="150.0" rx="0" fill="#3f9142" stroke="none" stroke-width="0" opacity="0.75"/>
+<rect x="103.6" y="294.0" width="20.5" height="20.0" rx="0" fill="#e8590c" stroke="none" stroke-width="0" opacity="0.8"/>
+<rect x="127.7" y="314.0" width="6.5" height="150.0" rx="0" fill="#3f9142" stroke="none" stroke-width="0" opacity="0.75"/>
+<rect x="141.7" y="314.0" width="6.5" height="150.0" rx="0" fill="#3f9142" stroke="none" stroke-width="0" opacity="0.75"/>
+<rect x="127.7" y="294.0" width="20.5" height="20.0" rx="0" fill="#e8590c" stroke="none" stroke-width="0" opacity="0.8"/>
+<rect x="151.8" y="314.0" width="6.5" height="150.0" rx="0" fill="#3f9142" stroke="none" stroke-width="0" opacity="0.75"/>
+<rect x="165.8" y="314.0" width="6.5" height="150.0" rx="0" fill="#3f9142" stroke="none" stroke-width="0" opacity="0.75"/>
+<rect x="151.8" y="294.0" width="20.5" height="20.0" rx="0" fill="#e8590c" stroke="none" stroke-width="0" opacity="0.8"/>
+<rect x="175.9" y="314.0" width="6.5" height="150.0" rx="0" fill="#3f9142" stroke="none" stroke-width="0" opacity="0.75"/>
+<rect x="189.9" y="314.0" width="6.5" height="150.0" rx="0" fill="#3f9142" stroke="none" stroke-width="0" opacity="0.75"/>
+<rect x="175.9" y="294.0" width="20.5" height="20.0" rx="0" fill="#e8590c" stroke="none" stroke-width="0" opacity="0.8"/>
+<rect x="105.0" y="464.0" width="90.0" height="22.0" rx="0" fill="#c9ced6" stroke="none" stroke-width="0" />
+<circle cx="150.0" cy="390.0" r="10" fill="#1f2733"/>
+<text x="150.0" y="394.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<rect x="503.6" y="314.0" width="6.5" height="150.0" rx="0" fill="#3f9142" stroke="none" stroke-width="0" opacity="0.75"/>
+<rect x="517.6" y="314.0" width="6.5" height="150.0" rx="0" fill="#3f9142" stroke="none" stroke-width="0" opacity="0.75"/>
+<rect x="503.6" y="294.0" width="20.5" height="20.0" rx="0" fill="#e8590c" stroke="none" stroke-width="0" opacity="0.8"/>
+<rect x="527.7" y="314.0" width="6.5" height="150.0" rx="0" fill="#3f9142" stroke="none" stroke-width="0" opacity="0.75"/>
+<rect x="541.7" y="314.0" width="6.5" height="150.0" rx="0" fill="#3f9142" stroke="none" stroke-width="0" opacity="0.75"/>
+<rect x="527.7" y="294.0" width="20.5" height="20.0" rx="0" fill="#e8590c" stroke="none" stroke-width="0" opacity="0.8"/>
+<rect x="551.8" y="314.0" width="6.5" height="150.0" rx="0" fill="#3f9142" stroke="none" stroke-width="0" opacity="0.75"/>
+<rect x="565.8" y="314.0" width="6.5" height="150.0" rx="0" fill="#3f9142" stroke="none" stroke-width="0" opacity="0.75"/>
+<rect x="551.8" y="294.0" width="20.5" height="20.0" rx="0" fill="#e8590c" stroke="none" stroke-width="0" opacity="0.8"/>
+<rect x="575.9" y="314.0" width="6.5" height="150.0" rx="0" fill="#3f9142" stroke="none" stroke-width="0" opacity="0.75"/>
+<rect x="589.9" y="314.0" width="6.5" height="150.0" rx="0" fill="#3f9142" stroke="none" stroke-width="0" opacity="0.75"/>
+<rect x="575.9" y="294.0" width="20.5" height="20.0" rx="0" fill="#e8590c" stroke="none" stroke-width="0" opacity="0.8"/>
+<rect x="505.0" y="464.0" width="90.0" height="22.0" rx="0" fill="#c9ced6" stroke="none" stroke-width="0" />
+<circle cx="550.0" cy="390.0" r="10" fill="#1f2733"/>
+<text x="550.0" y="394.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<rect x="85.0" y="275.0" width="530.0" height="15.0" rx="0" fill="#7d8fb3" stroke="none" stroke-width="0" />
+<rect x="85.0" y="290.0" width="15.0" height="200.0" rx="0" fill="#7d8fb3" stroke="none" stroke-width="0" />
+<rect x="600.0" y="290.0" width="15.0" height="200.0" rx="0" fill="#7d8fb3" stroke="none" stroke-width="0" />
+<path d="M95.0 282.5L605.0 282.5" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+<circle cx="410.0" cy="282.5" r="10" fill="#1f2733"/>
+<text x="410.0" y="286.7" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">8</text>
 <path d="M115.0 504.6L585.0 504.6" fill="none" stroke="#3f9142" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.55"/>
 <path d="M115.0 519.2L585.0 519.2" fill="none" stroke="#3f9142" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.55"/>
 <path d="M115.0 533.8L585.0 533.8" fill="none" stroke="#3f9142" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.55"/>
@@ -87,10 +93,10 @@
 <path d="M485.0 330.0L525.0 330.0" fill="none" stroke="#d9480f" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#heat)"/>
 <circle cx="490.0" cy="510.0" r="10" fill="#1f2733"/>
 <text x="490.0" y="514.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">4</text>
-<path d="M100.0 685.0L600.0 685.0" fill="none" stroke="#1f2733" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#ink)" marker-end="url(#ink)"/>
-<text x="350.0" y="701.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1f2733">100 m</text>
-<path d="M80.0 190.0L80.0 665.0" fill="none" stroke="#1f2733" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#ink)" marker-end="url(#ink)"/>
-<text x="72.0" y="427.5" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1f2733" transform="rotate(-90 72.0 427.5)">95 m</text>
+<path d="M85.0 685.0L615.0 685.0" fill="none" stroke="#1f2733" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#ink)" marker-end="url(#ink)"/>
+<text x="350.0" y="701.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1f2733">106 m</text>
+<path d="M65.0 190.0L65.0 665.0" fill="none" stroke="#1f2733" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#ink)" marker-end="url(#ink)"/>
+<text x="57.0" y="427.5" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1f2733" transform="rotate(-90 57.0 427.5)">95 m</text>
 <path d="M640.0 268.0L640.0 240.0" fill="none" stroke="#1f2733" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ink)"/>
 <text x="640.0" y="232.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#1f2733">N</text>
 <text x="730.0" y="130.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#1f2733">Zones</text>
@@ -98,30 +104,34 @@
 <text x="740.0" y="160.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">1</text>
 <text x="760.0" y="160.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#1f2733">Data centre</text>
 <text x="760.0" y="177.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#5b6474">Waste heat leaves as warm water, all year</text>
-<circle cx="740.0" cy="200.0" r="10" fill="#1f2733"/>
-<text x="740.0" y="204.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">2</text>
-<text x="760.0" y="204.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#1f2733">Rack halls</text>
-<text x="760.0" y="221.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#5b6474">Leafy greens and herbs in stacked trays, moved by cranes</text>
-<circle cx="740.0" cy="244.0" r="10" fill="#1f2733"/>
-<text x="740.0" y="248.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">3</text>
-<text x="760.0" y="248.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#1f2733">Glasshouse</text>
-<text x="760.0" y="265.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#5b6474">Tomatoes, cucumbers, peppers, strawberries. On the sunny side</text>
-<circle cx="740.0" cy="288.0" r="10" fill="#1f2733"/>
-<text x="740.0" y="292.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">4</text>
-<text x="760.0" y="292.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#1f2733">Heat loop</text>
-<text x="760.0" y="309.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#5b6474">Most of the heat goes to the glasshouse</text>
-<circle cx="740.0" cy="332.0" r="10" fill="#1f2733"/>
-<text x="740.0" y="336.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">5</text>
-<text x="760.0" y="336.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#1f2733">Nursery</text>
-<text x="760.0" y="353.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#5b6474">Seeds become seedlings and are set into trays</text>
-<circle cx="740.0" cy="376.0" r="10" fill="#1f2733"/>
-<text x="740.0" y="380.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">6</text>
-<text x="760.0" y="380.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#1f2733">Kitchen and dispatch</text>
-<text x="760.0" y="397.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#5b6474">Harvest becomes meals. Delivery robots leave from here</text>
-<circle cx="740.0" cy="420.0" r="10" fill="#1f2733"/>
-<text x="740.0" y="424.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">7</text>
-<text x="760.0" y="424.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#1f2733">Nutrient recovery</text>
-<text x="760.0" y="441.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#5b6474">Plant and food waste returns as nutrients</text>
+<circle cx="740.0" cy="196.0" r="10" fill="#1f2733"/>
+<text x="740.0" y="200.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<text x="760.0" y="200.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#1f2733">Rack halls</text>
+<text x="760.0" y="217.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#5b6474">Four modules each. Leafy greens in stacked trays, moved by cranes</text>
+<circle cx="740.0" cy="236.0" r="10" fill="#1f2733"/>
+<text x="740.0" y="240.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<text x="760.0" y="240.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#1f2733">Glasshouse</text>
+<text x="760.0" y="257.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#5b6474">Tomatoes, cucumbers, peppers, strawberries. On the sunny side</text>
+<circle cx="740.0" cy="276.0" r="10" fill="#1f2733"/>
+<text x="740.0" y="280.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">4</text>
+<text x="760.0" y="280.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#1f2733">Heat loop</text>
+<text x="760.0" y="297.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#5b6474">Most of the heat goes to the glasshouse</text>
+<circle cx="740.0" cy="316.0" r="10" fill="#1f2733"/>
+<text x="740.0" y="320.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">5</text>
+<text x="760.0" y="320.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#1f2733">Nursery</text>
+<text x="760.0" y="337.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#5b6474">Seeds become seedlings and are set into trays</text>
+<circle cx="740.0" cy="356.0" r="10" fill="#1f2733"/>
+<text x="740.0" y="360.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">6</text>
+<text x="760.0" y="360.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#1f2733">Kitchen and dispatch</text>
+<text x="760.0" y="377.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#5b6474">Harvest becomes meals. Delivery robots leave from here</text>
+<circle cx="740.0" cy="396.0" r="10" fill="#1f2733"/>
+<text x="740.0" y="400.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">7</text>
+<text x="760.0" y="400.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#1f2733">Nutrient recovery</text>
+<text x="760.0" y="417.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#5b6474">Plant and food waste returns as nutrients</text>
+<circle cx="740.0" cy="436.0" r="10" fill="#1f2733"/>
+<text x="740.0" y="440.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">8</text>
+<text x="760.0" y="440.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#1f2733">Service corridor</text>
+<text x="760.0" y="457.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#5b6474">Warm and indoors. Carriers take crates to the kitchen</text>
 <path d="M730 480H1160" stroke="#b9bfc8"/>
 <path d="M740.0 510.0L776.0 510.0" fill="none" stroke="#d9480f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#heat)"/>
 <text x="790.0" y="514.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">Heat from the data centre</text>
@@ -129,5 +139,9 @@
 <text x="790.0" y="544.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">Growing racks</text>
 <rect x="740.0" y="560.0" width="14.0" height="14.0" rx="0" fill="#e8590c" stroke="none" stroke-width="0" opacity="0.8"/>
 <text x="790.0" y="572.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">Work cells, where robots handle trays</text>
-<text x="730.0" y="620.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#d9480f">A concept. Nothing here is engineered or costed.</text>
+<rect x="740.0" y="588.0" width="14.0" height="14.0" rx="0" fill="#7d8fb3" stroke="none" stroke-width="0" />
+<text x="790.0" y="600.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">Service corridor</text>
+<rect x="740.0" y="616.0" width="14.0" height="14.0" rx="0" fill="#c9ced6" stroke="none" stroke-width="0" />
+<text x="790.0" y="628.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">Transfer lane for the cranes</text>
+<text x="730.0" y="668.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#d9480f">A concept. Nothing here is engineered or costed.</text>
 </svg>

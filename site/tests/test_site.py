@@ -164,3 +164,30 @@ def test_dearer_electricity_raises_only_the_electricity_line(base):
     b = {x.name: x.high for x in running(base, Prices(electricity_per_mwh=(55.0, 184.0)))}
     assert b["electricity"] == pytest.approx(2 * a["electricity"])
     assert all(b[k] == a[k] for k in a if k != "electricity")
+
+
+def test_every_flow_has_a_route_and_the_fleet_carries_it(base):
+    from simpo_site.logistics import fleet
+
+    f = fleet(base)
+    assert {x.what for x in f.flows} >= {"leaves and herbs", "seedlings", "kitchen waste"}
+    for x in f.flows:
+        assert x.metres > 0 and x.crates_a_day > 0
+        assert x.trips(f.carrier) * f.carrier.crates >= x.crates_a_day
+    assert f.carriers >= 2 and f.trips > 50
+
+
+def test_bigger_loads_mean_fewer_trips_and_slower_carriers_more_hours(base):
+    from simpo_site.logistics import Carrier, fleet
+
+    usual = fleet(base)
+    assert fleet(base, Carrier(crates=4)).trips < usual.trips
+    assert fleet(base, Carrier(speed=0.4)).hours > usual.hours
+
+
+def test_a_trip_is_there_and_back_with_two_stops():
+    from simpo_site.logistics import Carrier, Flow
+
+    flow = Flow("x", "rack halls", "kitchen", 10, 8)
+    assert flow.trip_s(Carrier(speed=1.0, load_s=30)) == pytest.approx(2 * 45 + 60)
+    assert flow.trips(Carrier(crates=3)) == 4

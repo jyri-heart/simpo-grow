@@ -125,5 +125,5 @@ every aisle, and the car that carries cranes can carry a service platform as wel
 
 1. Ask two makers of stacker cranes what an aisle-changing system costs against a crane per
    aisle, and what change times they reach.
-2. Add the transfer lane to the site plan and the floor-use table.
+2. Add the transfer lane to the floor-use table (it is on the site plan now).
 3. Write a scheduler that plans the day ahead and compare it with the simple rule here.

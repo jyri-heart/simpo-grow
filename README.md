@@ -97,7 +97,8 @@ whole site through a year, with the crop study, the kitchen plan and rough costs
 [docs/site-simulation.md](docs/site-simulation.md), [docs/crops.md](docs/crops.md),
 [docs/kitchen.md](docs/kitchen.md), [docs/costs.md](docs/costs.md). How much of the system the robots
 could put together themselves: [docs/self-assembly.md](docs/self-assembly.md). How two cranes
-can serve four aisles: [docs/transfer-car.md](docs/transfer-car.md).
+can serve four aisles: [docs/transfer-car.md](docs/transfer-car.md). How harvest and seedlings
+move between the buildings: [docs/logistics.md](docs/logistics.md).
 
 ## Layout
 
