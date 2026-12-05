@@ -99,7 +99,8 @@ whole site through a year, with the crop study, the kitchen plan and rough costs
 could put together themselves: [docs/self-assembly.md](docs/self-assembly.md). How two cranes
 can serve four aisles: [docs/transfer-car.md](docs/transfer-car.md). How harvest and seedlings
 move between the buildings: [docs/logistics.md](docs/logistics.md). Why meal credits are made and
-unmade and not recirculated: [docs/credits.md](docs/credits.md).
+unmade and not recirculated: [docs/credits.md](docs/credits.md). Which authorities, permits and
+taxes the plan meets in Finland: [docs/regulation.md](docs/regulation.md).
 
 ## Layout
 

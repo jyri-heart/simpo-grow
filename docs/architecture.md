@@ -151,6 +151,7 @@ glasshouse where robots ride the heating pipes. It is a concept, not an engineer
 - How is plant and food waste turned into nutrients that a hydroponic system can use?
 - Are credits counted per person or per household, do children get the same, and who counts
   as a resident?
-- Which rules apply to meal credits and to free food as a benefit? This needs legal advice.
+- Which rules apply to meal credits and to free food as a benefit? A first survey is in
+  [regulation.md](regulation.md); it still needs legal advice and an advance tax ruling.
 - Food safety requirements for automated food preparation.
 - Permits for delivery robots on public paths.
