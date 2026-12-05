@@ -89,8 +89,10 @@ questions for the first meeting ([kitchen.md](kitchen.md)).
 
 ## Open points
 
-- The Carrier's payload. Two crates of fruit are 28 kg plus crates; its motors and battery
-  have not been sized for that.
+- The Carrier's payload is now estimated, not tested: two crates of fruit make 49 kg in all,
+  and it runs about 4.4 h or 13 km on a charge (`uv run simpo-carrier-sim --sizing`). The
+  motors and battery have margin; the crate's place on the deck does not. Set 10 cm too far
+  back, the load lifts the front casters at a gentle start, so the deck needs crate stops.
 - How the Tender hands a full crate to a Carrier, and how a Carrier hands it to the
   kitchen's intake conveyor. Both are docking tasks that the Carrier's software has only in
   outline.
@@ -102,6 +104,9 @@ questions for the first meeting ([kitchen.md](kitchen.md)).
 
 ## Next steps
 
-1. Estimate the Carrier's payload and running time with two full crates.
-2. Design the crate hand-over at the work cell and at the kitchen intake.
-3. Put the corridor and the transfer lane into the 3D model of the site.
+1. Weigh a real Carrier and measure its running time with two full crates.
+2. Design the crate hand-over at the work cell and at the kitchen intake, with stops that
+   fix where a crate sits on the deck.
+
+The corridor and the transfer lanes are in the 3D model of the site. In the picture from the
+south the spine is hidden behind the data hall; the two side corridors show.
