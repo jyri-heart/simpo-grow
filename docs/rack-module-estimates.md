@@ -99,3 +99,14 @@ cell 10 minutes, which is a guess.
 - Faults, charging, cleaning, and trays that have to wait for each other.
 - Where a free place is found for the front tray in a rack two trays deep.
 - Whether 10 minutes per tray is right. Nobody has timed a Tender on a tray.
+
+## Fitting out the rack with its own crane
+
+`uv run simpo-crane-sim --build` estimates how long the crane would take to put the levels,
+lamps and gutters into its own rack. See [self-assembly.md](self-assembly.md).
+
+## One crane for several aisles
+
+`uv run simpo-crane-sim --transfer` follows one crane serving several aisles by a transfer
+car. One crane can carry up to eight aisles at six visits per crop; the plan is two cranes
+for a hall of four. See [transfer-car.md](transfer-car.md).

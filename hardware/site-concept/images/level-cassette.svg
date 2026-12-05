@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-labelledby="t d">
+<title id="t">Level cassette</title><desc id="d">Cross-section of one side of a rack: the crane's forks set a level cassette with lamps and a gutter down onto hooks on the uprights, where it plugs into water and power.</desc>
+<defs><marker id="heat" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#d9480f"/></marker><marker id="ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#1f2733"/></marker><marker id="water" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#2f7fd6"/></marker></defs>
+<rect width="1200" height="760" fill="#fbfaf7"/>
+<text x="40.0" y="44.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="24" font-weight="600" text-anchor="start" fill="#1f2733">Level cassette: the crane fits out its own rack</text>
+<text x="40.0" y="68.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#5b6474">Tray supports, lamps and gutter are one part the size of a tray. The crane carries it like a tray and sets it on hooks.</text>
+<rect x="340.0" y="235.0" width="15.6" height="455.0" rx="0" fill="#e3e7ec" stroke="#8a94a3" stroke-width="1" />
+<rect x="662.4" y="235.0" width="15.6" height="455.0" rx="0" fill="#e3e7ec" stroke="#8a94a3" stroke-width="1" />
+<path d="M696.2 235.0L696.2 690.0" fill="none" stroke="#2f7fd6" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M709.2 235.0L709.2 690.0" fill="none" stroke="#f0b429" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="343.1" y="625.0" width="9.4" height="10.4" rx="0" fill="#fff" stroke="#1f2733" stroke-width="1" />
+<rect x="665.5" y="625.0" width="9.4" height="10.4" rx="0" fill="#fff" stroke="#1f2733" stroke-width="1" />
+<rect x="343.1" y="495.0" width="9.4" height="10.4" rx="0" fill="#fff" stroke="#1f2733" stroke-width="1" />
+<rect x="665.5" y="495.0" width="9.4" height="10.4" rx="0" fill="#fff" stroke="#1f2733" stroke-width="1" />
+<rect x="343.1" y="365.0" width="9.4" height="10.4" rx="0" fill="#fff" stroke="#1f2733" stroke-width="1" />
+<rect x="665.5" y="365.0" width="9.4" height="10.4" rx="0" fill="#fff" stroke="#1f2733" stroke-width="1" />
+<rect x="355.6" y="625.0" width="306.8" height="13.0" rx="0" fill="#cfd6df" stroke="#1f2733" stroke-width="1.2" />
+<rect x="368.6" y="638.0" width="241.8" height="7.8" rx="0" fill="#f0b429" stroke="none" stroke-width="0" />
+<rect x="620.8" y="638.0" width="31.2" height="18.2" rx="0" fill="#fff" stroke="#2f7fd6" stroke-width="2" />
+<rect x="347.8" y="617.2" width="15.6" height="7.8" rx="0" fill="#1f2733" stroke="none" stroke-width="0" />
+<rect x="347.8" y="617.2" width="6.5" height="23.4" rx="0" fill="#1f2733" stroke="none" stroke-width="0" />
+<rect x="654.6" y="617.2" width="15.6" height="7.8" rx="0" fill="#1f2733" stroke="none" stroke-width="0" />
+<rect x="663.7" y="617.2" width="6.5" height="23.4" rx="0" fill="#1f2733" stroke="none" stroke-width="0" />
+<rect x="662.4" y="627.6" width="15.6" height="9.1" rx="0" fill="#2f7fd6" stroke="none" stroke-width="0" />
+<path d="M678.0 632.0L696.2 632.0" fill="none" stroke="#2f7fd6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="353.0" y="606.8" width="312.0" height="18.2" rx="0" fill="#fff" stroke="#1f2733" stroke-width="1" />
+<ellipse cx="379.0" cy="589.3" rx="25.0" ry="20.0" fill="#3f9142"/>
+<ellipse cx="431.0" cy="589.3" rx="25.0" ry="20.0" fill="#3f9142"/>
+<ellipse cx="483.0" cy="589.3" rx="25.0" ry="20.0" fill="#3f9142"/>
+<ellipse cx="535.0" cy="589.3" rx="25.0" ry="20.0" fill="#3f9142"/>
+<ellipse cx="587.0" cy="589.3" rx="25.0" ry="20.0" fill="#3f9142"/>
+<ellipse cx="639.0" cy="589.3" rx="25.0" ry="20.0" fill="#3f9142"/>
+<rect x="355.6" y="365.0" width="306.8" height="13.0" rx="0" fill="#cfd6df" stroke="#1f2733" stroke-width="1.2" />
+<rect x="368.6" y="378.0" width="241.8" height="7.8" rx="0" fill="#f0b429" stroke="none" stroke-width="0" />
+<rect x="620.8" y="378.0" width="31.2" height="18.2" rx="0" fill="#fff" stroke="#2f7fd6" stroke-width="2" />
+<rect x="347.8" y="357.2" width="15.6" height="7.8" rx="0" fill="#1f2733" stroke="none" stroke-width="0" />
+<rect x="347.8" y="357.2" width="6.5" height="23.4" rx="0" fill="#1f2733" stroke="none" stroke-width="0" />
+<rect x="654.6" y="357.2" width="15.6" height="7.8" rx="0" fill="#1f2733" stroke="none" stroke-width="0" />
+<rect x="663.7" y="357.2" width="6.5" height="23.4" rx="0" fill="#1f2733" stroke="none" stroke-width="0" />
+<rect x="662.4" y="367.6" width="15.6" height="9.1" rx="0" fill="#2f7fd6" stroke="none" stroke-width="0" />
+<path d="M678.0 372.0L696.2 372.0" fill="none" stroke="#2f7fd6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="160.6" y="471.6" width="306.8" height="13.0" rx="0" fill="#cfd6df" stroke="#1f2733" stroke-width="1.2" />
+<rect x="173.6" y="484.6" width="241.8" height="7.8" rx="0" fill="#f0b429" stroke="none" stroke-width="0" />
+<rect x="425.8" y="484.6" width="31.2" height="18.2" rx="0" fill="#fff" stroke="#2f7fd6" stroke-width="2" />
+<rect x="152.8" y="463.8" width="15.6" height="7.8" rx="0" fill="#1f2733" stroke="none" stroke-width="0" />
+<rect x="152.8" y="463.8" width="6.5" height="23.4" rx="0" fill="#1f2733" stroke="none" stroke-width="0" />
+<rect x="459.6" y="463.8" width="15.6" height="7.8" rx="0" fill="#1f2733" stroke="none" stroke-width="0" />
+<rect x="468.7" y="463.8" width="6.5" height="23.4" rx="0" fill="#1f2733" stroke="none" stroke-width="0" />
+<rect x="467.4" y="474.2" width="15.6" height="9.1" rx="0" fill="#2f7fd6" stroke="none" stroke-width="0" />
+<rect x="80.0" y="504.1" width="377.0" height="11.7" rx="0" fill="#e8590c" stroke="none" stroke-width="0" />
+<rect x="59.2" y="248.0" width="23.4" height="442.0" rx="0" fill="#e8590c" stroke="none" stroke-width="0" />
+<path d="M288.0 443.0L392.0 443.0" fill="none" stroke="#1f2733" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ink)"/>
+<path d="M496.0 443.0L496.0 474.2" fill="none" stroke="#1f2733" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ink)"/>
+<path d="M28.0 625.0L28.0 495.0" fill="none" stroke="#1f2733" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#ink)" marker-end="url(#ink)"/>
+<text x="20.0" y="560.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1f2733" transform="rotate(-90 20.0 560.0)">0.5 m</text>
+<path d="M340.0 716.0L678.0 716.0" fill="none" stroke="#1f2733" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#ink)" marker-end="url(#ink)"/>
+<text x="509.0" y="732.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1f2733">rack 1.3 m</text>
+<circle cx="496.0" cy="339.0" r="10" fill="#1f2733"/>
+<text x="496.0" y="343.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<circle cx="470.0" cy="387.0" r="10" fill="#1f2733"/>
+<text x="470.0" y="391.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<circle cx="628.6" cy="405.0" r="10" fill="#1f2733"/>
+<text x="628.6" y="409.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<circle cx="670.2" cy="599.0" r="10" fill="#1f2733"/>
+<text x="670.2" y="603.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">4</text>
+<circle cx="748.2" cy="632.0" r="10" fill="#1f2733"/>
+<text x="748.2" y="636.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">5</text>
+<circle cx="748.2" cy="274.0" r="10" fill="#1f2733"/>
+<text x="748.2" y="278.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">6</text>
+<circle cx="197.0" cy="538.1" r="10" fill="#1f2733"/>
+<text x="197.0" y="542.3" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">7</text>
+<circle cx="496.0" cy="548.6" r="10" fill="#1f2733"/>
+<text x="496.0" y="552.8" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">8</text>
+<text x="800.0" y="130.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#1f2733">Key</text>
+<circle cx="810.0" cy="156.0" r="10" fill="#1f2733"/>
+<text x="810.0" y="160.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<text x="830.0" y="160.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#1f2733">Side rails</text>
+<text x="830.0" y="177.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#5b6474">The tray stands on them. Same pockets underneath as a tray.</text>
+<circle cx="810.0" cy="200.0" r="10" fill="#1f2733"/>
+<text x="810.0" y="204.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<text x="830.0" y="204.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#1f2733">Lamp bars</text>
+<text x="830.0" y="221.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#5b6474">Light the tray below. In the 3D model they sit inside the frame.</text>
+<circle cx="810.0" cy="244.0" r="10" fill="#1f2733"/>
+<text x="810.0" y="248.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<text x="830.0" y="248.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#1f2733">Gutter and feed</text>
+<text x="830.0" y="265.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#5b6474">Water in at the back, drain out the same way.</text>
+<circle cx="810.0" cy="288.0" r="10" fill="#1f2733"/>
+<text x="810.0" y="292.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">4</text>
+<text x="830.0" y="292.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#1f2733">Hooks in tapered pockets</text>
+<text x="830.0" y="309.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#5b6474">The cassette centres itself as it is lowered.</text>
+<circle cx="810.0" cy="332.0" r="10" fill="#1f2733"/>
+<text x="810.0" y="336.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">5</text>
+<text x="830.0" y="336.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#1f2733">Water coupling</text>
+<text x="830.0" y="353.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#5b6474">Closes on both sides when apart. Mates on the way down.</text>
+<circle cx="810.0" cy="376.0" r="10" fill="#1f2733"/>
+<text x="810.0" y="380.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">6</text>
+<text x="830.0" y="380.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#1f2733">Risers on the upright</text>
+<text x="830.0" y="397.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#5b6474">Water and power, fitted at the factory.</text>
+<circle cx="810.0" cy="420.0" r="10" fill="#1f2733"/>
+<text x="810.0" y="424.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">7</text>
+<text x="830.0" y="424.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#1f2733">Crane forks</text>
+<text x="830.0" y="441.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#5b6474">In at 9 cm above the hooks, then down.</text>
+<circle cx="810.0" cy="464.0" r="10" fill="#1f2733"/>
+<text x="810.0" y="468.2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">8</text>
+<text x="830.0" y="468.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#1f2733">Tray</text>
+<text x="830.0" y="485.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#5b6474">Put in by the same crane afterwards.</text>
+<text x="800.0" y="540.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">Not designed in detail and not tested. Open points: a water</text>
+<text x="800.0" y="560.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">coupling that seals after thousands of matings, how the crane</text>
+<text x="800.0" y="580.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">sees that all four hooks are home, and a locking pawl that a</text>
+<text x="800.0" y="600.0" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#1f2733">robot can release again for repairs.</text>
+</svg>

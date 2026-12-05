@@ -121,3 +121,112 @@ def test_module_properties_stay_consistent_for_any_shape():
         assert 0 < m.growing_share < 1
         assert m.sites == m.trays * m.tray_sites
         assert m.sites_per_volume > 0
+
+
+def test_fit_out_needs_one_cassette_more_than_trays_in_every_column():
+    from simpo_crane.build import plan
+
+    p = plan(BASE)
+    assert p.trays == BASE.trays
+    assert p.cassettes == BASE.trays + 2 * BASE.positions
+
+
+def test_a_cassette_is_lighter_than_a_full_tray():
+    from simpo_crane.cassette import TRAY_FULL_KG, Frame
+
+    assert 20 < Frame().mass(BASE) < TRAY_FULL_KG / 2
+
+
+def test_tube_section_values_match_hand_calculation():
+    from simpo_crane.cassette import Tube
+
+    tube = Tube(60, 40, 2)
+    assert tube.area == pytest.approx(384)
+    assert tube.inertia == pytest.approx((40 * 60**3 - 36 * 56**3) / 12)
+    assert tube.kg_per_m == pytest.approx(3.01, abs=0.01)
+
+
+def test_the_chosen_frame_is_stiff_and_strong_enough():
+    from simpo_crane.cassette import check
+
+    c = check()
+    assert c.ok()
+    assert c.sag_mm < 5 and c.safety > 3
+    assert check(tray_kg=150).sag_mm > c.sag_mm
+
+
+def test_a_deeper_beam_sags_less_and_aluminium_more_than_steel():
+    from simpo_crane.cassette import ALUMINIUM, Frame, Tube, check
+
+    assert check(Frame(beam=Tube(80, 40, 2))).sag_mm < check(Frame(beam=Tube(60, 40, 2))).sag_mm
+    soft = check(Frame(beam=Tube(60, 40, 2, ALUMINIUM)))
+    assert soft.sag_mm > 2.5 * check().sag_mm
+    assert not check(Frame(beam=Tube(40, 40, 2))).ok()
+
+
+def test_the_crane_saves_hand_work_but_people_still_build_the_frame():
+    from simpo_crane.build import plan
+
+    p = plan(BASE)
+    assert 0 < p.hand_h < p.all_by_hand_h
+    assert 0.2 < p.robot_share < 0.8
+    assert p.saved_h == pytest.approx(p.all_by_hand_h - p.hand_h)
+
+
+def test_slower_placing_and_a_taller_rack_take_the_crane_longer():
+    from dataclasses import replace
+
+    from simpo_crane.build import Build, plan
+
+    base = plan(BASE)
+    assert plan(BASE, build=Build(set_s=90)).crane_h > base.crane_h
+    assert plan(replace(BASE, levels=16)).crane_h > base.crane_h
+
+
+def test_too_few_carrier_loads_make_supply_the_limit():
+    from simpo_crane.build import Build, plan
+
+    slow = plan(BASE, build=Build(stack=1, carrier_trip_s=900))
+    assert slow.supply_h > slow.crane_h
+    assert slow.days > plan(BASE).days
+
+
+def test_changing_aisle_takes_longer_the_further_it_is():
+    from simpo_crane.transfer import TransferCar
+
+    car = TransferCar()
+    assert car.change_s(0, BASE, Crane()) == 0
+    assert 60 < car.change_s(1, BASE, Crane()) < car.change_s(3, BASE, Crane()) < 300
+
+
+def test_a_shared_crane_does_every_visit_in_every_aisle():
+    from simpo_crane.transfer import shift
+
+    one, four = shift(1), shift(4)
+    assert four.visits == 4 * one.visits
+    assert one.changes == 0 and four.changes > 0
+    assert four.crane_moving_h == pytest.approx(4 * one.crane_moving_h, rel=0.05)
+    assert four.hours > one.hours
+
+
+def test_one_aisle_alone_matches_the_work_cell_estimate():
+    from simpo_crane.transfer import shift
+
+    s = shift(1)
+    # two stations, ten minutes a tray: the cell needs about four hours and sets the pace
+    assert s.hours == pytest.approx(day(BASE, stations=2).hours, rel=0.1)
+
+
+def test_one_crane_can_serve_a_hall_but_not_daily_inspection():
+    from simpo_crane.transfer import most_aisles
+
+    assert most_aisles() >= 4
+    assert most_aisles(visits_per_cycle=35) <= 2
+    assert most_aisles(visits_per_cycle=35 / 3) < most_aisles()
+
+
+def test_a_slower_car_costs_time():
+    from simpo_crane.transfer import TransferCar, shift
+
+    slow = shift(4, car=TransferCar(speed=0.1, lock_s=60))
+    assert slow.changing_h > shift(4).changing_h

@@ -37,6 +37,18 @@ KITCHEN = (100, 30, 40, 20)
 RECOVERY = (140, 30, 30, 20)
 MODULES_PER_HALL = 4
 
+# ---- service corridor: warm, indoors, for carriers with crates (x, y, width, depth)
+CORRIDOR_W = 3.0  # two carriers pass, and a person can walk beside them
+SPINE = (67, 47, 106, CORRIDOR_W)  # along the south side of the service buildings
+SIDE_WEST = (67, 50, CORRIDOR_W, 40)  # down the outer wall of each rack hall to the glasshouse
+SIDE_EAST = (170, 50, CORRIDOR_W, 40)
+
+# ---- transfer car: one crane serves several aisles
+TRANSFER_LANE_W = 4.4  # lane across the back ends of the aisles, as wide as a crane is long
+CRANE_L = 3.5  # the crane's base along the aisle, between its two masts and beyond
+CRANES_PER_HALL = 2  # for four aisles: either crane can reach every aisle
+CAR_GAUGE = 3.0  # between the two rails the car runs on
+
 # ---- glasshouse bay with high-wire crops
 ROW_PITCH = 1.6
 WIRE_H = 4.5

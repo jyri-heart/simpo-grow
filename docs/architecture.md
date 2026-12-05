@@ -69,6 +69,8 @@ flowchart LR
   [the robot concept](robots.md). All five have detailed
   designs and software tested in simulation; nothing is built yet. `robotics/crane` holds
   planning estimates for the rack module: floor use and crane trip times.
+- `site/` joins the parts into one coarse year of a whole site, with crops, kitchen and
+  first costs: see [site-simulation.md](site-simulation.md).
 - **Operator dashboard.** A web page served by the API: live readings, actuator states and
   24-hour charts for every unit. Plain JavaScript with no build step.
 - **Resident app.** A phone-first web page served by the API at `/app/`: credit balance,

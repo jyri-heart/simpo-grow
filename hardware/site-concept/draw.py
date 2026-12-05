@@ -23,6 +23,7 @@ HALL = "#e6ebf5"
 DARK = "#2a3346"
 SERVICE = "#f3ead8"
 MACHINE = "#e8590c"
+CORRIDOR = "#7d8fb3"
 FONT = 'font-family="Helvetica Neue,Helvetica,Arial,sans-serif"'
 
 
@@ -139,13 +140,14 @@ def site_plan():
     )
     s, ox, oy = 5.0, -250, 40  # pixels per metre and the offset of the plan on the page
 
-    def zone(spec, fill, title, sub, number, text_fill=INK):
+    def zone(spec, fill, title, sub, number, text_fill=INK, centre_tag=False):
         x, y, w, h = spec
         c.rect(ox + x * s, oy + y * s, w * s, h * s, fill)
         cx, cy = ox + (x + w / 2) * s, oy + (y + h / 2) * s
         c.text(cx, cy - 2, title, 14, 600, "middle", text_fill)
         c.text(cx, cy + 16, sub, 11.5, 400, "middle", text_fill if text_fill != INK else GREY)
-        c.tag(number, ox + x * s + 16, oy + y * s + 16)
+        if not centre_tag:
+            c.tag(number, ox + x * s + 16, oy + y * s + 16)
 
     # road and delivery robots
     road_y = oy + 14 * s
@@ -165,8 +167,8 @@ def site_plan():
     zone(d.NURSERY, SERVICE, "Nursery", "seeding, germination", 5)
     zone(d.KITCHEN, SERVICE, "Kitchen and dispatch", "washing, cooking, packing", 6)
     zone(d.RECOVERY, SERVICE, "Nutrient recovery", "composting, water treatment", 7)
-    zone(d.RACK_HALL_WEST, HALL, "", "", 2)
-    zone(d.RACK_HALL_EAST, HALL, "", "", 2)
+    zone(d.RACK_HALL_WEST, HALL, "", "", 2, centre_tag=True)
+    zone(d.RACK_HALL_EAST, HALL, "", "", 2, centre_tag=True)
     zone(d.DATA_CENTRE, DARK, "Data centre", "source of heat, all year", 1, "#fff")
     zone(d.GLASSHOUSE, GLASS, "Glasshouse", "fruiting crops on high wires, daylight plus lamps", 3)
 
@@ -175,11 +177,11 @@ def site_plan():
         gap = (hw - d.MODULES_PER_HALL * d.MODULE_W) / (d.MODULES_PER_HALL + 1)
         for i in range(d.MODULES_PER_HALL):
             mx = hx + gap + i * (d.MODULE_W + gap)
-            my = hy + (hh - d.MODULE_L) / 2
+            my = hy + 0.8  # work cells at the north end, by the corridor
             for side in (0, d.RACK_D + d.AISLE_W):
                 c.rect(
                     ox + (mx + side) * s,
-                    oy + my * s,
+                    oy + (my + d.WORK_CELL_L) * s,
                     d.RACK_D * s,
                     d.RACK_L * s,
                     PLANT,
@@ -190,7 +192,7 @@ def site_plan():
                 )
             c.rect(
                 ox + mx * s,
-                oy + (my + d.RACK_L) * s,
+                oy + my * s,
                 d.MODULE_W * s,
                 d.WORK_CELL_L * s,
                 MACHINE,
@@ -199,15 +201,33 @@ def site_plan():
                 0,
                 'opacity="0.8"',
             )
-        c.text(
-            ox + (hx + hw / 2) * s,
-            oy + (hy + hh) * s - 6,
-            f"{d.MODULES_PER_HALL} rack modules",
-            11.5,
-            400,
-            "middle",
-            GREY,
+        lane_y = hy + 0.8 + d.MODULE_L
+        c.rect(
+            ox + (hx + 1) * s,
+            oy + lane_y * s,
+            (hw - 2) * s,
+            d.TRANSFER_LANE_W * s,
+            "#c9ced6",
+            "none",
+            0,
         )
+        c.tag(2, ox + (hx + hw / 2) * s, oy + (hy + hh / 2) * s)
+
+    # service corridor, drawn over the edges of the buildings it runs through
+    for spec in (d.SPINE, d.SIDE_WEST, d.SIDE_EAST):
+        x, y, w, h = spec
+        c.rect(ox + x * s, oy + y * s, w * s, h * s, CORRIDOR, "none", 0)
+    sx, sy, sw, sh = d.SPINE
+    c.line(
+        [
+            (ox + (sx + 2) * s, oy + (sy + sh / 2) * s),
+            (ox + (sx + sw - 2) * s, oy + (sy + sh / 2) * s),
+        ],
+        "#fff",
+        1.4,
+        'stroke-dasharray="6 5"',
+    )
+    c.tag(8, ox + (sx + sw / 2 + 12) * s, oy + (sy + sh / 2) * s)
 
     # glasshouse rows
     gx, gy, gw, gh = d.GLASSHOUSE
@@ -238,8 +258,8 @@ def site_plan():
     c.tag(4, ox + (dx + dw - 2) * s, oy + (dy + dh + 4) * s)
 
     # dimensions, north arrow, scale bar
-    c.dim((ox + 70 * s, oy + 129 * s), (ox + 170 * s, oy + 129 * s), "100 m")
-    c.dim((ox + 66 * s, oy + 30 * s), (ox + 66 * s, oy + 125 * s), "95 m", vertical=True)
+    c.dim((ox + 67 * s, oy + 129 * s), (ox + 173 * s, oy + 129 * s), "106 m")
+    c.dim((ox + 63 * s, oy + 30 * s), (ox + 63 * s, oy + 125 * s), "95 m", vertical=True)
     nx, ny = ox + 178 * s, oy + 40 * s
     c.line([(nx, ny + 28), (nx, ny)], INK, 1.6, 'marker-end="url(#ink)"')
     c.text(nx, ny - 8, "N", 13, 700, "middle")
@@ -249,15 +269,16 @@ def site_plan():
         130,
         [
             (1, "Data centre", "Waste heat leaves as warm water, all year"),
-            (2, "Rack halls", "Leafy greens and herbs in stacked trays, moved by cranes"),
+            (2, "Rack halls", "Four modules each. Leafy greens in stacked trays, moved by cranes"),
             (3, "Glasshouse", "Tomatoes, cucumbers, peppers, strawberries. On the sunny side"),
             (4, "Heat loop", "Most of the heat goes to the glasshouse"),
             (5, "Nursery", "Seeds become seedlings and are set into trays"),
             (6, "Kitchen and dispatch", "Harvest becomes meals. Delivery robots leave from here"),
             (7, "Nutrient recovery", "Plant and food waste returns as nutrients"),
+            (8, "Service corridor", "Warm and indoors. Carriers take crates to the kitchen"),
         ],
         "Zones",
-        row=44,
+        row=40,
     )
     c.add(f'<path d="M730 480H1160" stroke="{MUTED}"/>')
     c.line([(740, 510), (776, 510)], HEAT, 3, 'marker-end="url(#heat)"')
@@ -266,7 +287,11 @@ def site_plan():
     c.text(790, 544, "Growing racks", 13)
     c.rect(740, 560, 14, 14, MACHINE, "none", 0, 0, 'opacity="0.8"')
     c.text(790, 572, "Work cells, where robots handle trays", 13)
-    c.text(730, 620, "A concept. Nothing here is engineered or costed.", 13, 600, fill=HEAT)
+    c.rect(740, 588, 14, 14, CORRIDOR, "none", 0)
+    c.text(790, 600, "Service corridor", 13)
+    c.rect(740, 616, 14, 14, "#c9ced6", "none", 0)
+    c.text(790, 628, "Transfer lane for the cranes", 13)
+    c.text(730, 668, "A concept. Nothing here is engineered or costed.", 13, 600, fill=HEAT)
     c.save("site-plan.svg")
 
 
@@ -600,10 +625,125 @@ def glasshouse():
     c.save("glasshouse.svg")
 
 
+def level_cassette():
+    c = Canvas(
+        1200,
+        760,
+        "Level cassette",
+        "Cross-section of one side of a rack: the crane's forks set a level cassette with lamps and a gutter down onto hooks on the uprights, where it plugs into water and power.",
+    )
+    c.text(40, 44, "Level cassette: the crane fits out its own rack", 24, 600)
+    c.text(
+        40,
+        68,
+        "Tray supports, lamps and gutter are one part the size of a tray. The crane carries it like a tray and sets it on hooks.",
+        14,
+        fill=GREY,
+    )
+    s, left, floor = 260, 340, 690
+    base = 3.0  # height of the lowest level shown, in metres
+
+    def x(m):
+        return left + m * s
+
+    def y(m):
+        return floor - (m - base) * s
+
+    front, back = 0.0, d.RACK_D - 0.06
+    for post in (front, back):
+        c.rect(x(post), y(base + 1.75), 0.06 * s, 1.75 * s, "#e3e7ec", STEEL, 1)
+    riser = back + 0.13
+    c.line([(x(riser), y(base + 1.75)), (x(riser), y(base))], WATER, 5)
+    c.line([(x(riser + 0.05), y(base + 1.75)), (x(riser + 0.05), y(base))], LIGHT, 5)
+
+    def cassette(z, dx=0.0, seated=True, tray=True):
+        """A cassette whose tray supports are at height z, shifted dx towards the aisle."""
+        x0 = 0.06 + dx
+        w = d.RACK_D - 0.12
+        c.rect(x(x0), y(z), w * s, 0.05 * s, "#cfd6df", INK, 1.2)  # side rail
+        c.rect(x(x0 + 0.05), y(z - 0.05), (w - 0.25) * s, 0.03 * s, LIGHT, "none", 0)  # lamps
+        c.rect(x(x0 + w - 0.16), y(z - 0.05), 0.12 * s, 0.07 * s, "#fff", WATER, 2)  # gutter
+        for hook in (x0 - 0.03, x0 + w - 0.03):
+            c.rect(x(hook), y(z + 0.03), 0.06 * s, 0.03 * s, INK, "none", 0)
+            c.rect(
+                x(hook + 0.035 if hook > x0 else hook),
+                y(z + 0.03),
+                0.025 * s,
+                0.09 * s,
+                INK,
+                "none",
+                0,
+            )
+        plug = x0 + w + 0.03
+        c.rect(x(plug - 0.03), y(z - 0.01), 0.06 * s, 0.035 * s, WATER, "none", 0)
+        if seated:
+            c.line([(x(plug + 0.03), y(z - 0.027)), (x(riser), y(z - 0.027))], WATER, 3)
+        if tray:
+            tx = x0 + (w - d.TRAY_D) / 2
+            c.rect(x(tx), y(z + 0.07), d.TRAY_D * s, 0.07 * s, "#fff", INK, 1)
+            plants(c, x(tx), y(z + 0.07), d.TRAY_D * s, s, 6)
+
+    low, mid, high = base + 0.25, base + 0.75, base + 1.25
+    for z in (low, mid, high):  # the pockets on the uprights, at every level
+        for post in (front, back):
+            c.rect(x(post + 0.012), y(z + 0.0), 0.036 * s, 0.04 * s, "#fff", INK, 1)
+    cassette(low)
+    cassette(mid + 0.5, dx=0.0, tray=False)
+    # the cassette on the forks, on its way in to the middle level
+    dx = -0.75
+    cassette(mid + 0.09, dx=dx, seated=False, tray=False)
+    c.rect(x(dx - 0.25), y(mid - 0.035), 1.45 * s, 0.045 * s, MACHINE, "none", 0)
+    c.rect(x(dx - 0.33), y(base + 1.7), 0.09 * s, 1.7 * s, MACHINE, "none", 0)
+    c.line(
+        [(x(dx + 0.55), y(mid + 0.2)), (x(dx + 0.95), y(mid + 0.2))],
+        INK,
+        1.6,
+        'marker-end="url(#ink)"',
+    )
+    c.line([(x(0.6), y(mid + 0.2)), (x(0.6), y(mid + 0.08))], INK, 1.6, 'marker-end="url(#ink)"')
+    c.dim((x(-1.2), y(low)), (x(-1.2), y(mid)), f"{d.LEVEL_PITCH} m", vertical=True)
+    c.dim((x(0.0), y(base) + 26), (x(d.RACK_D), y(base) + 26), f"rack {d.RACK_D} m")
+
+    c.tag(1, x(0.6), y(mid + 0.5) - 26)
+    c.tag(2, x(0.5), y(mid + 0.5) + 22)
+    c.tag(3, x(back - 0.13), y(mid + 0.5) + 40)
+    c.tag(4, x(back + 0.03), y(low + 0.1))
+    c.tag(5, x(riser + 0.2), y(low - 0.027))
+    c.tag(6, x(riser + 0.2), y(base + 1.6))
+    c.tag(7, x(dx + 0.2), y(mid - 0.035) + 34)
+    c.tag(8, x(0.6), y(low + 0.14) - 40)
+    c.legend(
+        800,
+        130,
+        [
+            (1, "Side rails", "The tray stands on them. Same pockets underneath as a tray."),
+            (2, "Lamp bars", "Light the tray below. In the 3D model they sit inside the frame."),
+            (3, "Gutter and feed", "Water in at the back, drain out the same way."),
+            (4, "Hooks in tapered pockets", "The cassette centres itself as it is lowered."),
+            (5, "Water coupling", "Closes on both sides when apart. Mates on the way down."),
+            (6, "Risers on the upright", "Water and power, fitted at the factory."),
+            (7, "Crane forks", "In at 9 cm above the hooks, then down."),
+            (8, "Tray", "Put in by the same crane afterwards."),
+        ],
+        row=44,
+    )
+    for i, line in enumerate(
+        [
+            "Not designed in detail and not tested. Open points: a water",
+            "coupling that seals after thousands of matings, how the crane",
+            "sees that all four hooks are home, and a locking pawl that a",
+            "robot can release again for repairs.",
+        ]
+    ):
+        c.text(800, 540 + i * 20, line, 13)
+    c.save("level-cassette.svg")
+
+
 if __name__ == "__main__":
     site_plan()
     rack_module()
     glasshouse()
+    level_cassette()
     print(f"module: {d.MODULE_W:.1f} x {d.MODULE_L:.0f} m, {d.MODULE_FLOOR:.0f} m2 floor")
     print(f"trays {d.MODULE_TRAYS}, sites {d.MODULE_SITES}, canopy {d.MODULE_CANOPY:.0f} m2")
     print(f"lighting at 100-200 W/m2: {d.MODULE_CANOPY * 0.1:.0f}-{d.MODULE_CANOPY * 0.2:.0f} kW")

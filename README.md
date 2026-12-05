@@ -13,7 +13,7 @@ nothing, because the system quietly tops up your meal credits for you.
 That is Simpo Grow, and we are building it in the open.
 
 <p align="center">
-  <img src="docs/images/scene-hall.jpg" alt="A grow hall packed with racks of lettuce twelve levels high under white lights. In the narrow aisle between two racks an orange crane on a floor rail, held by a guide rail under the ceiling, carries a tray. In front, a small robot with an arm tends a tray on a table and another carries a crate of lettuce" width="100%">
+  <img src="docs/images/scene-hall.jpg" alt="A grow hall packed with racks of lettuce twelve levels high under white lights. Every pair of racks has its own narrow aisle with a floor rail and a guide rail under the ceiling. Orange cranes stand in two of the three aisles, each carrying a tray; the cranes are shared between aisles. In front, a small robot with an arm tends a tray on a table and another carries a crate of lettuce" width="100%">
 </p>
 <p align="center">
   <img src="docs/images/scene-workcell.jpg" alt="Close view of the work cell in front of the racks: a small wheeled robot reaches with a thin arm over a tray of lettuce on a steel table, another robot carries lettuce away, and behind them the orange crane holds the next tray in the narrow aisle" width="100%">
@@ -92,7 +92,13 @@ Plants are grown in automated grow units, harvested and prepared into meals by r
 waste is recycled into nutrients. Residents order with their meal credits and delivery robots bring
 the food home. The main language is Python. Architecture and roadmap:
 [docs/architecture.md](docs/architecture.md). How a full-size site beside a data centre could
-look: [docs/site-concept.md](docs/site-concept.md).
+look: [docs/site-concept.md](docs/site-concept.md). A first coarse run of a
+whole site through a year, with the crop study, the kitchen plan and rough costs:
+[docs/site-simulation.md](docs/site-simulation.md), [docs/crops.md](docs/crops.md),
+[docs/kitchen.md](docs/kitchen.md), [docs/costs.md](docs/costs.md). How much of the system the robots
+could put together themselves: [docs/self-assembly.md](docs/self-assembly.md). How two cranes
+can serve four aisles: [docs/transfer-car.md](docs/transfer-car.md). How harvest and seedlings
+move between the buildings: [docs/logistics.md](docs/logistics.md).
 
 ## Layout
 
@@ -105,6 +111,7 @@ look: [docs/site-concept.md](docs/site-concept.md).
 | `dev/` | Whole system in one process for local development (`simpo_dev`) | First version |
 | `services/ledger/` | Meal credit ledger (`simpo_ledger`) | First version |
 | `services/orders/` | Residents, menu and food orders (`simpo_orders`) | First version |
+| `site/` | One coarse year of a whole site: heat, light, crops, kitchen, delivery and first costs (`simpo_site`) | Rough estimates only |
 | `firmware/` | Grow unit firmware (MicroPython, ESP32) | First version, untested on hardware |
 | `robotics/` | Robot software: drive logic for the Carrier base, lift logic and tipping estimates for the Lifter, arm reach and pot handling for the Tender, rail driving and crop scanning for the rail trolley, rule checks, heat estimates and handover for the delivery rover, each with a simulator; and floor-use and crane-time estimates for the rack module | Started, simulation only |
 | `hardware/` | Prototype shelf: parts list, drawings, wiring and 3D model | Started |
