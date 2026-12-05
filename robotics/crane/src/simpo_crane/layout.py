@@ -28,6 +28,7 @@ class Module:
     rack_gap: float = 0.1  # rack depth beyond the trays
     aisle_gap: float = 0.3  # aisle width beyond one tray depth
     work_cell_l: float = 4.0
+    transfer_lane: float = 0.0  # lane across the aisle ends for a car that moves the crane
     top_gap: float = 0.7  # from the top of the highest level to the ceiling
 
     @property
@@ -44,7 +45,8 @@ class Module:
 
     @property
     def length(self) -> float:
-        return self.positions * (self.tray_l + self.position_gap) + self.work_cell_l
+        rack = self.positions * (self.tray_l + self.position_gap)
+        return rack + self.work_cell_l + self.transfer_lane
 
     @property
     def hall_h(self) -> float:
@@ -156,6 +158,12 @@ VARIANTS = (
         depth_trays=2,
         levels=16,
         positions=24,
+    ),
+    replace(
+        BASE,
+        name="With a transfer lane, cranes shared",
+        needs="A transfer car; half the cranes for 13 % more hall length",
+        transfer_lane=4.4,
     ),
 )
 

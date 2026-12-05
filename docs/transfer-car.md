@@ -125,5 +125,6 @@ every aisle, and the car that carries cranes can carry a service platform as wel
 
 1. Ask two makers of stacker cranes what an aisle-changing system costs against a crane per
    aisle, and what change times they reach.
-2. Add the transfer lane to the floor-use table (it is on the site plan now).
+2. Done: the transfer lane is in the floor-use table (`uv run simpo-crane-sim --space`). It
+   adds 13 % to a module's floor, so the hall holds 132 sites per m² instead of 149.
 3. Write a scheduler that plans the day ahead and compare it with the simple rule here.

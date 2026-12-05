@@ -1,9 +1,15 @@
-"""Drive a simulated Carrier around a room: `uv run simpo-carrier-sim`."""
+"""Drive a simulated Carrier around a room: `uv run simpo-carrier-sim`.
+
+With `--sizing` it prints what the base can carry and for how long instead.
+"""
 
 from __future__ import annotations
 
+import sys
+
 from simpo_carrier.navigate import GoTo
 from simpo_carrier.sim import World
+from simpo_carrier.sizing import LOADS, Base, Load, size, table
 
 DT = 0.02  # control cycle, seconds
 ROUTE = [(4.5, 1.0), (4.5, 3.0), (1.5, 3.0), (1.0, 1.0)]
@@ -26,7 +32,31 @@ def drive_route(
     return world, trace
 
 
+def print_sizing() -> None:
+    b = Base()
+    print(f"Carrier: {b.kg:.0f} kg empty, {b.speed} m/s, {b.battery_wh:.0f} Wh battery (estimates)")
+    print(table(b))
+    print()
+    usual = size(LOADS[2], b)
+    print(
+        f"two crates of fruit: {usual.kg:.0f} kg in all, {usual.cruise_w:.0f} W at full speed, "
+        f"{usual.hours:.1f} h or {usual.km:.0f} km on a charge"
+    )
+    rough = size(LOADS[2], Base(rolling=0.06))
+    print(f"on a rough floor, twice the resistance: {rough.cruise_w:.0f} W, {rough.hours:.1f} h")
+    big = size(LOADS[2], Base(caster_r=0.0625))
+    print(f"casters climb a {usual.sill_mm:.0f} mm edge; with 125 mm casters, {big.sill_mm:.0f} mm")
+    back = size(Load("two crates of fruit, set 10 cm too far back", 32, 0.44, from_rear=0.2), b)
+    print(
+        f"the same load set 10 cm too far back lifts the casters at {back.tips_back_at:.1f} m/s2 "
+        f"(it starts at {b.accel} m/s2)"
+    )
+
+
 def main() -> None:
+    if "--sizing" in sys.argv:
+        print_sizing()
+        return
     world, trace = drive_route()
     print(" time     x     y")
     for time, x, y in trace[::100]:

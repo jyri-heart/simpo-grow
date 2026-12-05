@@ -3,9 +3,9 @@
 Carriers drive crates along a warm service corridor that joins the rack halls' work cells,
 the nursery, the kitchen, nutrient recovery and the glasshouse. This counts the trips in a
 day and the carriers they take. Route lengths are read off the example site plan
-(hardware/site-concept/dimensions.py); loads, speeds and times are our assumptions. The
-Carrier's payload has not been estimated yet, so loads here are set by what fits on its
-deck, not by what its motors can pull. See docs/logistics.md.
+(hardware/site-concept/dimensions.py); loads, speeds and times are our assumptions. Two
+crates a trip is what `simpo-carrier-sim --sizing` finds the Carrier carries with margin.
+See docs/logistics.md.
 """
 
 from __future__ import annotations

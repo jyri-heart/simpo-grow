@@ -7,7 +7,7 @@ How does the harvest get from the growing halls to the kitchen, and how do new p
 to their places? Until now the plan named the robots but not the road. This page adds the
 road: **a warm service corridor**, and counts what has to travel on it.
 
-![Site plan with the service corridor along the north ends of the rack halls and down their outer walls to the glasshouse](../hardware/site-concept/images/site-plan.svg)
+![Site plan with the service corridor along the north ends of the rack halls and inside their outer walls to the glasshouse](../hardware/site-concept/images/site-plan.svg)
 
 ## The corridor
 
@@ -16,8 +16,10 @@ road: **a warm service corridor**, and counts what has to travel on it.
 - The rack halls' **work cells now sit at their north ends**, opening onto the spine. The
   cranes' [transfer lane](transfer-car.md) is at the south ends, so cranes and carriers
   never cross.
-- Two **side corridors** run down the outer walls of the rack halls to the glasshouse's
-  gable ends.
+- Two **side corridors** run inside the rack halls, along their outer walls, to the
+  glasshouse. Nothing sticks out of the 100 m block. The four modules take 16.4 m of a hall's
+  20 m, so the corridor's 3 m fits, but it leaves only 0.6 m for the partition wall and the
+  gaps between racks. That is tight and unchecked.
 - It is indoors and heated. Lettuce cannot go outside at −20 °C, and crates of food must
   stay clean.
 - Three metres lets two carriers pass with room for a person walking. People and carriers
@@ -89,8 +91,10 @@ questions for the first meeting ([kitchen.md](kitchen.md)).
 
 ## Open points
 
-- The Carrier's payload. Two crates of fruit are 28 kg plus crates; its motors and battery
-  have not been sized for that.
+- The Carrier's payload is now estimated, not tested: two crates of fruit make 49 kg in all,
+  and it runs about 4.4 h or 13 km on a charge (`uv run simpo-carrier-sim --sizing`). The
+  motors and battery have margin; the crate's place on the deck does not. Set 10 cm too far
+  back, the load lifts the front casters at a gentle start, so the deck needs crate stops.
 - How the Tender hands a full crate to a Carrier, and how a Carrier hands it to the
   kitchen's intake conveyor. Both are docking tasks that the Carrier's software has only in
   outline.
@@ -102,6 +106,10 @@ questions for the first meeting ([kitchen.md](kitchen.md)).
 
 ## Next steps
 
-1. Estimate the Carrier's payload and running time with two full crates.
-2. Design the crate hand-over at the work cell and at the kitchen intake.
-3. Put the corridor and the transfer lane into the 3D model of the site.
+1. Weigh a real Carrier and measure its running time with two full crates.
+2. Design the crate hand-over at the work cell and at the kitchen intake, with stops that
+   fix where a crate sits on the deck.
+
+The corridor and the transfer lanes are in the 3D model of the site. In the picture from the
+south the spine is hidden behind the data hall, and the side corridors show only faintly
+through the outer walls of the rack halls.
