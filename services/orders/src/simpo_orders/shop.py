@@ -16,7 +16,7 @@ import sqlite3
 import uuid
 from dataclasses import dataclass
 
-from simpo_ledger import REDEEMED, InsufficientFunds, Ledger
+from simpo_ledger import InsufficientFunds, Ledger
 from simpo_ledger.db import transaction
 
 DAILY_ALLOWANCE = 100  # credits every resident earns per day, unless changed by set_allowance
@@ -266,7 +266,9 @@ class Shop:
                 [(order_id, *line.__dict__.values()) for line in lines],
             )
             try:
-                self.ledger.transfer(resident.account, REDEEMED, total, "order", order_id, now)
+                self.ledger.transfer(
+                    resident.account, self.ledger.spent_account, total, "order", order_id, now
+                )
             except InsufficientFunds as exc:
                 raise OrderError(
                     f"This order costs {total} credits and you have {exc.balance}."
@@ -285,7 +287,9 @@ class Shop:
                     "UPDATE menu_items SET available = available + ? WHERE id = ?",
                     (line.quantity, line.item_id),
                 )
-            self.ledger.transfer(REDEEMED, resident.account, order.total, "refund", order_id, now)
+            self.ledger.transfer(
+                self.ledger.spent_account, resident.account, order.total, "refund", order_id, now
+            )
             return self._order(order_id)
 
     def advance_order(self, order_id: str, now: float) -> Order:

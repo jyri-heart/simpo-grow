@@ -98,7 +98,8 @@ whole site through a year, with the crop study, the kitchen plan and rough costs
 [docs/kitchen.md](docs/kitchen.md), [docs/costs.md](docs/costs.md). How much of the system the robots
 could put together themselves: [docs/self-assembly.md](docs/self-assembly.md). How two cranes
 can serve four aisles: [docs/transfer-car.md](docs/transfer-car.md). How harvest and seedlings
-move between the buildings: [docs/logistics.md](docs/logistics.md).
+move between the buildings: [docs/logistics.md](docs/logistics.md). Why meal credits are made and
+unmade and not recirculated: [docs/credits.md](docs/credits.md).
 
 ## Layout
 

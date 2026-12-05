@@ -57,7 +57,8 @@ flowchart LR
   is, not money: they cannot be bought, sold or passed on. Every resident earns an allowance
   continuously (100 credits per day for now) until their balance holds three days' worth,
   when earning stops. Spent credits are redeemed out of circulation, so the credits in
-  circulation are exactly what residents hold.
+  circulation are exactly what residents hold. A fixed supply that goes round was tried and
+  is not recommended; see [credits.md](credits.md).
 - **Orders** (`services/orders`). Residents, the menu with its stock, and orders. Placing an
   order reserves stock and redeems credits atomically; cancelling before the kitchen starts
   refunds and restocks. Orders move through placed, preparing, out for delivery and delivered.

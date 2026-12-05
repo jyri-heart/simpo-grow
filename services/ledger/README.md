@@ -15,5 +15,13 @@ passed on.
   spent credits go to the redeemed account. Nobody holds them: the credits in circulation
   are exactly what residents have in their balances.
 
+## A fixed amount that goes round
+
+`Ledger.set_pool(supply)` switches to a fixed supply: allowances are paid from a pool, spent
+credits return to it, and what an empty pool cannot pay stays owed until credits come back.
+It is off by default and we do not recommend it. `uv run simpo-ledger-sim` compares the two
+ways over a year of invented residents, and [docs/credits.md](../../docs/credits.md) explains
+the result: a pool is either too large to matter or takes meals from those who save least.
+
 Storage is SQLite for now. Databases from before the cap and the redeemed account are
 upgraded when opened.

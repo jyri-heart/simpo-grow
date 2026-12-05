@@ -10,6 +10,11 @@ Resident accounts earn an allowance continuously, up to a cap. Earning stops whi
 balance is full, and the time spent full is not made up later. Nothing is written on a
 timer; `balance()` works out what has accrued, and the accrual is recorded as a transfer
 whenever the account next sends credits.
+
+That is the default: credits are made when earned and unmade when spent. `set_pool()` turns
+on the other way of running it, a fixed amount that goes round. Allowances are then paid from
+a pool, spent credits return to it, and while the pool is empty nobody is paid. See
+docs/credits.md for what each way does to residents.
 """
 
 from __future__ import annotations
@@ -21,6 +26,7 @@ from simpo_ledger.db import transaction
 
 ISSUANCE = "system:issuance"  # source of all allowances; its negative balance is total issued
 REDEEMED = "system:redeemed"  # where spent credits end up; its balance is total redeemed
+POOL = "system:pool"  # with a fixed supply: credits waiting to be earned again
 _FORMER_REDEEMED = "system:sales"  # the redeemed account's name in earlier databases
 
 SECONDS_PER_DAY = 86400
@@ -78,6 +84,9 @@ class Ledger:
                 "INSERT OR IGNORE INTO accounts (id, may_overdraw, accrued_until) VALUES (?, ?, ?)",
                 (system_account, system_account == ISSUANCE, now),
             )
+        self._pooled = (
+            db.execute("SELECT 1 FROM accounts WHERE id = ?", (POOL,)).fetchone() is not None
+        )
 
     def _upgrade(self) -> None:
         """Bring a database made by an earlier version up to date."""
@@ -140,8 +149,39 @@ class Ledger:
             (days,),
         )
 
+    def set_pool(self, supply: int, now: float) -> None:
+        """Fix the credits that exist at `supply`: what residents hold plus a pool.
+
+        From then on allowances are paid from the pool and spent credits should be sent to
+        `spent_account`, which is the pool. Call it again to make the supply larger or smaller.
+        It cannot be set below what residents already hold.
+        """
+        with transaction(self._db):
+            self._db.execute(
+                "INSERT OR IGNORE INTO accounts (id, may_overdraw, accrued_until) VALUES (?, 1, ?)",
+                (POOL, now),
+            )
+            self._pooled = True
+            held = self.supply()["circulating"]
+            if supply < held:
+                raise ValueError("residents already hold more than this supply")
+            change = supply - held - self._settled(POOL)
+            if change > 0:
+                self._insert(ISSUANCE, POOL, change, "pool", "", now)
+            elif change < 0:
+                self._insert(POOL, ISSUANCE, -change, "pool", "", now)
+
+    @property
+    def spent_account(self) -> str:
+        """Where spent credits go, and refunds come from: the pool, or the redeemed account."""
+        return POOL if self._pooled else REDEEMED
+
     def balance(self, account_id: str, now: float) -> int:
-        """Spendable credits, including allowance earned but not yet settled."""
+        """Spendable credits, including allowance earned but not yet settled.
+
+        With a pool this can overstate: two residents may both be shown the pool's last
+        credits, and the one who orders first gets them.
+        """
         settled = self._settled(account_id)
         return settled + self._pending(self._account(account_id), settled, now)[0]
 
@@ -183,10 +223,22 @@ class Ledger:
         return sum(self._settled(account) for account in accounts)
 
     def supply(self) -> dict[str, int]:
-        """Settled credits ever issued, ever redeemed, and still held by residents."""
+        """Settled credits ever issued, ever redeemed, and still held by residents.
+
+        With a pool, also what waits in the pool. That can be negative after a refund of
+        credits the pool had already paid out again; nobody earns until it is made up.
+        """
         issued = -self._settled(ISSUANCE)
         redeemed = self._settled(REDEEMED)
-        return {"issued": issued, "redeemed": redeemed, "circulating": issued - redeemed}
+        if not self._pooled:
+            return {"issued": issued, "redeemed": redeemed, "circulating": issued - redeemed}
+        pool = self._settled(POOL)
+        return {
+            "issued": issued,
+            "redeemed": redeemed,
+            "pool": pool,
+            "circulating": issued - redeemed - pool,
+        }
 
     def _account(self, account_id: str) -> sqlite3.Row:
         row = self._db.execute("SELECT * FROM accounts WHERE id = ?", (account_id,)).fetchone()
@@ -201,16 +253,24 @@ class Ledger:
             (account_id,),
         ).fetchone()[0]
 
-    @staticmethod
-    def _pending(account: sqlite3.Row, settled: int, now: float) -> tuple[int, bool]:
-        """Credits earned since the last settlement, and whether the cap cut them short."""
+    def _pending(self, account: sqlite3.Row, settled: int, now: float) -> tuple[int, bool]:
+        """Credits earned since the last settlement, and whether the cap cut them short.
+
+        With a pool, no more than the pool holds. What an empty pool could not pay stays
+        owed and is paid when credits return, so it does not matter who is settled first.
+        """
         elapsed = max(0.0, now - account["accrued_until"])
-        earned = int(elapsed * account["allowance_per_day"] // SECONDS_PER_DAY)
-        cap = account["balance_cap"]
-        if cap is None:
-            return earned, False
-        room = max(0, cap - settled)
-        return min(earned, room), earned >= room
+        amount = int(elapsed * account["allowance_per_day"] // SECONDS_PER_DAY)
+        full = False
+        if account["balance_cap"] is not None:
+            room = max(0, account["balance_cap"] - settled)
+            full = amount >= room
+            amount = min(amount, room)
+        if self._pooled and amount:
+            in_pool = max(0, self._settled(POOL))
+            full = full and in_pool >= amount
+            amount = min(amount, in_pool)
+        return amount, full
 
     def _settle_allowance(self, account_id: str, now: float) -> None:
         account = self._account(account_id)
@@ -228,7 +288,8 @@ class Ledger:
                 (earned_over, account_id),
             )
         if amount:
-            self._insert(ISSUANCE, account_id, amount, "allowance", "", now)
+            source = POOL if self._pooled else ISSUANCE
+            self._insert(source, account_id, amount, "allowance", "", now)
 
     def _insert(self, from_account, to_account, amount, kind, reference, now) -> None:
         self._db.execute(
