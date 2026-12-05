@@ -33,7 +33,7 @@ is a module at this scale, and how do robots reach plants on many levels.
 | Nutrient recovery | Composting and water treatment | Next to the kitchen, where most waste appears |
 | Service corridor | Carriers take crates of harvest to the kitchen and seedlings to the halls | Warm and indoors, joining every building; see [logistics.md](logistics.md) |
 
-The example measures about 106 by 95 metres. A real site would follow the data centre's
+The example measures about 100 by 95 metres. A real site would follow the data centre's
 shape, the plot and the sun.
 
 ![3D model of the example site seen from the south](../hardware/site-concept/images/model-site.png)

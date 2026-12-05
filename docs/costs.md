@@ -73,6 +73,10 @@ Land, connection fees for electricity and water, the software and its upkeep, in
 administration, the credit system, and any income: sales of surplus, subsidies, or what a
 municipality or a data-centre owner might pay. Value-added tax is left out throughout.
 
+The VAT matters more than we assumed: if the food is given away free, the VAT on buildings,
+machines and electricity probably cannot be deducted ([regulation.md](regulation.md)). That
+would add up to 25.5 % to most lines.
+
 ## What to do next, in order of how much each would narrow the range
 
 1. Ask two kitchen-line suppliers for a budget price for the line in [kitchen.md](kitchen.md).

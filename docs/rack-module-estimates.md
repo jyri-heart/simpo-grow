@@ -27,6 +27,7 @@ with the work cell at the aisle end counted as floor.
 | Two trays deep | 1.5 m | 7.5 m | 188 | 5.4 | 1.26× | Forks that reach 2.5 m; moving the front tray to reach the back one |
 | Narrow trays, 0.8 m deep | 1.1 m | 7.5 m | 140 | 4.0 | 0.94× | A third more trays for the same crop |
 | Two deep, 16 levels, 24 positions | 1.5 m | 9.5 m | 266 | 7.6 | 1.79× | All of it at once |
+| With a transfer lane, cranes shared | 1.5 m | 7.5 m | 132 | 3.8 | 0.89× | 4.4 m of hall at the back for the [transfer car](transfer-car.md); saves two cranes in four |
 
 Heads per day assume lettuce on a 35-day cycle in every site, as elsewhere in these documents.
 

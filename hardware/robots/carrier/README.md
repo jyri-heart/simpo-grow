@@ -23,7 +23,14 @@ for how it fits into the family.
 | Battery | 36 V lithium pack with its own protection circuit |
 | Brain | Raspberry Pi for navigation, ESP32 for safety |
 | Speed limit | 0.8 m/s, set in software |
-| Payload, weight, running time | Not yet estimated. They depend on the motors and battery chosen |
+| Weight | About 17 kg empty (estimate) |
+| Payload | Two full crates, 32 kg, with margin; four crates still pass the checks (estimate) |
+| Running time | About 4.4 h or 13 km with two crates of fruit on a 158 Wh pack; under 3 h on a rough floor (estimate) |
+
+The last three rows are calculated, not measured: `uv run simpo-carrier-sim --sizing`. They
+assume 4 N·m hub motors and a smooth floor. The weak point is not power but balance: a load
+set 10 cm too far back lifts the front casters at a gentle start, so the deck needs stops
+that fix where a crate sits.
 
 ## How it is built
 

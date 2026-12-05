@@ -46,6 +46,7 @@ COLOURS = {
     "concrete": (0.72, 0.72, 0.70, 1),
     "fruit": (0.85, 0.20, 0.14, 1),
     "leaf": (0.20, 0.50, 0.22, 1),
+    "corridor": (0.49, 0.56, 0.70, 1),
 }
 
 
@@ -594,14 +595,17 @@ def site():
     service.append(box(kx + 6, -ky, 0, kw - 12, 3, 3.2))  # dispatch canopy
     robots = [box(kx + 10 + i * 8, -(ky - 5), 0.15, 1.0, 0.7, 0.6) for i in range(3)]
 
-    hall, steel, crop, crane, cells = [], [], [], [], []
+    hall, steel, crop, crane, cells, lanes = [], [], [], [], [], []
     for spec in (d.RACK_HALL_WEST, d.RACK_HALL_EAST):
         hall += shell(spec, d.RACK_HALL_H)
         hx, hy, hw, hh = spec
-        gap = (hw - d.MODULES_PER_HALL * d.MODULE_W) / (d.MODULES_PER_HALL + 1)
+        zx, zw = d.rack_zone(spec)
+        gap = (zw - d.MODULES_PER_HALL * d.MODULE_W) / (d.MODULES_PER_HALL + 1)
         for i in range(d.MODULES_PER_HALL):
-            mx = hx + gap + i * (d.MODULE_W + gap)
-            north = -(hy + (hh - d.MODULE_L) / 2)  # racks run south from here
+            mx = zx + gap + i * (d.MODULE_W + gap)
+            # work cells at the north end by the corridor, racks south of them, then the lane
+            cells.append(box(mx, -(hy + 0.8 + d.WORK_CELL_L), 0, d.MODULE_W, d.WORK_CELL_L, 2.2))
+            north = -(hy + 0.8 + d.WORK_CELL_L)
             for rack_x in RACK_SIDES:
                 steel.append(
                     box(mx + rack_x, north - d.RACK_L, 0, d.RACK_D, d.RACK_L, d.FIRST_LEVEL - 0.1)
@@ -610,8 +614,14 @@ def site():
                     crop.append(
                         box(mx + rack_x, north - d.RACK_L, level_z(level), d.RACK_D, d.RACK_L, 0.22)
                     )
-            crane.append(box(mx + AISLE_MID - 0.15, north - 12, 0, 0.3, 0.4, d.HALL_H - 0.3))
-            cells.append(box(mx, north - d.MODULE_L, 0, d.MODULE_W, d.WORK_CELL_L, 2.2))
+            if i % 2 == 0:  # two cranes for four aisles
+                crane.append(box(mx + AISLE_MID - 0.15, north - 12, 0, 0.3, 0.4, d.HALL_H - 0.3))
+        lane_north = -(hy + 0.8 + d.MODULE_L)
+        lanes.append(box(zx, lane_north - d.TRANSFER_LANE_W, 0, zw, d.TRANSFER_LANE_W, 0.08))
+    corridor = [
+        box(x, -(y + depth), 0, w, depth, 3.2)
+        for x, y, w, depth in (d.SPINE, d.SIDE_WEST, d.SIDE_EAST)
+    ]
 
     gx, gy, gw, gh = d.GLASSHOUSE
     wall = 0.15
@@ -690,6 +700,8 @@ def site():
             "crop": (crop, "crop"),
             "cranes": (crane, "crane"),
             "work_cells": (cells, "crane"),
+            "transfer_lanes": (lanes, "road"),
+            "service_corridor": (corridor, "corridor"),
             "heat_loop": (heat + rails, "heat"),
             "trolleys": (trolleys, "robot"),
             "glasshouse_frame": (frame, "white"),

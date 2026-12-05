@@ -1,5 +1,5 @@
 import pytest
-from simpo_ledger import ISSUANCE, REDEEMED, InsufficientFunds, Ledger
+from simpo_ledger import ISSUANCE, POOL, REDEEMED, InsufficientFunds, Ledger
 from simpo_ledger.db import connect, transaction
 
 DAY = 86400.0
@@ -168,3 +168,61 @@ def test_database_from_before_caps_and_redemption_is_upgraded(tmp_path):
     assert ledger.total() == 0
     ledger.cap_uncapped_accounts(days=3)
     assert ledger.balance_cap(ALICE) == 300
+
+
+@pytest.fixture
+def pooled():
+    ledger = Ledger(connect(), now=0.0)
+    ledger.open_account(ALICE, allowance_per_day=100, now=0.0, balance_cap=300)
+    ledger.open_account(BOB, allowance_per_day=100, now=0.0, balance_cap=300)
+    ledger.set_pool(250, now=0.0)
+    return ledger
+
+
+def test_with_a_pool_the_supply_is_fixed_and_spent_credits_return(pooled):
+    assert pooled.spent_account == POOL
+    assert pooled.supply() == {"issued": 250, "redeemed": 0, "pool": 250, "circulating": 0}
+    pooled.transfer(ALICE, POOL, 80, "order", "o1", now=DAY)
+    assert pooled.supply() == {"issued": 250, "redeemed": 0, "pool": 230, "circulating": 20}
+    assert pooled.total() == 0
+
+
+def test_nobody_earns_from_an_empty_pool(pooled):
+    pooled.transfer(ALICE, BOB, 1, "gift", "", now=2 * DAY)  # settles both: 200 + 50
+    assert pooled.supply()["pool"] == 0
+    assert pooled.balance(ALICE, now=3 * DAY) == 199
+    assert pooled.balance(BOB, now=3 * DAY) == 51
+    pooled.transfer(ALICE, POOL, 100, "order", "o1", now=3 * DAY)
+    # The pool holds 100 again, and both are shown it: whoever orders first gets it.
+    assert pooled.balance(ALICE, now=3 * DAY) == 199
+    assert pooled.balance(BOB, now=3 * DAY) == 151
+    pooled.transfer(BOB, POOL, 1, "order", "o2", now=3 * DAY)
+    assert pooled.balance(ALICE, now=3 * DAY) == 100
+
+
+def test_the_pool_can_be_resized_but_not_below_what_residents_hold(pooled):
+    pooled.transfer(ALICE, POOL, 1, "order", "o1", now=DAY)  # Alice holds 99
+    pooled.set_pool(500, now=DAY)
+    assert pooled.supply()["pool"] == 401
+    pooled.set_pool(99, now=DAY)
+    assert pooled.supply() == {"issued": 99, "redeemed": 0, "pool": 0, "circulating": 99}
+    with pytest.raises(ValueError):
+        pooled.set_pool(98, now=DAY)
+
+
+def test_a_refund_can_push_the_pool_below_zero_and_earning_waits(pooled):
+    pooled.transfer(ALICE, POOL, 100, "order", "o1", now=DAY)  # Alice 0, pool 250
+    pooled.transfer(BOB, POOL, 1, "order", "o2", now=2.5 * DAY)  # Bob earned 250: pool 1
+    pooled.transfer(ALICE, BOB, 1, "gift", "", now=2.5 * DAY)  # Alice takes the last credit
+    assert pooled.supply()["pool"] == 0
+    pooled.transfer(POOL, ALICE, 100, "refund", "o1", now=2.5 * DAY)
+    assert pooled.supply()["pool"] == -100
+    assert pooled.supply()["circulating"] == 350
+    assert pooled.balance(ALICE, now=3 * DAY) == 100
+
+
+def test_a_pooled_ledger_is_still_pooled_when_reopened(tmp_path):
+    path = tmp_path / "ledger.db"
+    ledger = Ledger(connect(path), now=0.0)
+    ledger.set_pool(100, now=0.0)
+    assert Ledger(connect(path), now=DAY).spent_account == POOL
