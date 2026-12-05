@@ -174,9 +174,10 @@ def site_plan():
 
     # rack modules inside the halls
     for hx, hy, hw, hh in (d.RACK_HALL_WEST, d.RACK_HALL_EAST):
-        gap = (hw - d.MODULES_PER_HALL * d.MODULE_W) / (d.MODULES_PER_HALL + 1)
+        zx, zw = d.rack_zone((hx, hy, hw, hh))
+        gap = (zw - d.MODULES_PER_HALL * d.MODULE_W) / (d.MODULES_PER_HALL + 1)
         for i in range(d.MODULES_PER_HALL):
-            mx = hx + gap + i * (d.MODULE_W + gap)
+            mx = zx + gap + i * (d.MODULE_W + gap)
             my = hy + 0.8  # work cells at the north end, by the corridor
             for side in (0, d.RACK_D + d.AISLE_W):
                 c.rect(
@@ -203,15 +204,15 @@ def site_plan():
             )
         lane_y = hy + 0.8 + d.MODULE_L
         c.rect(
-            ox + (hx + 1) * s,
+            ox + zx * s,
             oy + lane_y * s,
-            (hw - 2) * s,
+            zw * s,
             d.TRANSFER_LANE_W * s,
             "#c9ced6",
             "none",
             0,
         )
-        c.tag(2, ox + (hx + hw / 2) * s, oy + (hy + hh / 2) * s)
+        c.tag(2, ox + (zx + zw / 2) * s, oy + (hy + hh / 2) * s)
 
     # service corridor, drawn over the edges of the buildings it runs through
     for spec in (d.SPINE, d.SIDE_WEST, d.SIDE_EAST):
@@ -258,7 +259,7 @@ def site_plan():
     c.tag(4, ox + (dx + dw - 2) * s, oy + (dy + dh + 4) * s)
 
     # dimensions, north arrow, scale bar
-    c.dim((ox + 67 * s, oy + 129 * s), (ox + 173 * s, oy + 129 * s), "106 m")
+    c.dim((ox + 70 * s, oy + 129 * s), (ox + 170 * s, oy + 129 * s), "100 m")
     c.dim((ox + 63 * s, oy + 30 * s), (ox + 63 * s, oy + 125 * s), "95 m", vertical=True)
     nx, ny = ox + 178 * s, oy + 40 * s
     c.line([(nx, ny + 28), (nx, ny)], INK, 1.6, 'marker-end="url(#ink)"')

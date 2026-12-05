@@ -39,9 +39,18 @@ MODULES_PER_HALL = 4
 
 # ---- service corridor: warm, indoors, for carriers with crates (x, y, width, depth)
 CORRIDOR_W = 3.0  # two carriers pass, and a person can walk beside them
-SPINE = (67, 47, 106, CORRIDOR_W)  # along the south side of the service buildings
-SIDE_WEST = (67, 50, CORRIDOR_W, 40)  # down the outer wall of each rack hall to the glasshouse
-SIDE_EAST = (170, 50, CORRIDOR_W, 40)
+# It runs inside the buildings' outline: nothing sticks out of the 100 m block.
+SPINE = (70, 47, 100, CORRIDOR_W)  # along the south side of the service buildings
+SIDE_WEST = (70, 50, CORRIDOR_W, 40)  # inside each rack hall, along its outer wall
+SIDE_EAST = (167, 50, CORRIDOR_W, 40)
+
+
+def rack_zone(hall):
+    """The part of a rack hall left for racks beside its side corridor: (x, width)."""
+    x, _, w, _ = hall
+    west = x == RACK_HALL_WEST[0]
+    return (x + CORRIDOR_W if west else x), w - CORRIDOR_W
+
 
 # ---- transfer car: one crane serves several aisles
 TRANSFER_LANE_W = 4.4  # lane across the back ends of the aisles, as wide as a crane is long

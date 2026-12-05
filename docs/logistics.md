@@ -7,7 +7,7 @@ How does the harvest get from the growing halls to the kitchen, and how do new p
 to their places? Until now the plan named the robots but not the road. This page adds the
 road: **a warm service corridor**, and counts what has to travel on it.
 
-![Site plan with the service corridor along the north ends of the rack halls and down their outer walls to the glasshouse](../hardware/site-concept/images/site-plan.svg)
+![Site plan with the service corridor along the north ends of the rack halls and inside their outer walls to the glasshouse](../hardware/site-concept/images/site-plan.svg)
 
 ## The corridor
 
@@ -16,8 +16,10 @@ road: **a warm service corridor**, and counts what has to travel on it.
 - The rack halls' **work cells now sit at their north ends**, opening onto the spine. The
   cranes' [transfer lane](transfer-car.md) is at the south ends, so cranes and carriers
   never cross.
-- Two **side corridors** run down the outer walls of the rack halls to the glasshouse's
-  gable ends.
+- Two **side corridors** run inside the rack halls, along their outer walls, to the
+  glasshouse. Nothing sticks out of the 100 m block. The four modules take 16.4 m of a hall's
+  20 m, so the corridor's 3 m fits, but it leaves only 0.6 m for the partition wall and the
+  gaps between racks. That is tight and unchecked.
 - It is indoors and heated. Lettuce cannot go outside at −20 °C, and crates of food must
   stay clean.
 - Three metres lets two carriers pass with room for a person walking. People and carriers
@@ -109,4 +111,5 @@ questions for the first meeting ([kitchen.md](kitchen.md)).
    fix where a crate sits on the deck.
 
 The corridor and the transfer lanes are in the 3D model of the site. In the picture from the
-south the spine is hidden behind the data hall; the two side corridors show.
+south the spine is hidden behind the data hall, and the side corridors show only faintly
+through the outer walls of the rack halls.
