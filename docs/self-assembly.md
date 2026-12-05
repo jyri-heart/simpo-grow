@@ -228,7 +228,8 @@ Three things follow:
 
 ## Next steps
 
-1. Weigh a real planted tray, and decide between 0.5 m and 0.53 m between levels.
+1. Weigh a real planted tray. The levels stay 0.5 m apart for now (decided 5 December
+   2026); a growing trial with both 0.5 and 0.53 m settles whether 320 mm is enough.
 2. Build one rack position of two levels at prototype scale and set a cassette down with a
    hand-driven fork, to find the tolerance the hooks really forgive.
 3. Test two or three couplings for leaks over a few thousand matings.
