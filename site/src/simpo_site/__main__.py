@@ -119,6 +119,14 @@ def print_costs(r: Result) -> None:
     print(f"euros per meal, running only: {low:.2f} to {high:.2f}")
     low, high = c.per_meal
     print(f"euros per meal, with the building paid off over its life: {low:.2f} to {high:.2f}")
+    v = c.with_vat()
+    print("with VAT, if it cannot be deducted because the food is given away:")
+    print(f"  to build: {v.build[0] / 1e6:.1f} to {v.build[1] / 1e6:.1f} million euros")
+    print(f"  to run a year: {v.run[0] / 1e6:.2f} to {v.run[1] / 1e6:.2f} million euros")
+    low, high = v.per_meal_running_only
+    print(f"  euros per meal, running only: {low:.2f} to {high:.2f}")
+    low, high = v.per_meal
+    print(f"  euros per meal, with the building paid off: {low:.2f} to {high:.2f}")
 
 
 def print_logistics(r: Result) -> None:

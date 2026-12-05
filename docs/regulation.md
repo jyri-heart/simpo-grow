@@ -20,7 +20,10 @@ registered association as operator.
   3. To the municipal food control: how is an unstaffed kitchen with robot delivery
      supervised, and is it "food aid" or an ordinary large kitchen?
 - **VAT is a cost we had left out.** If the food is free, the VAT on buildings, machines and
-  electricity cannot be deducted. Our [cost estimates](costs.md) are without VAT.
+  electricity cannot be deducted. It adds about a fifth to a meal: 3.0 to 10.9 € instead of
+  2.5 to 9.0 € ([cost estimates](costs.md)).
+- **The plan is one meal a day for each resident to begin with.** More can be considered
+  later. Everything below is read against that.
 - **Recycling kitchen waste into nutrients is the heaviest permit.** Plant waste alone is
   much lighter.
 - **Building our own machines makes us the manufacturer**, with CE marking and a technical
@@ -95,6 +98,11 @@ Sources: Tax Administration guidance dated 2025 and 2026, Kela's guide to social
   a form that cannot be used for anything else, with no limit in euros, and the guidance
   counts paying for food as such a gift. A non-transferable meal credit may fit. The
   guidance does not say so.
+- **What one meal a day is worth.** At our own estimated cost of 3.0 to 10.9 € a meal with
+  VAT, a resident who orders every day receives about 1,100 to 3,900 € a year, or 3,300 to
+  11,800 € in three years. The low end is under the 7,500 € limit and the high end is over
+  it. How the tax office would value a meal is not known. So the plan still needs the
+  upkeep exemption, or a cheaper meal.
 - **Income tax.** Help from an association is taxable income when the association "gains or
   expects to gain something itself". The guidance has an example of a village association's
   gift to new residents being taxable for that reason. Benefits open to everyone in the same
@@ -227,7 +235,7 @@ Sources: PRH, Money Collection Act 863/2019, EU regulation 2020/1503.
 
 1. **Credits stay automatic and equal for all.** Earning them by tasks would make them
    wages.
-2. **Add VAT to the cost estimate** as a second column, since it may not be deductible.
+2. **VAT is now in the cost estimate** as a second table, since it may not be deductible.
 3. **Nutrient recovery in two steps:** plant waste first, kitchen waste only once the
    approval route is clear.
 4. **Design the app to record allergies per resident**, which also removes the need for

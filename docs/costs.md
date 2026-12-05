@@ -44,6 +44,23 @@ The default site of the [whole-site simulation](site-simulation.md): two rack mo
 | Running only | 1.5 € | 4.9 € |
 | With the building paid off over its life | 2.5 € | 9.0 € |
 
+### With value-added tax
+
+The figures above are without VAT. An operator that gives the food away probably cannot
+deduct the VAT it pays ([regulation.md](regulation.md)), and then the tax is a cost. Added
+here at Finland's 2026 rates: 25.5 % on everything bought, 13.5 % on bought-in food, nothing
+on wages. Upkeep is taxed in full, which overstates it where our own people do the work.
+
+| With VAT | Low | High |
+|---|---|---|
+| To build, million euros | 11.0 | 44.7 |
+| To run, million euros a year | 1.6 | 5.2 |
+| Per meal, running only | 1.8 € | 5.8 € |
+| Per meal, with the building paid off over its life | 3.0 € | 10.9 € |
+
+So non-deductible VAT adds about a fifth to a meal. Whether any of it can be recovered is a
+question for the advance ruling.
+
 For comparison: a Finnish school meal cost 2.92 € on average in 2022, everything included
 [41], and one wellbeing services county charged clients 8.44 € for a home-delivered meal in
 2024 [43]*. So the range runs from "about a school meal, delivered to the door" to "about
@@ -73,9 +90,7 @@ Land, connection fees for electricity and water, the software and its upkeep, in
 administration, the credit system, and any income: sales of surplus, subsidies, or what a
 municipality or a data-centre owner might pay. Value-added tax is left out throughout.
 
-The VAT matters more than we assumed: if the food is given away free, the VAT on buildings,
-machines and electricity probably cannot be deducted ([regulation.md](regulation.md)). That
-would add up to 25.5 % to most lines.
+VAT is left out of the main table and added in the second one above.
 
 ## What to do next, in order of how much each would narrow the range
 

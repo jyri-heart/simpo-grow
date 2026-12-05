@@ -3,11 +3,15 @@
 Every unit cost is a range. Where a public figure was found the range is that figure; where
 none was found it is our own guess and marked so. docs/costs.md lists each one with its
 source. The totals are an order of magnitude, to be replaced line by line with quotes.
+
+Prices are without value-added tax. An operator that gives the food away cannot deduct the
+VAT it pays (docs/regulation.md), so `Costs.with_vat()` adds it: the general rate on
+everything bought except food, the food rate on food, nothing on wages.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from simpo_site.crops import MUSHROOM
 from simpo_site.site import Result, Site
@@ -15,6 +19,8 @@ from simpo_site.site import Result, Site
 USD = 0.9  # euros per US dollar: our assumption, no rate was sourced
 INTEREST = 0.05  # yearly, for spreading the building cost over each part's life
 HOURS_PER_PERSON_YEAR = 1700
+VAT = 0.255  # Finland's general rate in 2026
+VAT_FOOD = 0.135  # food and restaurant services
 
 
 @dataclass(frozen=True)
@@ -24,6 +30,10 @@ class Line:
     high: float
     life_years: float = 0.0  # capital lines only
     guess: bool = False  # True when no public figure was found
+    vat: float = VAT  # the rate that is paid on top when it cannot be deducted
+
+    def with_vat(self) -> Line:
+        return replace(self, low=self.low * (1 + self.vat), high=self.high * (1 + self.vat))
 
     @property
     def yearly(self) -> tuple[float, float]:
@@ -105,18 +115,22 @@ def running(result: Result, p: Prices | None = None) -> list[Line]:
     substrate_t = harvest[MUSHROOM.name] * MUSHROOM.substrate_kg_per_kg / 1000
     hours = HOURS_PER_PERSON_YEAR
 
-    def line(name, amount, unit, guess=False):
-        return Line(name, amount * unit[0], amount * unit[1], guess=guess)
+    def line(name, amount, unit, guess=False, vat=VAT):
+        return Line(name, amount * unit[0], amount * unit[1], guess=guess, vat=vat)
 
     return [
         line("electricity", mwh, p.electricity_per_mwh),
         line("data-centre heat", heat_mwh, p.heat_per_mwh, True),
-        line("bought-in food", meals, p.bought_food_per_meal),
+        line("bought-in food", meals, p.bought_food_per_meal, vat=VAT_FOOD),
         line("packaging", meals, p.packaging_per_meal, True),
         line("plants, media, nutrients, CO2", plants, p.other_inputs),
         line("mushroom substrate", substrate_t, p.substrate_per_tonne, True),
         Line(
-            "people", p.people[0] * hours * p.hour[0], p.people[1] * hours * p.hour[1], guess=True
+            "people",
+            p.people[0] * hours * p.hour[0],
+            p.people[1] * hours * p.hour[1],
+            guess=True,
+            vat=0.0,
         ),
     ]
 
@@ -127,6 +141,15 @@ class Costs:
     running: list[Line]
     upkeep: Line
     meals: float
+
+    def with_vat(self) -> Costs:
+        """The same costs for an operator that cannot deduct the VAT it pays."""
+        return Costs(
+            [x.with_vat() for x in self.building],
+            [x.with_vat() for x in self.running],
+            self.upkeep.with_vat(),
+            self.meals,
+        )
 
     @property
     def build(self) -> tuple[float, float]:

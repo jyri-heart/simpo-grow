@@ -150,6 +150,19 @@ def test_costs_have_a_low_below_a_high_on_every_line(base):
     assert c.per_meal_running_only[0] < c.per_meal[0] < c.per_meal[1]
 
 
+def test_vat_is_added_to_what_is_bought_but_not_to_wages(base):
+    from simpo_site.costs import VAT, VAT_FOOD, costs
+
+    c = costs(base)
+    v = c.with_vat()
+    assert v.build[0] == pytest.approx(c.build[0] * (1 + VAT))
+    before = {x.name: x.low for x in c.running}
+    after = {x.name: x.low for x in v.running}
+    assert after["people"] == before["people"]
+    assert after["bought-in food"] == pytest.approx(before["bought-in food"] * (1 + VAT_FOOD))
+    assert c.per_meal[1] < v.per_meal[1] < c.per_meal[1] * (1 + VAT)
+
+
 def test_a_capital_line_is_paid_off_with_interest():
     from simpo_site.costs import Line
 
