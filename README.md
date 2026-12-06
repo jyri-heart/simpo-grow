@@ -100,7 +100,8 @@ could put together themselves: [docs/self-assembly.md](docs/self-assembly.md). H
 can serve four aisles: [docs/transfer-car.md](docs/transfer-car.md). How harvest and seedlings
 move between the buildings: [docs/logistics.md](docs/logistics.md). Why meal credits are made and
 unmade and not recirculated: [docs/credits.md](docs/credits.md). Which authorities, permits and
-taxes the plan meets in Finland: [docs/regulation.md](docs/regulation.md).
+taxes the plan meets in Finland: [docs/regulation.md](docs/regulation.md). The plan for a first
+pilot with one shelf: [docs/pilot.md](docs/pilot.md).
 
 ## Layout
 

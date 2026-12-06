@@ -252,7 +252,8 @@ EZO); they cost several times more and are the first upgrade worth making.
 | M3 screws with nuts, cable ties | A handful | For mounting boards and tying parts down |
 
 As a rough order of magnitude, expect a few hundred euros for everything, less with parts you
-already own. This is an estimate, not a quote.
+already own. This is an estimate, not a quote. The [pilot plan](../../docs/pilot.md) has a
+fuller budget, with measuring tools and a reserve: about 850 to 1,650 euros.
 
 ## Wiring
 
